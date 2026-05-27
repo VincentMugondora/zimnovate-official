@@ -1,0 +1,56 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Discovery',
+    description: 'We start by understanding your business, goals, audience, and unique challenges. This foundation ensures everything we build serves a clear purpose.'
+  },
+  {
+    number: '02',
+    title: 'Strategy',
+    description: 'We create a detailed roadmap covering design direction, technical architecture, content strategy, and success metrics.'
+  },
+  {
+    number: '03',
+    title: 'Design & Build',
+    description: 'Our team brings the strategy to life with beautiful, fast, conversion-focused designs built on modern, maintainable code.'
+  },
+  {
+    number: '04',
+    title: 'Launch & Grow',
+    description: 'We launch your project, monitor performance, and optimize continuously. Your success is our success.'
+  },
+];
+---
+
+<section class="section-padding bg-neutral-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      label="Our Process"
+      heading="From Idea to Impact"
+      body="A proven approach that delivers results, not just deliverables."
+      class="[&_*]:text-white [&_p]:text-neutral-300 [&_.text-brand-500]:text-brand-400"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+      {steps.map((step, index) => (
+        <div class="relative">
+          {/* Connector line for desktop */}
+          {index < steps.length - 1 && (
+            <div class="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-neutral-800" aria-hidden="true" />
+          )}
+
+          <div class="relative z-10">
+            <div class="text-5xl font-bold text-brand-500 mb-4 opacity-50">
+              {step.number}
+            </div>
+            <h3 class="text-xl font-bold mb-3">{step.title}</h3>
+            <p class="text-neutral-400 leading-relaxed">{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
