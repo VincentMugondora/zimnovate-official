@@ -1,0 +1,89 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+
+const caseStudies = [
+  {
+    title: '3× Organic Traffic in 4 Months',
+    client: 'AfriFinance',
+    industry: 'Fintech',
+    description: 'Complete brand refresh and lightning-fast website that ranks #1 for key financial services keywords across East Africa.',
+    stats: [
+      { label: 'Traffic Growth', value: '300%' },
+      { label: 'Load Time', value: '1.8s' },
+      { label: 'Conversion Rate', value: '12%' },
+    ],
+    href: '/work/afrifinance'
+  },
+  {
+    title: 'From Zero to Market Leader',
+    client: 'GreenPath Logistics',
+    industry: 'Logistics',
+    description: 'Built their entire digital presence from scratch — branding, website, and marketing systems that helped them scale to 5 countries.',
+    stats: [
+      { label: 'New Markets', value: '5' },
+      { label: 'Lead Growth', value: '450%' },
+      { label: 'Mobile Users', value: '78%' },
+    ],
+    href: '/work/greenpath'
+  },
+];
+---
+
+<section class="section-padding bg-neutral-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      label="Case Studies"
+      heading="Results That Speak for Themselves"
+      body="Real projects. Real results. Real African businesses."
+    />
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+      {caseStudies.map((study) => (
+        <div class="bg-white rounded-2xl overflow-hidden border border-neutral-200 hover:shadow-xl transition-shadow">
+          {/* Placeholder image area */}
+          <div class="h-64 bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
+            <div class="text-white/20 text-6xl font-bold">{study.client.charAt(0)}</div>
+          </div>
+
+          <div class="p-6 md:p-8">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-sm font-semibold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+                {study.industry}
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-bold text-neutral-900 mb-2">{study.title}</h3>
+            <p class="text-lg text-neutral-600 mb-6">{study.description}</p>
+
+            {/* Stats */}
+            <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-neutral-50 rounded-xl">
+              {study.stats.map((stat) => (
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-brand-500">{stat.value}</div>
+                  <div class="text-xs text-neutral-600 mt-1">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href={study.href}
+              class="inline-flex items-center text-brand-500 font-semibold hover:text-brand-600 transition-colors group"
+            >
+              Read Case Study
+              <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <Button href="/work" variant="secondary" size="lg">
+        View All Case Studies
+      </Button>
+    </div>
+  </div>
+</section>

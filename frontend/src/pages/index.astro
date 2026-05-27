@@ -1,11 +1,31 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Problem from '../components/sections/Problem.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import WhyUs from '../components/sections/WhyUs.astro';
+import CaseStudyPreviews from '../components/sections/CaseStudyPreviews.astro';
+import Process from '../components/sections/Process.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Zimnovate — Digital Agency for African Business"
+  description="Fast, conversion-focused websites and brands built for African markets. We create digital ecosystems that work beautifully on 3G and drive real business growth."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Problem />
+    <ServicesGrid />
+    <WhyUs />
+    <CaseStudyPreviews />
+    <Process />
+    <Testimonials />
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="section-padding bg-gradient-to-br from-brand-500 to-brand-600 text-white relative overflow-hidden">
+  {/* Background decoration */}
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-display-md md:text-display-lg font-bold mb-6">
+      Ready to Transform Your Digital Presence?
+    </h2>
+    <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+      Get a free website audit and discover exactly how we can help your business grow online.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <Button href="/contact" variant="secondary" size="lg">
+        Get Your Free Audit
+      </Button>
+      <a
+        href="/pricing"
+        class="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-xl text-white border-2 border-white/30 hover:bg-white/10 transition-all duration-200"
+      >
+        View Pricing
+      </a>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/20">
+      <p class="text-white/80 mb-4">
+        <strong class="text-white">No pushy sales calls.</strong> Just honest advice and a clear roadmap.
+      </p>
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-white/70">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Free consultation
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          No commitment required
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          Response within 24 hours
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
