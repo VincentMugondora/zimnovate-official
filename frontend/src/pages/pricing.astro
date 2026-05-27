@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+
+const packages = [
+  {
+    name: 'Starter',
+    price: 'From $2,500',
+    description: 'Perfect for small businesses getting started online',
+    features: [
+      '5-page responsive website',
+      'Mobile-optimized design',
+      'Basic SEO setup',
+      'Contact form integration',
+      '1 month support',
+    ],
+    cta: 'Get Started',
+    highlighted: false,
+  },
+  {
+    name: 'Growth',
+    price: 'From $5,500',
+    description: 'For businesses ready to scale their digital presence',
+    features: [
+      'Custom website (up to 15 pages)',
+      'Advanced UI/UX design',
+      'Complete SEO optimization',
+      'Blog/content system',
+      'Analytics integration',
+      '3 months support',
+    ],
+    cta: 'Most Popular',
+    highlighted: true,
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    description: 'Complete digital ecosystem for established businesses',
+    features: [
+      'Unlimited pages',
+      'Custom features & integrations',
+      'Advanced performance optimization',
+      'Marketing automation',
+      'Priority support',
+      '6 months support',
+    ],
+    cta: 'Contact Us',
+    highlighted: false,
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing — Transparent, Affordable Packages | Zimnovate"
+  description="Clear pricing for fast, conversion-focused websites. Packages designed for African businesses at every stage of growth."
+>
+  <Header />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          label="Pricing"
+          heading="Transparent Pricing, No Surprises"
+          body="Choose a package that fits your needs and budget. All prices are starting points — we'll customize based on your specific requirements."
+        />
+      </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="section-padding bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {packages.map((pkg) => (
+            <div class={`relative rounded-2xl border-2 p-8 ${pkg.highlighted ? 'border-brand-500 shadow-xl scale-105' : 'border-neutral-200'}`}>
+              {pkg.highlighted && (
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                  Most Popular
+                </div>
+              )}
+
+              <h3 class="text-2xl font-bold text-neutral-900 mb-2">{pkg.name}</h3>
+              <div class="text-3xl font-bold text-brand-500 mb-4">{pkg.price}</div>
+              <p class="text-neutral-600 mb-6">{pkg.description}</p>
+
+              <ul class="space-y-3 mb-8">
+                {pkg.features.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-brand-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-neutral-700">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                href="/contact"
+                variant={pkg.highlighted ? 'primary' : 'secondary'}
+                size="lg"
+                class="w-full"
+              >
+                {pkg.cta}
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-12 p-6 bg-neutral-50 rounded-2xl border border-neutral-200 text-center">
+          <p class="text-lg text-neutral-700">
+            <strong class="text-neutral-900">Need something custom?</strong> All packages are starting points. We'll work with you to create a solution that fits your exact needs and budget.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

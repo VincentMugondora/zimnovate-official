@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="Insights — Digital Marketing Tips & Guides | Zimnovate"
+  description="Learn how to build better websites, grow your business online, and succeed in African digital markets."
+>
+  <Header />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          label="Insights"
+          heading="Learn & Grow"
+          body="Tips, guides, and insights to help your business succeed online."
+        />
+      </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="section-padding bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-20">
+          <p class="text-xl text-neutral-600">
+            Blog posts coming soon. <a href="/contact" class="text-brand-500 hover:text-brand-600 font-semibold">Subscribe</a> to get notified when we publish.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="About — Who We Are | Zimnovate"
+  description="We're an African digital agency building fast, conversion-focused websites and brands for businesses across the continent. Learn about our mission and team."
+>
+  <Header />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          label="About"
+          heading="African Businesses Building for African Businesses"
+          body="We understand your market because we're part of it."
+        />
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="section-padding bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-lg max-w-none">
+          <h2 class="text-3xl font-bold text-neutral-900 mb-6">Our Story</h2>
+          <p class="text-lg text-neutral-600 mb-6 leading-relaxed">
+            Zimnovate was born from frustration. We watched too many African businesses struggle with websites that were slow, expensive to build, and designed for markets that didn't understand African realities.
+          </p>
+          <p class="text-lg text-neutral-600 mb-6 leading-relaxed">
+            We knew there had to be a better way. A way that respected our networks, our users, and our businesses. So we built it.
+          </p>
+          <p class="text-lg text-neutral-600 mb-6 leading-relaxed">
+            Today, Zimnovate helps businesses across Africa build digital presences that are fast, beautiful, and actually drive growth. We're not just another agency — we're your partners in building something that lasts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section-padding bg-neutral-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          heading="What We Stand For"
+          body="The principles that guide every project we take on."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div class="text-center">
+            <div class="text-5xl mb-4">🎯</div>
+            <h3 class="text-xl font-bold text-neutral-900 mb-3">Results First</h3>
+            <p class="text-neutral-600">
+              We measure success by your growth, not our deliverables. Every decision is driven by what will move your business forward.
+            </p>
+          </div>
+
+          <div class="text-center">
+            <div class="text-5xl mb-4">💪</div>
+            <h3 class="text-xl font-bold text-neutral-900 mb-3">Built for Africa</h3>
+            <p class="text-neutral-600">
+              We design for real African conditions — slow networks, mobile users, and limited data. Because your customers deserve better.
+            </p>
+          </div>
+
+          <div class="text-center">
+            <div class="text-5xl mb-4">🤝</div>
+            <h3 class="text-xl font-bold text-neutral-900 mb-3">True Partnership</h3>
+            <p class="text-neutral-600">
+              We're not vendors. We're partners invested in your success. Your wins are our wins, and we're here for the long haul.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          heading="The Team"
+          body="Designers, developers, and strategists passionate about African business."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          {[1, 2, 3].map((member) => (
+            <div class="text-center">
+              <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
+                <span class="text-5xl text-white/50">👤</span>
+              </div>
+              <h3 class="text-xl font-bold text-neutral-900 mb-1">Team Member</h3>
+              <p class="text-brand-500 mb-2">Role Title</p>
+              <p class="text-sm text-neutral-600">
+                Passionate about building digital experiences that work for African markets.
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+---
+
+<BaseLayout
+  title="Our Work — Case Studies & Projects | Zimnovate"
+  description="See how we've helped African businesses grow online with fast, conversion-focused websites and digital strategies."
+>
+  <Header />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          label="Our Work"
+          heading="Results That Speak for Themselves"
+          body="Real projects. Real results. Real African businesses we've helped grow."
+        />
+      </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="section-padding bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center py-20">
+          <p class="text-xl text-neutral-600">
+            Case studies coming soon. In the meantime, <a href="/contact" class="text-brand-500 hover:text-brand-600 font-semibold">get in touch</a> to discuss your project.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

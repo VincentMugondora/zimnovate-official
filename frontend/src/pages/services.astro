@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+
+const services = [
+  {
+    title: 'Branding',
+    tagline: 'Build a memorable identity that resonates with African audiences',
+    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities that are culturally resonant, strategically positioned, and built to last in competitive African markets.',
+    features: [
+      'Brand strategy & positioning',
+      'Logo & visual identity design',
+      'Brand guidelines & style systems',
+      'Messaging & tone of voice',
+      'Marketing collateral design',
+    ],
+    icon: '🎨',
+    href: '/services/branding',
+  },
+  {
+    title: 'UI/UX Design',
+    tagline: 'Interfaces optimized for mobile-first African users',
+    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices, load instantly on slow connections, and guide visitors toward clear actions.',
+    features: [
+      'User research & journey mapping',
+      'Wireframing & prototyping',
+      'Mobile-first responsive design',
+      'Conversion-focused interfaces',
+      'Usability testing & optimization',
+    ],
+    icon: '📱',
+    href: '/services/ui-ux',
+  },
+  {
+    title: 'Web Development',
+    tagline: 'Lightning-fast websites that load in under 2 seconds',
+    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with African network conditions in mind — because your website should work beautifully everywhere, not just on fast Wi-Fi.',
+    features: [
+      'Custom website development',
+      'Performance optimization (<2s load)',
+      'SEO-friendly architecture',
+      'Mobile-responsive code',
+      'CMS integration & training',
+    ],
+    icon: '⚡',
+    href: '/services/web-development',
+  },
+  {
+    title: 'Digital Marketing',
+    tagline: 'Growth strategies with measurable ROI',
+    description: 'Marketing that actually moves the needle. We create data-driven campaigns tailored for African markets — from SEO and content marketing to paid ads and social media. Every strategy is designed to attract, convert, and retain customers.',
+    features: [
+      'SEO & content strategy',
+      'Social media management',
+      'Paid advertising campaigns',
+      'Email marketing automation',
+      'Analytics & performance tracking',
+    ],
+    icon: '📈',
+    href: '/services/digital-marketing',
+  },
+];
+---
+
+<BaseLayout
+  title="Services — Zimnovate Digital Agency"
+  description="Complete digital ecosystems for African businesses. From branding and UI/UX to web development and marketing — we deliver results, not just deliverables."
+>
+  <Header />
+  <main>
+    <!-- Page Header -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          label="Services"
+          heading="Complete Digital Ecosystems"
+          body="From brand identity to digital growth, we deliver everything African businesses need to succeed online."
+        />
+      </div>
+    </section>
+
+    <!-- Services List -->
+    <section class="section-padding bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {services.map((service, index) => (
+          <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div class={index % 2 === 1 ? 'lg:order-2' : ''}>
+              <div class="text-5xl mb-4">{service.icon}</div>
+              <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+                {service.title}
+              </h2>
+              <p class="text-xl text-brand-500 mb-6">
+                {service.tagline}
+              </p>
+              <p class="text-lg text-neutral-600 mb-8 leading-relaxed">
+                {service.description}
+              </p>
+
+              <ul class="space-y-3 mb-8">
+                {service.features.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-brand-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-neutral-700">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button href={service.href} variant="primary" size="lg">
+                Learn More
+              </Button>
+            </div>
+
+            <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
+              <div class="aspect-square rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-2xl">
+                <div class="text-9xl opacity-20">{service.icon}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-neutral-900 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-display-md md:text-display-lg font-bold mb-6">
+          Not Sure Where to Start?
+        </h2>
+        <p class="text-xl text-neutral-300 mb-8">
+          Get a free consultation and we'll recommend the right services for your business goals and budget.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button href="/contact" variant="primary" size="lg">
+            Schedule Free Consultation
+          </Button>
+          <Button href="/pricing" variant="ghost" size="lg">
+            View Pricing
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
