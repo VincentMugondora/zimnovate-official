@@ -1,43 +1,101 @@
 @import "tailwindcss";
 
-/* CSS Custom Properties */
+@theme {
+  /* Brand Colors */
+  --color-brand-50: #fff8f0;
+  --color-brand-100: #ffe8cc;
+  --color-brand-500: #e85d04;
+  --color-brand-600: #c94b00;
+  --color-brand-700: #a03e00;
+  --color-brand-800: #7a3000;
+  --color-brand-900: #1a0a00;
+
+  /* Neutral Colors */
+  --color-neutral-50: #f9f9f9;
+  --color-neutral-100: #f3f3f3;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #111111;
+
+  /* Typography */
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+
+  /* Font Sizes */
+  --font-size-display-xl: clamp(2.5rem, 6vw, 5rem);
+  --font-size-display-lg: clamp(2rem, 4vw, 3.5rem);
+  --font-size-display-md: clamp(1.75rem, 3vw, 2.5rem);
+  --line-height-display-xl: 1.05;
+  --line-height-display-lg: 1.1;
+  --line-height-display-md: 1.2;
+
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+
+  /* Max Width */
+  --max-width-8xl: 88rem;
+  --max-width-9xl: 96rem;
+}
+
+/* Additional Custom Properties */
 :root {
-  --color-brand: #e85d04;
-  --color-brand-dark: #c94b00;
-  --color-text: #111111;
-  --color-bg: #ffffff;
   --spacing-section: clamp(4rem, 8vw, 8rem);
 }
 
 /* Base styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-neutral-900);
+    background: white;
+    line-height: 1.6;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* Custom utilities */
+@layer utilities {
+  .section-padding {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+  }
 
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: var(--color-text);
-  background: var(--color-bg);
-  line-height: 1.6;
-}
+  .text-display-xl {
+    font-size: var(--font-size-display-xl);
+    line-height: var(--line-height-display-xl);
+  }
 
-/* Consistent section vertical rhythm */
-.section-padding {
-  padding-top: var(--spacing-section);
-  padding-bottom: var(--spacing-section);
-}
+  .text-display-lg {
+    font-size: var(--font-size-display-lg);
+    line-height: var(--line-height-display-lg);
+  }
 
-/* Focus styles for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
+  .text-display-md {
+    font-size: var(--font-size-display-md);
+    line-height: var(--line-height-display-md);
+  }
 }
 
 /* Smooth scroll behavior */
