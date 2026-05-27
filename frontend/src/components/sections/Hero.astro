@@ -1,0 +1,90 @@
+---
+import Button from '../ui/Button.astro';
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-neutral-50 to-white pt-20 pb-16 md:pt-32 md:pb-24">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Content -->
+      <div class="text-center lg:text-left">
+        <h1 class="text-display-lg md:text-display-xl font-bold text-neutral-900 mb-6">
+          Digital Ecosystems Built for
+          <span class="text-brand-500">African Business</span>
+        </h1>
+        <p class="text-lg md:text-xl text-neutral-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          We create fast, conversion-focused websites and brands that work beautifully on 3G connections and drive real business growth across Africa.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <Button href="/contact" variant="primary" size="lg">
+            Get a Free Audit
+          </Button>
+          <Button href="/work" variant="ghost" size="lg">
+            View Our Work
+          </Button>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-neutral-200">
+          <div>
+            <div class="text-3xl md:text-4xl font-bold text-brand-500">50+</div>
+            <div class="text-sm text-neutral-600 mt-1">Projects Delivered</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-bold text-brand-500">3x</div>
+            <div class="text-sm text-neutral-600 mt-1">Avg Growth Rate</div>
+          </div>
+          <div>
+            <div class="text-3xl md:text-4xl font-bold text-brand-500">&lt;2s</div>
+            <div class="text-sm text-neutral-600 mt-1">Load Time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="relative hidden lg:block">
+        <div class="relative z-10">
+          <!-- Placeholder for hero image/illustration -->
+          <div class="aspect-square rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 p-8 shadow-2xl">
+            <div class="w-full h-full flex items-center justify-center">
+              <svg class="w-3/4 h-3/4 text-white/20" viewBox="0 0 200 200" fill="currentColor">
+                <circle cx="100" cy="100" r="80" />
+                <circle cx="100" cy="60" r="20" />
+                <circle cx="140" cy="100" r="15" />
+                <circle cx="60" cy="100" r="15" />
+                <circle cx="100" cy="140" r="25" />
+              </svg>
+            </div>
+          </div>
+          <!-- Floating elements -->
+          <div class="absolute -top-6 -right-6 w-24 h-24 bg-white rounded-xl shadow-lg p-4 animate-float">
+            <div class="text-3xl">📈</div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-white rounded-xl shadow-lg p-4 animate-float-delayed">
+            <div class="text-3xl">⚡</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 3s ease-in-out infinite 1.5s;
+  }
+</style>

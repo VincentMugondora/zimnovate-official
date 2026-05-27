@@ -1,0 +1,89 @@
+---
+import Button from '../ui/Button.astro';
+
+const navItems = [
+  { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/work' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'About', href: '/about' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-2 font-bold text-xl text-neutral-900 hover:text-brand-500 transition-colors">
+        <svg class="w-8 h-8 text-brand-500" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 4L4 10v12l12 6 12-6V10L16 4zm0 2.5L25 11v10l-9 4.5-9-4.5V11l9-4.5z"/>
+          <circle cx="16" cy="16" r="4"/>
+        </svg>
+        <span>Zimnovate</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-neutral-700 hover:text-brand-500 font-medium transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <Button href="/contact" variant="primary" size="md">
+          Get Started
+        </Button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        class="md:hidden p-2 rounded-lg text-neutral-700 hover:bg-neutral-100 transition-colors"
+        aria-label="Toggle menu"
+        id="mobile-menu-button"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden pb-4 pt-2 border-t border-neutral-200"
+    >
+      <div class="flex flex-col space-y-3">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="px-3 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100 hover:text-brand-500 font-medium transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+        <div class="pt-2">
+          <Button href="/contact" variant="primary" size="md" class="w-full">
+            Get Started
+          </Button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const button = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+
+  button?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>
