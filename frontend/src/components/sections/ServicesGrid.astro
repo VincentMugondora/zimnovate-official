@@ -1,0 +1,47 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Card from '../ui/Card.astro';
+
+const services = [
+  {
+    title: 'Branding',
+    body: 'Build a memorable identity that resonates with African audiences and stands out in competitive markets.',
+    href: '/services/branding',
+    badge: 'Brand Strategy'
+  },
+  {
+    title: 'UI/UX Design',
+    body: 'Create intuitive interfaces optimized for mobile-first users and designed for conversion.',
+    href: '/services/ui-ux',
+    badge: 'User Experience'
+  },
+  {
+    title: 'Web Development',
+    body: 'Lightning-fast websites that load in under 2 seconds, even on 3G connections.',
+    href: '/services/web-development',
+    badge: 'Performance First'
+  },
+  {
+    title: 'Digital Marketing',
+    body: 'Growth strategies tailored for African markets with measurable results and clear ROI.',
+    href: '/services/digital-marketing',
+    badge: 'Growth Focus'
+  },
+];
+---
+
+<section class="section-padding bg-neutral-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      label="What We Do"
+      heading="Services Built for African Business"
+      body="From brand identity to digital growth, we deliver complete ecosystems that drive real results."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mt-12">
+      {services.map((service) => (
+        <Card {...service} />
+      ))}
+    </div>
+  </div>
+</section>

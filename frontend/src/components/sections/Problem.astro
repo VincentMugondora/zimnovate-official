@@ -1,0 +1,51 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const problems = [
+  {
+    icon: '📱',
+    stat: '70%',
+    label: 'Mobile Traffic',
+    description: 'Most African visitors browse on phones, often with limited data plans.'
+  },
+  {
+    icon: '🌐',
+    stat: '3G',
+    label: 'Network Speed',
+    description: 'Many users rely on 3G or unstable connections, making speed critical.'
+  },
+  {
+    icon: '⚡',
+    stat: '<3s',
+    label: 'Load Time',
+    description: 'Sites must load meaningfully in under 3 seconds or risk losing visitors.'
+  },
+];
+---
+
+<section class="section-padding bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      label="The Challenge"
+      heading="Why Most Websites Fail in Africa"
+      body="African businesses deserve digital experiences built for their reality — not templates designed for fast Western networks."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      {problems.map((problem) => (
+        <div class="text-center">
+          <div class="text-5xl mb-4">{problem.icon}</div>
+          <div class="text-4xl font-bold text-brand-500 mb-2">{problem.stat}</div>
+          <h3 class="text-lg font-semibold text-neutral-900 mb-2">{problem.label}</h3>
+          <p class="text-neutral-600 leading-relaxed">{problem.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 p-6 md:p-8 bg-neutral-50 rounded-2xl border border-neutral-200">
+      <p class="text-lg text-neutral-700 text-center max-w-3xl mx-auto">
+        <strong class="text-neutral-900">That's why we build differently.</strong> Every line of code is optimized for real African conditions — fast loading, mobile-first, and built to convert even on slow networks.
+      </p>
+    </div>
+  </div>
+</section>
