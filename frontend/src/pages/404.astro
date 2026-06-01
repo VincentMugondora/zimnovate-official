@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+---
+
+<BaseLayout
+  title="404 - Page Not Found | Zimnovate"
+  description="The page you're looking for doesn't exist. Let's get you back on track."
+>
+  <Header />
+  <main class="min-h-screen bg-gradient-to-br from-white via-[#f8fbff] to-[#fffbf5] flex items-center justify-center px-4 py-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- 404 Number -->
+      <div class="mb-8">
+        <h1 class="text-[180px] sm:text-[220px] md:text-[280px] font-bold leading-none">
+          <span class="text-[#1a73e8]">4</span>
+          <span class="text-[#f9ab00]">0</span>
+          <span class="text-[#1a73e8]">4</span>
+        </h1>
+      </div>
+
+      <!-- Message -->
+      <div class="mb-12">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202124] mb-4">
+          Oops! Page Not Found
+        </h2>
+        <p class="text-base sm:text-lg text-[#5f6368] max-w-2xl mx-auto mb-2">
+          Looks like this page took a wrong turn. Don't worry, even the best websites have dead ends.
+        </p>
+        <p class="text-sm sm:text-base text-[#5f6368] max-w-xl mx-auto">
+          Let's get you back on track to building something great.
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-8 py-4 bg-[#1a73e8] text-white font-medium rounded-lg hover:bg-[#1765cc] transition-colors group"
+        >
+          <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Home
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#1a73e8] font-medium rounded-lg border-2 border-[#1a73e8] hover:bg-[#f8fbff] transition-colors"
+        >
+          Contact Us
+        </a>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="border-t border-gray-200 pt-12">
+        <h3 class="text-lg font-semibold text-[#202124] mb-6">
+          Or try one of these pages:
+        </h3>
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+          <a
+            href="/services"
+            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
+          >
+            Services
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+          <span class="text-gray-300">•</span>
+          <a
+            href="/work"
+            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
+          >
+            Our Work
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+          <span class="text-gray-300">•</span>
+          <a
+            href="/about"
+            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
+          >
+            About Us
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+          <span class="text-gray-300">•</span>
+          <a
+            href="/pricing"
+            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
+          >
+            Pricing
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
