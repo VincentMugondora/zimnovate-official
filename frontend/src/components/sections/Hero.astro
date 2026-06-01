@@ -1,91 +1,252 @@
 ---
 // HeroSection.astro
 interface Props {
-  title?: string;
   subtitle?: string;
   buttonText?: string;
 }
 
 const {
-  title = "Launch Fast",
   subtitle =
-    "We help startups design, develop, and market digital experiences that turn ideas into impact.",
-  buttonText = "Get Started",
+    "For whatever matters most, make it easier for potential customers to find your business with Zimnovate.",
+  buttonText = "Start now",
 } = Astro.props;
 ---
 
-<section
-  class="min-h-screen bg-[#f5f5f5] flex items-center justify-center px-6 py-16 overflow-hidden"
->
-  <div
-    class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-0 items-center"
-  >
-    <!-- Content -->
-    <article class="space-y-6 relative z-20 lg:pr-16">
-      <header class="space-y-4">
-        <h1
-          class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tight text-[#4285f4]"
-        >
-          {title}
-          <br />
-          <span class="text-neutral-900">With Our Agency</span>
-        </h1>
+<section class="relative bg-white px-10 pt-20 pb-[120px] overflow-hidden">
+  <div class="max-w-[1400px] mx-auto">
+    <div class="flex items-center justify-between gap-8">
+      <!-- Hero Title -->
+      <h1 class="relative z-20 text-left text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-[1.05] font-medium tracking-[-2px] flex-1">
+        <span id="rotating-text" class="block text-[#1a73e8]"></span>
+        <span class="block text-[#202124]">
+          with Zimnovate<span class="text-[#202124]">.</span>
+          <span class="pause-control inline-flex ml-2 w-8 h-8 rounded-full bg-[#e8eaed] items-center justify-center align-middle translate-y-[-12px]">
+            <span class="pause-bars"></span>
+          </span>
+        </span>
+      </h1>
 
-        <p
-          class="max-w-md text-sm sm:text-base leading-relaxed text-neutral-600"
-        >
-          {subtitle}
-        </p>
-      </header>
+      <!-- Shopping Card Cluster -->
+      <div class="shop-cluster relative z-10 w-[360px] h-[360px] rounded-full bg-[#d8e6fb] flex items-center justify-center flex-shrink-0">
+      <article id="product-card" class="shop-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] bg-white rounded-[14px] shadow-[0_6px_24px_rgba(0,0,0,0.12)] overflow-hidden pb-3.5">
+        <!-- Shopping Pill -->
+        <div class="shop-pill absolute -top-3.5 left-4 bg-[#1a73e8] text-white text-[13px] font-medium px-3.5 py-1.5 pl-[26px] rounded-full flex items-center gap-1.5 shadow-[0_4px_12px_rgba(26,115,232,0.3)]">
+          <span class="absolute left-2.5 w-2.5 h-2.5 rounded-full bg-white"></span>
+          <span id="card-badge">Shopping</span>
+        </div>
 
-      <footer>
-        <button
-          class="bg-[#4285f4] hover:opacity-90 transition text-white text-sm font-medium px-6 py-3 rounded-xl"
-        >
-          {buttonText}
-        </button>
-      </footer>
-    </article>
+        <!-- Tag Bubble -->
+        <div class="tag-bubble absolute -top-[22px] -right-2.5 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] text-lg">
+          🏷️
+        </div>
 
-    <!-- Visual -->
-    <aside class="relative flex items-center justify-center lg:-ml-24">
-      <!-- Circle -->
-      <div
-        class="absolute w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-[#dce7ff]"
-      ></div>
-
-      <!-- Product Card -->
-      <article
-        class="relative z-10 w-[220px] bg-white rounded-3xl overflow-hidden shadow-xl"
-      >
-        <header
-          class="absolute top-4 left-4 bg-[#4285f4] text-white text-xs font-medium px-4 py-2 rounded-full"
-        >
-          Web Design
-        </header>
-
+        <!-- Card Image -->
         <figure>
           <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f"
-            alt="Modern website design and development"
-            class="w-full h-[220px] object-cover"
+            id="card-image"
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+            alt="Product showcase"
+            class="w-full h-[150px] object-cover"
           />
         </figure>
 
-        <section class="p-4">
-          <h2 class="text-lg font-semibold text-[#4285f4]">
-            Website Launch
-          </h2>
-
-          <p class="mt-1 text-xs text-neutral-500">
-            Explore our solutions
+        <!-- Card Content -->
+        <section class="pt-3 px-3.5">
+          <h4 id="card-title" class="text-[17px] font-medium text-[#202124] mb-1">
+            Footwear Sale
+          </h4>
+          <p id="card-desc" class="text-[13px] text-[#5f6368] mb-2">
+            Explore collections
           </p>
-
-          <p class="mt-3 text-sm tracking-widest text-yellow-400">
-            ★★★★★
-          </p>
+          <div class="flex justify-between items-center text-[11px] text-[#80868b]">
+            <span id="card-url">example-business.com</span>
+            <span class="stars text-[#fbbc05] text-xs tracking-wider">★★★★★</span>
+          </div>
         </section>
       </article>
-    </aside>
+    </div>
+
+    </div>
+
+    <!-- Subtitle -->
+    <p class="relative z-20 mt-8 text-base text-left text-[#5f6368] max-w-[760px]">
+      {subtitle}
+    </p>
+
+    <!-- CTA Button -->
+    <div class="relative z-20 mt-7 text-left">
+      <button class="px-7 py-3 text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
+        {buttonText}
+      </button>
+    </div>
   </div>
 </section>
+
+<style>
+  .pause-bars::before,
+  .pause-bars::after {
+    content: '';
+    width: 3px;
+    height: 12px;
+    background: #5f6368;
+    margin: 0 1.5px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .fade-out {
+    animation: fadeOut 0.6s ease-out forwards;
+  }
+
+  @media (max-width: 1200px) {
+    .flex.items-center.justify-between {
+      flex-direction: column;
+    }
+
+    h1 {
+      text-align: center !important;
+    }
+
+    .shop-cluster {
+      margin-top: 30px;
+    }
+
+    p, .text-left {
+      text-align: center !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    h1 {
+      font-size: 56px !important;
+    }
+  }
+</style>
+
+<script>
+  const phrases = [
+    {
+      text: "Drive sales",
+      badge: "Shopping",
+      title: "Footwear Sale",
+      desc: "Explore collections",
+      url: "example-business.com",
+      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+    },
+    {
+      text: "Build brands",
+      badge: "Marketing",
+      title: "Brand Solutions",
+      desc: "Grow your reach",
+      url: "zimnovate.com",
+      image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400"
+    },
+    {
+      text: "Scale fast",
+      badge: "Growth",
+      title: "Scale Services",
+      desc: "Expand globally",
+      url: "growth.example.com",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400"
+    },
+    {
+      text: "Launch products",
+      badge: "Development",
+      title: "Product Launch",
+      desc: "Ship with confidence",
+      url: "launch.example.com",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"
+    },
+    {
+      text: "Reach customers",
+      badge: "Digital Ads",
+      title: "Ad Campaigns",
+      desc: "Target precisely",
+      url: "ads.example.com",
+      image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=400"
+    },
+  ];
+
+  let currentIndex = 0;
+  const rotatingText = document.getElementById("rotating-text");
+  const cardBadge = document.getElementById("card-badge");
+  const cardTitle = document.getElementById("card-title");
+  const cardDesc = document.getElementById("card-desc");
+  const cardUrl = document.getElementById("card-url");
+  const cardImage = document.getElementById("card-image");
+  const productCard = document.getElementById("product-card");
+
+  function updateText() {
+    if (!rotatingText) return;
+
+    // Fade out
+    rotatingText.classList.remove("fade-in");
+    rotatingText.classList.add("fade-out");
+    productCard?.classList.add("fade-out");
+
+    setTimeout(() => {
+      // Update text
+      currentIndex = (currentIndex + 1) % phrases.length;
+      const currentPhrase = phrases[currentIndex];
+
+      rotatingText.textContent = currentPhrase.text;
+
+      // Update card content
+      if (cardBadge) cardBadge.textContent = currentPhrase.badge;
+      if (cardTitle) cardTitle.textContent = currentPhrase.title;
+      if (cardDesc) cardDesc.textContent = currentPhrase.desc;
+      if (cardUrl) cardUrl.textContent = currentPhrase.url;
+      if (cardImage) cardImage.src = currentPhrase.image;
+
+      // Fade in
+      rotatingText.classList.remove("fade-out");
+      rotatingText.classList.add("fade-in");
+      productCard?.classList.remove("fade-out");
+      productCard?.classList.add("fade-in");
+    }, 600);
+  }
+
+  // Initialize with first phrase
+  if (rotatingText) {
+    const firstPhrase = phrases[0];
+    rotatingText.textContent = firstPhrase.text;
+    rotatingText.classList.add("fade-in");
+
+    if (cardBadge) cardBadge.textContent = firstPhrase.badge;
+    if (cardTitle) cardTitle.textContent = firstPhrase.title;
+    if (cardDesc) cardDesc.textContent = firstPhrase.desc;
+    if (cardUrl) cardUrl.textContent = firstPhrase.url;
+    if (cardImage) cardImage.src = firstPhrase.image;
+
+    // Rotate every 3 seconds
+    setInterval(updateText, 3000);
+  }
+</script>
