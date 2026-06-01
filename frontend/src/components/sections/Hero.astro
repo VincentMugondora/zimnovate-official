@@ -12,31 +12,28 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative bg-white px-10 pt-20 pb-[120px] overflow-hidden">
+<section class="relative bg-white px-4 sm:px-6 md:px-10 pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-20 md:pb-[120px] overflow-hidden">
   <div class="max-w-[1400px] mx-auto">
-    <div class="flex items-center justify-between gap-8">
+    <div class="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-0">
       <!-- Hero Title -->
-      <h1 class="relative z-20 text-left text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-[1.05] font-medium tracking-[-2px] flex-1">
+      <h1 class="relative z-20 text-center lg:text-left text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[96px] leading-[1.05] font-medium tracking-[-2px] lg:pr-8">
         <span id="rotating-text" class="block text-[#1a73e8]"></span>
         <span class="block text-[#202124]">
           with Zimnovate<span class="text-[#202124]">.</span>
-          <span class="pause-control inline-flex ml-2 w-8 h-8 rounded-full bg-[#e8eaed] items-center justify-center align-middle translate-y-[-12px]">
-            <span class="pause-bars"></span>
-          </span>
         </span>
       </h1>
 
       <!-- Shopping Card Cluster -->
-      <div class="shop-cluster relative z-10 w-[360px] h-[360px] rounded-full bg-[#d8e6fb] flex items-center justify-center flex-shrink-0">
-      <article id="product-card" class="shop-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] bg-white rounded-[14px] shadow-[0_6px_24px_rgba(0,0,0,0.12)] overflow-hidden pb-3.5">
+      <div class="shop-cluster relative z-10 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[360px] md:h-[360px] rounded-full flex items-center justify-center flex-shrink-0 lg:-ml-20 transition-colors duration-600">
+      <article id="product-card" class="shop-card absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] sm:w-[200px] md:w-[220px] bg-white rounded-[14px] shadow-[0_6px_24px_rgba(0,0,0,0.12)] overflow-hidden pb-3.5">
         <!-- Shopping Pill -->
-        <div class="shop-pill absolute -top-3.5 left-4 bg-[#1a73e8] text-white text-[13px] font-medium px-3.5 py-1.5 pl-[26px] rounded-full flex items-center gap-1.5 shadow-[0_4px_12px_rgba(26,115,232,0.3)]">
-          <span class="absolute left-2.5 w-2.5 h-2.5 rounded-full bg-white"></span>
+        <div class="shop-pill absolute -top-3 sm:-top-3.5 left-3 sm:left-4 bg-[#1a73e8] text-white text-[11px] sm:text-[13px] font-medium px-3 sm:px-3.5 py-1 sm:py-1.5 pl-5 sm:pl-[26px] rounded-full flex items-center gap-1.5 shadow-[0_4px_12px_rgba(26,115,232,0.3)]">
+          <span class="absolute left-2 sm:left-2.5 w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white"></span>
           <span id="card-badge">Shopping</span>
         </div>
 
         <!-- Tag Bubble -->
-        <div class="tag-bubble absolute -top-[22px] -right-2.5 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] text-lg">
+        <div class="tag-bubble absolute -top-5 sm:-top-[22px] -right-2 sm:-right-2.5 w-8 sm:w-9 h-8 sm:h-9 bg-white rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] text-base sm:text-lg">
           🏷️
         </div>
 
@@ -46,21 +43,21 @@ const {
             id="card-image"
             src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
             alt="Product showcase"
-            class="w-full h-[150px] object-cover"
+            class="w-full h-[120px] sm:h-[140px] md:h-[150px] object-cover"
           />
         </figure>
 
         <!-- Card Content -->
-        <section class="pt-3 px-3.5">
-          <h4 id="card-title" class="text-[17px] font-medium text-[#202124] mb-1">
+        <section class="pt-2.5 sm:pt-3 px-3 sm:px-3.5">
+          <h4 id="card-title" class="text-[15px] sm:text-[17px] font-medium text-[#202124] mb-1">
             Footwear Sale
           </h4>
-          <p id="card-desc" class="text-[13px] text-[#5f6368] mb-2">
+          <p id="card-desc" class="text-[12px] sm:text-[13px] text-[#5f6368] mb-2">
             Explore collections
           </p>
-          <div class="flex justify-between items-center text-[11px] text-[#80868b]">
-            <span id="card-url">example-business.com</span>
-            <span class="stars text-[#fbbc05] text-xs tracking-wider">★★★★★</span>
+          <div class="flex justify-between items-center text-[10px] sm:text-[11px] text-[#80868b]">
+            <span id="card-url" class="truncate mr-2">example-business.com</span>
+            <span class="stars text-[#fbbc05] text-[11px] sm:text-xs tracking-wider flex-shrink-0">★★★★★</span>
           </div>
         </section>
       </article>
@@ -68,16 +65,20 @@ const {
 
     </div>
 
-    <!-- Subtitle -->
-    <p class="relative z-20 mt-8 text-base text-left text-[#5f6368] max-w-[760px]">
-      {subtitle}
-    </p>
+    <div class="flex justify-center mt-8 sm:mt-10 md:mt-12">
+      <div class="w-full px-4 sm:px-0 lg:w-auto" style="max-width: 100%; lg:max-width: calc(100% - 360px + 80px);">
+        <!-- Subtitle -->
+        <p class="relative z-20 text-sm sm:text-base text-center lg:text-left text-[#5f6368] max-w-[760px] lg:mx-0 mx-auto">
+          {subtitle}
+        </p>
 
-    <!-- CTA Button -->
-    <div class="relative z-20 mt-7 text-left">
-      <button class="px-7 py-3 text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
-        {buttonText}
-      </button>
+        <!-- CTA Button -->
+        <div class="relative z-20 mt-5 sm:mt-7 text-center lg:text-left">
+          <button class="px-6 sm:px-7 py-2.5 sm:py-3 text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
+            {buttonText}
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -124,29 +125,26 @@ const {
     animation: fadeOut 0.6s ease-out forwards;
   }
 
-  @media (max-width: 1200px) {
-    .flex.items-center.justify-between {
-      flex-direction: column;
+  @media (max-width: 1023px) {
+    .lg\:flex-row {
+      gap: 2rem;
     }
 
-    h1 {
-      text-align: center !important;
-    }
-
-    .shop-cluster {
-      margin-top: 30px;
-    }
-
-    p, .text-left {
-      text-align: center !important;
-      margin-left: auto;
-      margin-right: auto;
+    .lg\:-ml-20 {
+      margin-left: 0 !important;
     }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 640px) {
     h1 {
-      font-size: 56px !important;
+      font-size: 2.5rem !important;
+      line-height: 1.1 !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 2rem !important;
     }
   }
 </style>
@@ -155,6 +153,8 @@ const {
   const phrases = [
     {
       text: "Drive sales",
+      color: "#1a73e8",
+      circleColor: "#d8e6fb",
       badge: "Shopping",
       title: "Footwear Sale",
       desc: "Explore collections",
@@ -163,6 +163,8 @@ const {
     },
     {
       text: "Build brands",
+      color: "#ea4335",
+      circleColor: "#fce8e6",
       badge: "Marketing",
       title: "Brand Solutions",
       desc: "Grow your reach",
@@ -171,6 +173,8 @@ const {
     },
     {
       text: "Scale fast",
+      color: "#34a853",
+      circleColor: "#e6f4ea",
       badge: "Growth",
       title: "Scale Services",
       desc: "Expand globally",
@@ -179,6 +183,8 @@ const {
     },
     {
       text: "Launch products",
+      color: "#fbbc05",
+      circleColor: "#fef7e0",
       badge: "Development",
       title: "Product Launch",
       desc: "Ship with confidence",
@@ -187,6 +193,8 @@ const {
     },
     {
       text: "Reach customers",
+      color: "#9334e6",
+      circleColor: "#f3e8ff",
       badge: "Digital Ads",
       title: "Ad Campaigns",
       desc: "Target precisely",
@@ -197,6 +205,7 @@ const {
 
   let currentIndex = 0;
   const rotatingText = document.getElementById("rotating-text");
+  const shopCluster = document.querySelector(".shop-cluster");
   const cardBadge = document.getElementById("card-badge");
   const cardTitle = document.getElementById("card-title");
   const cardDesc = document.getElementById("card-desc");
@@ -207,7 +216,7 @@ const {
   function updateText() {
     if (!rotatingText) return;
 
-    // Fade out
+    // Fade out only the rotating text
     rotatingText.classList.remove("fade-in");
     rotatingText.classList.add("fade-out");
     productCard?.classList.add("fade-out");
@@ -218,6 +227,8 @@ const {
       const currentPhrase = phrases[currentIndex];
 
       rotatingText.textContent = currentPhrase.text;
+      rotatingText.style.color = currentPhrase.color;
+      if (shopCluster) shopCluster.style.backgroundColor = currentPhrase.circleColor;
 
       // Update card content
       if (cardBadge) cardBadge.textContent = currentPhrase.badge;
@@ -226,7 +237,7 @@ const {
       if (cardUrl) cardUrl.textContent = currentPhrase.url;
       if (cardImage) cardImage.src = currentPhrase.image;
 
-      // Fade in
+      // Fade in only the rotating text
       rotatingText.classList.remove("fade-out");
       rotatingText.classList.add("fade-in");
       productCard?.classList.remove("fade-out");
@@ -238,6 +249,8 @@ const {
   if (rotatingText) {
     const firstPhrase = phrases[0];
     rotatingText.textContent = firstPhrase.text;
+    rotatingText.style.color = firstPhrase.color;
+    if (shopCluster) shopCluster.style.backgroundColor = firstPhrase.circleColor;
     rotatingText.classList.add("fade-in");
 
     if (cardBadge) cardBadge.textContent = firstPhrase.badge;
