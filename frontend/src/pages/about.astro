@@ -88,34 +88,51 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
     </section>
 
     <!-- Values Section -->
-    <section class="section-padding bg-neutral-50">
+    <section class="section-padding bg-[#f8f9fa]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          heading="What We Stand For"
-          body="The principles that guide every project we take on."
-        />
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#202124] mb-4">What We Stand For</h2>
+          <p class="text-base text-[#5f6368] max-w-2xl mx-auto">
+            The principles that guide every project we take on.
+          </p>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-          <div class="text-center">
-            <div class="text-5xl mb-4">🎯</div>
-            <h3 class="text-xl font-bold text-neutral-900 mb-3">Results First</h3>
-            <p class="text-neutral-600">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Value 1 -->
+          <div class="bg-white border-2 border-[#1a73e8] rounded-2xl p-8 hover:shadow-xl transition-all">
+            <div class="w-16 h-16 bg-[#e8f0fe] rounded-xl flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-[#1a73e8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#202124] mb-3">Results First</h3>
+            <p class="text-[#5f6368] leading-relaxed">
               We measure success by your growth, not our deliverables. Every decision is driven by what will move your business forward.
             </p>
           </div>
 
-          <div class="text-center">
-            <div class="text-5xl mb-4">💪</div>
-            <h3 class="text-xl font-bold text-neutral-900 mb-3">Built for Africa</h3>
-            <p class="text-neutral-600">
-              We design for real African conditions — slow networks, mobile users, and limited data. Because your customers deserve better.
+          <!-- Value 2 -->
+          <div class="bg-white border-2 border-[#34a853] rounded-2xl p-8 hover:shadow-xl transition-all">
+            <div class="w-16 h-16 bg-[#e6f4ea] rounded-xl flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-[#34a853]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#202124] mb-3">Built for Performance</h3>
+            <p class="text-[#5f6368] leading-relaxed">
+              We design for real conditions — slow networks, mobile users, and limited data. Because your customers deserve better experiences.
             </p>
           </div>
 
-          <div class="text-center">
-            <div class="text-5xl mb-4">🤝</div>
-            <h3 class="text-xl font-bold text-neutral-900 mb-3">True Partnership</h3>
-            <p class="text-neutral-600">
+          <!-- Value 3 -->
+          <div class="bg-white border-2 border-[#FBBC05] rounded-2xl p-8 hover:shadow-xl transition-all">
+            <div class="w-16 h-16 bg-[#fef7e0] rounded-xl flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-[#FBBC05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#202124] mb-3">True Partnership</h3>
+            <p class="text-[#5f6368] leading-relaxed">
               We're not vendors. We're partners invested in your success. Your wins are our wins, and we're here for the long haul.
             </p>
           </div>
@@ -123,27 +140,119 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
       </div>
     </section>
 
-    <!-- Team Section -->
+    <!-- Why Choose Us Section -->
     <section class="section-padding bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          heading="The Team"
-          body="Designers, developers, and strategists passionate about African business."
-        />
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-          {[1, 2, 3].map((member) => (
-            <div class="text-center">
-              <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
-                <span class="text-5xl text-white/50">👤</span>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Image -->
+          <div class="order-2 lg:order-1">
+            <div class="relative">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop"
+                  alt="Team working together"
+                  class="w-full h-full object-cover"
+                />
               </div>
-              <h3 class="text-xl font-bold text-neutral-900 mb-1">Team Member</h3>
-              <p class="text-brand-500 mb-2">Role Title</p>
-              <p class="text-sm text-neutral-600">
-                Passionate about building digital experiences that work for African markets.
-              </p>
+              <!-- Floating Badge -->
+              <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-6 border border-[#e8e8e8]">
+                <div class="text-3xl font-bold text-[#1a73e8] mb-1">5+</div>
+                <div class="text-sm text-[#5f6368]">Years Combined Experience</div>
+              </div>
             </div>
-          ))}
+          </div>
+
+          <!-- Content -->
+          <div class="order-1 lg:order-2">
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#202124] mb-6">
+              Why Businesses Choose Us
+            </h2>
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="w-12 h-12 bg-[#e8f0fe] rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#1a73e8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#202124] mb-2">Fast Turnaround</h3>
+                  <p class="text-[#5f6368]">
+                    We move quickly without sacrificing quality. Launch MVPs in weeks, not months.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="w-12 h-12 bg-[#e6f4ea] rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#34a853]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#202124] mb-2">Quality Guaranteed</h3>
+                  <p class="text-[#5f6368]">
+                    Every project goes through rigorous testing to ensure performance and reliability.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="w-12 h-12 bg-[#fef7e0] rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#FBBC05]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#202124] mb-2">Transparent Pricing</h3>
+                  <p class="text-[#5f6368]">
+                    No hidden fees, no surprise costs. You'll know exactly what you're paying for.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0">
+                  <div class="w-12 h-12 bg-[#fce8e6] rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-[#EA4335]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#202124] mb-2">Ongoing Support</h3>
+                  <p class="text-[#5f6368]">
+                    We're with you after launch. Updates, maintenance, and support when you need it.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-[#202124]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+          Ready to Work Together?
+        </h2>
+        <p class="text-lg text-[#e8e8e8] mb-8 max-w-2xl mx-auto">
+          Let's discuss your project and see how we can help your business grow
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact" class="px-8 py-4 bg-[#1a73e8] text-white text-base font-medium rounded hover:bg-[#1765cc] transition-colors">
+            Get in Touch
+          </a>
+          <a href="/work" class="px-8 py-4 bg-transparent border-2 border-white text-white text-base font-medium rounded hover:bg-white hover:text-[#202124] transition-all">
+            View Our Work
+          </a>
         </div>
       </div>
     </section>
