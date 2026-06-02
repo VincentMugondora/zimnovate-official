@@ -51,28 +51,33 @@ const currentPath = Astro.url.pathname;
       <!-- Right side: Search + CTA Button -->
       <div class="hidden lg:flex items-center gap-3.5">
         <div class="relative">
+          <label for="desktop-search" class="sr-only">Search</label>
           <input
+            id="desktop-search"
             type="search"
             placeholder="Search..."
+            aria-label="Search our website"
             class="w-64 px-4 py-[10px] pl-10 text-sm border border-[#dadce0] rounded hover:border-[#c6dafc] focus:outline-none focus:border-[#1a73e8] focus:shadow-sm transition-all"
           />
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5f6368]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5f6368]" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
-        <button class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
+        <a href="/contact" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
           Start now
-        </button>
+        </a>
       </div>
 
       <!-- Mobile Menu Button -->
       <button
         type="button"
         class="lg:hidden p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
-        aria-label="Toggle menu"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
         id="mobile-menu-button"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
@@ -103,18 +108,21 @@ const currentPath = Astro.url.pathname;
         <!-- Mobile Search & CTA -->
         <div class="flex flex-col gap-2 mt-2 px-4">
           <div class="relative">
+            <label for="mobile-search" class="sr-only">Search</label>
             <input
+              id="mobile-search"
               type="search"
               placeholder="Search..."
+              aria-label="Search our website"
               class="w-full px-4 py-3 pl-10 text-sm border border-[#dadce0] rounded focus:outline-none focus:border-[#1a73e8] transition-all"
             />
-            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5f6368]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5f6368]" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <button class="px-5 py-3 text-sm font-medium text-white bg-[#1a73e8] rounded hover:bg-[#1765cc] transition-colors">
+          <a href="/contact" class="px-5 py-3 text-sm font-medium text-white bg-[#1a73e8] rounded hover:bg-[#1765cc] transition-colors text-center">
             Start now
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -127,7 +135,8 @@ const currentPath = Astro.url.pathname;
   const menu = document.getElementById('mobile-menu');
 
   button?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
+    const isHidden = menu?.classList.toggle('hidden');
+    button.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
   });
 
   // Close mobile menu when clicking outside
@@ -135,6 +144,21 @@ const currentPath = Astro.url.pathname;
     const target = e.target as HTMLElement;
     if (!target.closest('nav') && !menu?.classList.contains('hidden')) {
       menu?.classList.add('hidden');
+      button?.setAttribute('aria-expanded', 'false');
     }
   });
 </script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>

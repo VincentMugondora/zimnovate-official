@@ -23,11 +23,11 @@ const footerLinks = {
 };
 ---
 
-<footer class="bg-neutral-900 text-neutral-300">
+<footer class="bg-neutral-900 text-neutral-300" role="contentinfo">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
       <!-- Brand Column -->
-      <div class="lg:col-span-1">
+      <div class="lg:col-span-1" role="region" aria-label="Company information">
         <a href="/" class="flex items-center gap-1 text-[22px] font-normal mb-4">
           <span class="text-[#4285F4]">Z</span>
           <span class="text-[#EA4335]">i</span>
@@ -67,7 +67,7 @@ const footerLinks = {
       </div>
 
       <!-- Services Column -->
-      <div>
+      <nav aria-label="Services">
         <h3 class="font-semibold text-white mb-4">Services</h3>
         <ul class="space-y-2">
           {footerLinks.services.map((link) => (
@@ -81,10 +81,10 @@ const footerLinks = {
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
 
       <!-- Company Column -->
-      <div>
+      <nav aria-label="Company">
         <h3 class="font-semibold text-white mb-4">Company</h3>
         <ul class="space-y-2">
           {footerLinks.company.map((link) => (
@@ -98,10 +98,10 @@ const footerLinks = {
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
 
       <!-- Contact Column -->
-      <div>
+      <address class="not-italic">
         <h3 class="font-semibold text-white mb-4">Get in Touch</h3>
         <ul class="space-y-2 text-sm">
           <li>
@@ -115,10 +115,10 @@ const footerLinks = {
             </a>
           </li>
           <li class="text-neutral-400 text-xs pt-1">
-            Mon-Fri 09:00 - 18:00 (CAT)
+            <time>Mon-Fri 09:00 - 18:00 (CAT)</time>
           </li>
         </ul>
-      </div>
+      </address>
     </div>
 
     <!-- Bottom Bar -->
