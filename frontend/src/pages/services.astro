@@ -2,14 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Button from '../components/ui/Button.astro';
 
 const services = [
   {
     title: 'Branding',
-    tagline: 'Build a memorable identity that resonates with African audiences',
-    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities that are culturally resonant, strategically positioned, and built to last in competitive African markets.',
+    tagline: 'Build a memorable identity that resonates',
+    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities that are strategically positioned and built to last in competitive markets.',
     features: [
       'Brand strategy & positioning',
       'Logo & visual identity design',
@@ -17,13 +15,13 @@ const services = [
       'Messaging & tone of voice',
       'Marketing collateral design',
     ],
-    icon: '🎨',
-    href: '/services/branding',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop',
+    color: '#EA4335',
   },
   {
     title: 'UI/UX Design',
-    tagline: 'Interfaces optimized for mobile-first African users',
-    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices, load instantly on slow connections, and guide visitors toward clear actions.',
+    tagline: 'Interfaces optimized for mobile-first users',
+    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices and guide visitors toward clear actions that drive business results.',
     features: [
       'User research & journey mapping',
       'Wireframing & prototyping',
@@ -31,13 +29,13 @@ const services = [
       'Conversion-focused interfaces',
       'Usability testing & optimization',
     ],
-    icon: '📱',
-    href: '/services/ui-ux',
+    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=800&fit=crop',
+    color: '#1a73e8',
   },
   {
     title: 'Web Development',
-    tagline: 'Lightning-fast websites that load in under 2 seconds',
-    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with African network conditions in mind — because your website should work beautifully everywhere, not just on fast Wi-Fi.',
+    tagline: 'Lightning-fast websites that perform',
+    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with performance in mind — because your website should work beautifully everywhere, from 5G to 3G connections.',
     features: [
       'Custom website development',
       'Performance optimization (<2s load)',
@@ -45,13 +43,13 @@ const services = [
       'Mobile-responsive code',
       'CMS integration & training',
     ],
-    icon: '⚡',
-    href: '/services/web-development',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=800&fit=crop',
+    color: '#34a853',
   },
   {
     title: 'Digital Marketing',
     tagline: 'Growth strategies with measurable ROI',
-    description: 'Marketing that actually moves the needle. We create data-driven campaigns tailored for African markets — from SEO and content marketing to paid ads and social media. Every strategy is designed to attract, convert, and retain customers.',
+    description: 'Marketing that actually moves the needle. We create data-driven campaigns from SEO and content marketing to paid ads and social media. Every strategy is designed to attract qualified leads, convert them to customers, and retain them for the long term.',
     features: [
       'SEO & content strategy',
       'Social media management',
@@ -59,65 +57,183 @@ const services = [
       'Email marketing automation',
       'Analytics & performance tracking',
     ],
-    icon: '📈',
-    href: '/services/digital-marketing',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop',
+    color: '#FBBC05',
   },
 ];
 ---
 
 <BaseLayout
-  title="Services — Zimnovate Digital Agency"
+  title="Solutions — Zimnovate Digital Agency"
   description="Complete digital ecosystems for African businesses. From branding and UI/UX to web development and marketing — we deliver results, not just deliverables."
 >
   <Header />
   <main>
-    <!-- Page Header -->
-    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          label="Services"
-          heading="Complete Digital Ecosystems"
-          body="From brand identity to digital growth, we deliver everything African businesses need to succeed online."
-        />
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-4 sm:px-6 md:px-10 bg-white overflow-hidden">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- Text Content -->
+          <div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#202124] mb-6 leading-tight">
+              Solutions Built for Growth
+            </h1>
+            <p class="text-lg sm:text-xl text-[#5f6368] mb-8 leading-relaxed">
+              From brand identity to digital marketing, we deliver complete digital ecosystems that help businesses succeed online.
+            </p>
+            <a href="#services" class="inline-flex items-center gap-2 px-6 py-3 bg-[#1a73e8] text-white text-sm font-medium rounded hover:bg-[#1765cc] transition-colors">
+              Explore Our Services
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Rotating Service Image -->
+          <div class="relative hidden lg:block">
+            <div id="service-showcase" class="relative aspect-square rounded-3xl overflow-hidden shadow-2xl transition-all duration-700">
+              <img
+                id="showcase-image"
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=800&fit=crop"
+                alt="Service showcase"
+                class="w-full h-full object-cover transition-opacity duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+              <!-- Service Overlay -->
+              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div id="showcase-badge" class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium mb-3">
+                  Branding
+                </div>
+                <h3 id="showcase-title" class="text-2xl sm:text-3xl font-bold mb-2">
+                  Build a Memorable Identity
+                </h3>
+                <p id="showcase-description" class="text-white/90 text-sm">
+                  Strategic brand positioning that resonates with your audience
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Services List -->
-    <section class="section-padding bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+    <script>
+      const showcaseServices = [
+        {
+          badge: 'Branding',
+          title: 'Build a Memorable Identity',
+          description: 'Strategic brand positioning that resonates with your audience',
+          image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=800&fit=crop',
+          color: '#EA4335'
+        },
+        {
+          badge: 'UI/UX Design',
+          title: 'Craft Beautiful Experiences',
+          description: 'Intuitive interfaces optimized for mobile-first users',
+          image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=800&fit=crop',
+          color: '#1a73e8'
+        },
+        {
+          badge: 'Web Development',
+          title: 'Build Fast & Scalable',
+          description: 'Lightning-fast websites that perform flawlessly',
+          image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=800&fit=crop',
+          color: '#34a853'
+        },
+        {
+          badge: 'Digital Marketing',
+          title: 'Grow Your Reach',
+          description: 'Data-driven campaigns with measurable ROI',
+          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=800&fit=crop',
+          color: '#FBBC05'
+        }
+      ];
+
+      let currentServiceIndex = 0;
+      const showcaseImage = document.getElementById('showcase-image');
+      const showcaseBadge = document.getElementById('showcase-badge');
+      const showcaseTitle = document.getElementById('showcase-title');
+      const showcaseDescription = document.getElementById('showcase-description');
+      const showcaseContainer = document.getElementById('service-showcase');
+
+      function updateShowcase() {
+        if (!showcaseImage || !showcaseBadge || !showcaseTitle || !showcaseDescription) return;
+
+        // Fade out
+        showcaseImage.style.opacity = '0';
+
+        setTimeout(() => {
+          currentServiceIndex = (currentServiceIndex + 1) % showcaseServices.length;
+          const service = showcaseServices[currentServiceIndex];
+
+          // Update content
+          showcaseImage.src = service.image;
+          showcaseBadge.textContent = service.badge;
+          showcaseTitle.textContent = service.title;
+          showcaseDescription.textContent = service.description;
+
+          // Fade in
+          showcaseImage.style.opacity = '1';
+        }, 700);
+      }
+
+      // Auto-rotate every 4 seconds
+      setInterval(updateShowcase, 4000);
+    </script>
+
+    <!-- Services Sections -->
+    <section id="services" class="py-20 px-4 sm:px-6 md:px-10 bg-[#f8f9fa]">
+      <div class="max-w-[1400px] mx-auto space-y-32">
         {services.map((service, index) => (
-          <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-            <div class={index % 2 === 1 ? 'lg:order-2' : ''}>
-              <div class="text-5xl mb-4">{service.icon}</div>
-              <h2 class="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+          <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center ${index % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
+            <!-- Text Content -->
+            <div class={index % 2 === 1 ? 'lg:col-start-2' : ''}>
+              <div class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-4" style={`background-color: ${service.color}20; color: ${service.color}`}>
                 {service.title}
-              </h2>
-              <p class="text-xl text-brand-500 mb-6">
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#202124] mb-4">
                 {service.tagline}
-              </p>
-              <p class="text-lg text-neutral-600 mb-8 leading-relaxed">
+              </h2>
+
+              <p class="text-base sm:text-lg text-[#5f6368] mb-8 leading-relaxed">
                 {service.description}
               </p>
 
-              <ul class="space-y-3 mb-8">
+              <!-- Features List -->
+              <div class="space-y-3 mb-8">
                 {service.features.map((feature) => (
-                  <li class="flex items-start gap-3">
-                    <svg class="w-6 h-6 text-brand-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-1" style={`color: ${service.color}`} fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                     </svg>
-                    <span class="text-neutral-700">{feature}</span>
-                  </li>
+                    <span class="text-[#5f6368]">{feature}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <Button href={service.href} variant="primary" size="lg">
-                Learn More
-              </Button>
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded text-sm font-medium text-white transition-all hover:translate-x-1 group"
+                style={`background-color: ${service.color}`}
+              >
+                Get Started
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
 
-            <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
-              <div class="aspect-square rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-2xl">
-                <div class="text-9xl opacity-20">{service.icon}</div>
+            <!-- Image -->
+            <div class={index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}>
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-tr opacity-10" style={`background-color: ${service.color}`}></div>
               </div>
             </div>
           </div>
@@ -125,22 +241,108 @@ const services = [
       </div>
     </section>
 
+    <!-- Stats Section -->
+    <section class="py-20 px-4 sm:px-6 md:px-10 bg-white">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#202124] mb-4">
+            Results That Speak
+          </h2>
+          <p class="text-base text-[#5f6368] max-w-2xl mx-auto">
+            We measure success by the impact we create for our clients
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="text-4xl sm:text-5xl font-bold text-[#1a73e8] mb-2">50+</div>
+            <div class="text-sm text-[#5f6368]">Projects Delivered</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl sm:text-5xl font-bold text-[#34a853] mb-2">98%</div>
+            <div class="text-sm text-[#5f6368]">Client Satisfaction</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl sm:text-5xl font-bold text-[#FBBC05] mb-2">2x</div>
+            <div class="text-sm text-[#5f6368]">Avg. Traffic Growth</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl sm:text-5xl font-bold text-[#EA4335] mb-2">< 2s</div>
+            <div class="text-sm text-[#5f6368]">Page Load Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 px-4 sm:px-6 md:px-10 bg-[#f8f9fa]">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#202124] mb-4">
+            How We Work
+          </h2>
+          <p class="text-base text-[#5f6368] max-w-2xl mx-auto">
+            A proven process that delivers quality results, on time and within budget
+          </p>
+        </div>
+
+        <div class="relative">
+          <!-- Connection Line -->
+          <div class="hidden lg:block absolute top-8 left-0 right-0 h-0.5 bg-gradient-to-r from-[#1a73e8] via-[#34a853] via-[#FBBC05] to-[#EA4335]"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 bg-[#1a73e8] rounded-full flex items-center justify-center relative z-10">
+                <span class="text-2xl font-bold text-white">1</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#202124] mb-2">Discovery</h3>
+              <p class="text-sm text-[#5f6368]">We learn your goals, audience, and challenges to craft the perfect solution</p>
+            </div>
+
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 bg-[#34a853] rounded-full flex items-center justify-center relative z-10">
+                <span class="text-2xl font-bold text-white">2</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#202124] mb-2">Strategy</h3>
+              <p class="text-sm text-[#5f6368]">We create a detailed roadmap tailored to your specific needs and objectives</p>
+            </div>
+
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 bg-[#FBBC05] rounded-full flex items-center justify-center relative z-10">
+                <span class="text-2xl font-bold text-white">3</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#202124] mb-2">Execution</h3>
+              <p class="text-sm text-[#5f6368]">We design, build, and refine with continuous feedback and collaboration</p>
+            </div>
+
+            <div class="text-center">
+              <div class="w-16 h-16 mx-auto mb-4 bg-[#EA4335] rounded-full flex items-center justify-center relative z-10">
+                <span class="text-2xl font-bold text-white">4</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#202124] mb-2">Launch & Grow</h3>
+              <p class="text-sm text-[#5f6368]">We launch your project and provide ongoing support for continued success</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA Section -->
-    <section class="section-padding bg-neutral-900 text-white">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-display-md md:text-display-lg font-bold mb-6">
-          Not Sure Where to Start?
+    <section class="py-20 px-4 sm:px-6 md:px-10 bg-[#202124]">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+          Ready to Transform Your Business?
         </h2>
-        <p class="text-xl text-neutral-300 mb-8">
-          Get a free consultation and we'll recommend the right services for your business goals and budget.
+        <p class="text-lg text-[#e8e8e8] mb-10 max-w-2xl mx-auto">
+          Let's discuss your project and find the perfect solution to help your business grow and succeed online.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button href="/contact" variant="primary" size="lg">
+          <a href="/contact" class="px-8 py-4 bg-[#1a73e8] text-white text-base font-medium rounded hover:bg-[#1765cc] transition-colors">
             Schedule Free Consultation
-          </Button>
-          <Button href="/pricing" variant="ghost" size="lg">
-            View Pricing
-          </Button>
+          </a>
+          <a href="/work" class="px-8 py-4 bg-transparent border-2 border-white text-white text-base font-medium rounded hover:bg-white hover:text-[#202124] transition-all">
+            View Our Work
+          </a>
         </div>
       </div>
     </section>
