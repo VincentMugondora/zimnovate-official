@@ -142,7 +142,39 @@ const { post } = Astro.props;
 <BaseLayout
   title={`${post.title} | Zimnovate Blog`}
   description={post.excerpt}
+  image={post.image}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.excerpt,
+      "image": post.image,
+      "datePublished": post.date,
+      "dateModified": post.date,
+      "author": {
+        "@type": "Organization",
+        "name": post.author,
+        "url": "https://zimnovate.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Zimnovate",
+        "url": "https://zimnovate.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://zimnovate.com/logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://zimnovate.com/blog/${post.slug}`
+      },
+      "articleSection": post.category,
+      "keywords": post.category
+    })} />
+  </Fragment>
   <Header />
   <main>
     <!-- Article Header -->
