@@ -209,14 +209,14 @@ const {
   ];
 
   let currentIndex = 0;
-  const rotatingText = document.getElementById("rotating-text");
-  const shopCluster = document.querySelector(".shop-cluster");
-  const cardBadge = document.getElementById("card-badge");
-  const cardTitle = document.getElementById("card-title");
-  const cardDesc = document.getElementById("card-desc");
-  const cardUrl = document.getElementById("card-url");
-  const cardImage = document.getElementById("card-image");
-  const productCard = document.getElementById("product-card");
+  const rotatingText = document.getElementById("rotating-text") as HTMLElement | null;
+  const shopCluster = document.querySelector(".shop-cluster") as HTMLElement | null;
+  const cardBadge = document.getElementById("card-badge") as HTMLElement | null;
+  const cardTitle = document.getElementById("card-title") as HTMLElement | null;
+  const cardDesc = document.getElementById("card-desc") as HTMLElement | null;
+  const cardUrl = document.getElementById("card-url") as HTMLElement | null;
+  const cardImage = document.getElementById("card-image") as HTMLImageElement | null;
+  const productCard = document.getElementById("product-card") as HTMLElement | null;
 
   function updateText() {
     if (!rotatingText) return;
