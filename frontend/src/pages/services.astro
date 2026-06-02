@@ -15,7 +15,7 @@ const services = [
       'Messaging & tone of voice',
       'Marketing collateral design',
     ],
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop&fm=webp&q=80',
     color: '#EA4335',
   },
   {
@@ -29,7 +29,7 @@ const services = [
       'Conversion-focused interfaces',
       'Usability testing & optimization',
     ],
-    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=600&fit=crop&fm=webp&q=80',
     color: '#1a73e8',
   },
   {
@@ -43,7 +43,7 @@ const services = [
       'Mobile-responsive code',
       'CMS integration & training',
     ],
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&fm=webp&q=80',
     color: '#34a853',
   },
   {
@@ -57,7 +57,7 @@ const services = [
       'Email marketing automation',
       'Analytics & performance tracking',
     ],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&fm=webp&q=80',
     color: '#FBBC05',
   },
 ];
@@ -132,8 +132,11 @@ const services = [
               <div class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
                 <img
                   src={service.image}
+                  srcset={`${service.image.replace('w=800', 'w=600')} 600w, ${service.image} 800w, ${service.image.replace('w=800', 'w=1200')} 1200w`}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   alt={service.title}
                   class="w-full h-full object-cover"
+                  loading="lazy"
                 />
                 <div class="absolute inset-0 bg-gradient-to-tr opacity-10" style={`background-color: ${service.color}`}></div>
               </div>
