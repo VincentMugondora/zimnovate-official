@@ -70,117 +70,19 @@ const services = [
   <Header />
   <main>
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center px-4 sm:px-6 md:px-10 bg-white overflow-hidden py-20">
-      <div class="max-w-[1400px] mx-auto w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- Text Content -->
-          <div>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#202124] mb-6 leading-tight">
-              Solutions Built for Growth
-            </h1>
-            <p class="text-lg sm:text-xl text-[#5f6368] mb-8 leading-relaxed">
-              From brand identity to digital marketing, we deliver complete digital ecosystems that help businesses succeed online.
-            </p>
-            <a href="#services" class="inline-flex items-center gap-2 px-6 py-3 bg-[#1a73e8] text-white text-sm font-medium rounded hover:bg-[#1765cc] transition-colors">
-              Explore Our Services
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- Rotating Service Image -->
-          <div class="relative hidden lg:block">
-            <div id="service-showcase" class="relative aspect-square rounded-3xl overflow-hidden shadow-2xl transition-all duration-700">
-              <img
-                id="showcase-image"
-                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=800&fit=crop"
-                alt="Service showcase"
-                class="w-full h-full object-cover transition-opacity duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-
-              <!-- Service Overlay -->
-              <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
-                <div id="showcase-badge" class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium mb-3">
-                  Branding
-                </div>
-                <h3 id="showcase-title" class="text-2xl sm:text-3xl font-bold mb-2">
-                  Build a Memorable Identity
-                </h3>
-                <p id="showcase-description" class="text-white/90 text-sm">
-                  Strategic brand positioning that resonates with your audience
-                </p>
-              </div>
-            </div>
-          </div>
+    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-neutral-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-block px-3 py-1 bg-[#e8f0fe] rounded-full text-xs font-medium text-[#1a73e8] mb-4">
+          Solutions
         </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-[#202124] mb-6 leading-tight max-w-4xl mx-auto">
+          Complete Digital Ecosystems
+        </h1>
+        <p class="text-lg sm:text-xl text-[#5f6368] max-w-3xl mx-auto leading-relaxed">
+          From brand identity to digital growth, we deliver everything businesses need to succeed online.
+        </p>
       </div>
     </section>
-
-    <script>
-      const showcaseServices = [
-        {
-          badge: 'Branding',
-          title: 'Build a Memorable Identity',
-          description: 'Strategic brand positioning that resonates with your audience',
-          image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=800&fit=crop',
-          color: '#EA4335'
-        },
-        {
-          badge: 'UI/UX Design',
-          title: 'Craft Beautiful Experiences',
-          description: 'Intuitive interfaces optimized for mobile-first users',
-          image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=800&fit=crop',
-          color: '#1a73e8'
-        },
-        {
-          badge: 'Web Development',
-          title: 'Build Fast & Scalable',
-          description: 'Lightning-fast websites that perform flawlessly',
-          image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=800&fit=crop',
-          color: '#34a853'
-        },
-        {
-          badge: 'Digital Marketing',
-          title: 'Grow Your Reach',
-          description: 'Data-driven campaigns with measurable ROI',
-          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=800&fit=crop',
-          color: '#FBBC05'
-        }
-      ];
-
-      let currentServiceIndex = 0;
-      const showcaseImage = document.getElementById('showcase-image');
-      const showcaseBadge = document.getElementById('showcase-badge');
-      const showcaseTitle = document.getElementById('showcase-title');
-      const showcaseDescription = document.getElementById('showcase-description');
-      const showcaseContainer = document.getElementById('service-showcase');
-
-      function updateShowcase() {
-        if (!showcaseImage || !showcaseBadge || !showcaseTitle || !showcaseDescription) return;
-
-        // Fade out
-        showcaseImage.style.opacity = '0';
-
-        setTimeout(() => {
-          currentServiceIndex = (currentServiceIndex + 1) % showcaseServices.length;
-          const service = showcaseServices[currentServiceIndex];
-
-          // Update content
-          showcaseImage.src = service.image;
-          showcaseBadge.textContent = service.badge;
-          showcaseTitle.textContent = service.title;
-          showcaseDescription.textContent = service.description;
-
-          // Fade in
-          showcaseImage.style.opacity = '1';
-        }, 700);
-      }
-
-      // Auto-rotate every 4 seconds
-      setInterval(updateShowcase, 4000);
-    </script>
 
     <!-- Services Sections -->
     <section id="services" class="py-20 px-4 sm:px-6 md:px-10 bg-[#f8f9fa]">
