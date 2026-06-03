@@ -7,10 +7,10 @@ export function getStaticPaths() {
   const services = [
     {
       slug: 'branding',
-      title: 'Brand identity services for African businesses',
-      description: 'Build a memorable brand identity with strategic positioning, visual systems, and messaging designed for African markets.',
-      headline: 'Brand identity that resonates across Africa',
-      body: 'We create brand experiences that help startups and SMEs stand out, win trust, and convert customers with a strong visual identity, messaging system, and launch-ready brand toolkit.',
+      title: 'Zimbabwe brand identity services for African businesses',
+      description: 'Build a memorable brand identity with strategic positioning, visual systems, and messaging designed for Zimbabwe and African markets.',
+      headline: 'Brand identity that resonates in Zimbabwe and across Africa',
+      body: 'We create brand experiences that help startups and SMEs in Zimbabwe and Africa stand out, win trust, and convert customers with a strong visual identity, messaging system, and launch-ready brand toolkit.',
       features: [
         'Brand strategy and positioning',
         'Logo and visual identity design',
@@ -19,14 +19,14 @@ export function getStaticPaths() {
         'Launch-ready marketing collateral',
       ],
       image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=800&fit=crop',
-      keywords: 'African branding agency, brand identity design, logo design, brand strategy, Zimbabwe brand design',
+      keywords: 'Zimbabwe branding agency, African brand identity, logo design, brand strategy, Zimbabwe brand design',
     },
     {
       slug: 'ui-ux',
-      title: 'UI/UX design services for mobile-first African brands',
-      description: 'Design intuitive, conversion-focused user experiences that work beautifully on mobile, desktop and slower networks across Africa.',
-      headline: 'UI/UX design built for African users',
-      body: 'We craft interfaces that are clear, easy to use, and optimized for real customers in African markets. Our designs prioritize speed, accessibility, and conversion so your website or app delivers measurable results.',
+      title: 'Zimbabwe UI/UX design services for mobile-first African brands',
+      description: 'Design intuitive, conversion-focused user experiences that work beautifully on mobile, desktop and slower networks in Zimbabwe and across Africa.',
+      headline: 'UI/UX design built for Zimbabwean and African users',
+      body: 'We craft interfaces that are clear, easy to use, and optimized for real customers in Zimbabwe and African markets. Our designs prioritize speed, accessibility, and conversion so your website or app delivers measurable results.',
       features: [
         'User research and journey mapping',
         'Mobile-first responsive design',
@@ -35,14 +35,14 @@ export function getStaticPaths() {
         'Accessibility and performance-first UX',
       ],
       image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=800&fit=crop',
-      keywords: 'UI/UX design, mobile-first UX, African web design, conversion-focused design, responsive user experience',
+      keywords: 'Zimbabwe UI/UX design, African UX agency, mobile-first UX, conversion-focused design, responsive user experience',
     },
     {
       slug: 'web-development',
-      title: 'Web development services for fast, scalable African websites',
-      description: 'Build fast, SEO-friendly websites and web apps that perform well on mobile, desktop and slow connections across Africa.',
-      headline: 'Web development that performs in African markets',
-      body: 'Our development team builds websites and web apps that are fast, secure, and easy to manage. We focus on performance, SEO, and practical engineering so your digital product can scale with your business.',
+      title: 'Zimbabwe web development services for fast, scalable African websites',
+      description: 'Build fast, SEO-friendly websites and web apps that perform well on mobile, desktop and slow connections across Zimbabwe and Africa.',
+      headline: 'Web development that performs for Zimbabwean and African businesses',
+      body: 'Our development team builds websites and web apps that are fast, secure, and easy to manage. We focus on performance, SEO, and practical engineering so your digital product can scale with your business in Zimbabwe and across Africa.',
       features: [
         'Custom website development',
         'Performance optimization (<2s load)',
@@ -51,14 +51,14 @@ export function getStaticPaths() {
         'CMS integration and ongoing support',
       ],
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=800&fit=crop',
-      keywords: 'web development Africa, website development, SEO-friendly websites, fast web apps, Zimbabwe web development',
+      keywords: 'Zimbabwe web development, African website development, SEO-friendly websites, fast web apps, Zimbabwe web design',
     },
     {
       slug: 'digital-marketing',
-      title: 'Digital marketing services for African growth brands',
-      description: 'Drive demand with SEO, content marketing, social campaigns, and analytics-driven digital strategy tailored for African businesses.',
-      headline: 'Digital marketing that generates leads and sales',
-      body: 'We build growth systems that combine SEO, content, paid media, and analytics. Your brand gets the digital visibility, traffic, and leads it needs to scale in African markets.',
+      title: 'Zimbabwe digital marketing services for African growth brands',
+      description: 'Drive demand with SEO, content marketing, social campaigns, and analytics-driven digital strategy tailored for Zimbabwe and African businesses.',
+      headline: 'Digital marketing that generates leads for Zimbabwean and African brands',
+      body: 'We build growth systems that combine SEO, content, paid media, and analytics. Your brand gets the digital visibility, traffic, and leads it needs to scale in Zimbabwe and African markets.',
       features: [
         'SEO and content strategy',
         'Social media and paid campaign planning',
@@ -67,7 +67,7 @@ export function getStaticPaths() {
         'Market-specific growth planning for Africa',
       ],
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop',
-      keywords: 'digital marketing Africa, SEO services, content marketing, social media strategy, lead generation',
+      keywords: 'Zimbabwe digital marketing, African SEO services, content marketing, social media strategy, lead generation',
     },
   ]; 
 
@@ -108,6 +108,7 @@ const canonical = new URL(`/services/${service.slug}/`, Astro.site).toString();
         <div>
           <div class="prose prose-lg max-w-none text-[#5f6368]">
             <p>{service.description}</p>
+            <p>Zimnovate is based in Zimbabwe and helps businesses across Africa build digital services that rank locally, drive traffic, and convert more customers.</p>
             <h2>How we help your business</h2>
             <p>{service.body}</p>
             <h3>What you get</h3>
