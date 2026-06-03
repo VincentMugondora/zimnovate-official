@@ -205,6 +205,8 @@ const { post } = Astro.props;
             src={post.image}
             alt={post.title}
             class="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
