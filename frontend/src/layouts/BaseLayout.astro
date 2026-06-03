@@ -6,10 +6,11 @@ interface Props {
   description: string;
   image?: string;
   canonical?: string;
+  keywords?: string;
   noindex?: boolean;
 }
 
-const { title, description, image, canonical, noindex } = Astro.props;
+const { title, description, image, canonical, keywords, noindex } = Astro.props;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ?? new URL('/og-default.svg', Astro.site);
 const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
@@ -23,6 +24,7 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
     <meta name="google-site-verification" content="09ce7e9f5a1ed30f" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {keywords ? <meta name="keywords" content={keywords} /> : null}
     <meta name="author" content="Zimnovate" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
