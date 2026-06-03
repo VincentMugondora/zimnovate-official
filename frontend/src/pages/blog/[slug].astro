@@ -26,8 +26,8 @@ export async function getStaticPaths() {
       headers: DIRECTUS_TOKEN ? { Authorization: `Bearer ${DIRECTUS_TOKEN}` } : undefined,
     });
     const data = await res.json();
-    const items = data.data || data;
-    return items.map((p) => ({ params: { slug: p.slug }, props: { post: null } }));
+    const items: any[] = data.data || data;
+    return items.map((p: any) => ({ params: { slug: p.slug }, props: { post: null } }));
   } catch (err) {
     console.warn('Directus fetch failed, falling back to sample posts', err);
     return [{ params: { slug: '10-ways-to-speed-up-your-website' }, props: { post: null } }];

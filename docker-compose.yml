@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: zimnovate-postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Automatically run migration.sql on container startup to initialize tables
+      - ./docs/migration.sql:/docker-entrypoint-initdb.d/migration.sql
+    environment:
+      POSTGRES_DB: zimnovate
+      POSTGRES_USER: directus
+      POSTGRES_PASSWORD: directus_password
+    restart: unless-stopped
+
+  directus:
+    image: directus/directus:10.10.0
+    container_name: zimnovate-directus
+    ports:
+      - '8055:8055'
+    volumes:
+      - ./uploads:/directus/uploads
+    depends_on:
+      - database
+    environment:
+      KEY: 'zimnovate-key-replace-this-in-production'
+      SECRET: 'zimnovate-secret-replace-this-in-production'
+      
+      # Database connection
+      DB_CLIENT: 'pg'
+      DB_HOST: 'database'
+      DB_PORT: '5432'
+      DB_DATABASE: 'zimnovate'
+      DB_USER: 'directus'
+      DB_PASSWORD: 'directus_password'
+
+      # Directus admin user credentials
+      ADMIN_EMAIL: 'admin@zimnovate.local'
+      ADMIN_PASSWORD: 'admin_password_123'
+
+      # Enable CORS for the local Astro dev server
+      CORS_ENABLED: 'true'
+      CORS_ORIGIN: 'http://localhost:4321'
+      CORS_METHODS: 'GET,POST,OPTIONS'
+      CORS_ALLOWED_HEADERS: 'Content-Type,Authorization'
+      CORS_CREDENTIALS: 'true'
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
