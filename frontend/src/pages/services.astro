@@ -5,9 +5,10 @@ import Footer from '../components/layout/Footer.astro';
 
 const services = [
   {
+    slug: 'branding',
     title: 'Branding',
-    tagline: 'Build a memorable identity that resonates',
-    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities that are strategically positioned and built to last in competitive markets.',
+    tagline: 'Build a memorable identity that resonates in Zimbabwe',
+    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities for Zimbabwe and African markets that are strategically positioned to stand out locally and build long-term trust.',
     features: [
       'Brand strategy & positioning',
       'Logo & visual identity design',
@@ -19,9 +20,10 @@ const services = [
     color: '#EA4335',
   },
   {
+    slug: 'ui-ux',
     title: 'UI/UX Design',
-    tagline: 'Interfaces optimized for mobile-first users',
-    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices and guide visitors toward clear actions that drive business results.',
+    tagline: 'Interfaces optimized for mobile-first Zimbabwean users',
+    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices in Zimbabwe and across Africa, guiding visitors toward clear actions and stronger conversions.',
     features: [
       'User research & journey mapping',
       'Wireframing & prototyping',
@@ -33,9 +35,10 @@ const services = [
     color: '#1a73e8',
   },
   {
+    slug: 'web-development',
     title: 'Web Development',
-    tagline: 'Lightning-fast websites that perform',
-    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with performance in mind — because your website should work beautifully everywhere, from 5G to 3G connections.',
+    tagline: 'Lightning-fast websites that perform for Zimbabwe',
+    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with Zimbabwean and African audiences in mind, so your site works beautifully everywhere from 5G to 3G.',
     features: [
       'Custom website development',
       'Performance optimization (<2s load)',
@@ -47,9 +50,10 @@ const services = [
     color: '#34a853',
   },
   {
+    slug: 'digital-marketing',
     title: 'Digital Marketing',
-    tagline: 'Growth strategies with measurable ROI',
-    description: 'Marketing that actually moves the needle. We create data-driven campaigns from SEO and content marketing to paid ads and social media. Every strategy is designed to attract qualified leads, convert them to customers, and retain them for the long term.',
+    tagline: 'Growth strategies for Zimbabwean brands',
+    description: 'Marketing that actually moves the needle. We create data-driven campaigns from SEO and content marketing to paid ads and social media, all tailored to Zimbabwean and African audiences to attract qualified leads and boost local search visibility.',
     features: [
       'SEO & content strategy',
       'Social media management',
@@ -82,6 +86,17 @@ const services = [
         <p class="text-lg sm:text-xl text-[#5f6368] max-w-3xl mx-auto leading-relaxed">
           From brand identity and UX design to SEO-friendly web development and digital marketing, we help Zimbabwean and African businesses grow online with measurable lead generation and search visibility.
         </p>
+        <p class="mt-6 text-base sm:text-lg text-[#5f6368] max-w-3xl mx-auto leading-relaxed">
+          We help Harare, Bulawayo and Zimbabwe businesses get found by local customers with websites, brand systems, and SEO that are built for the African market.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/harare-web-design/" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#1a73e8] text-white text-sm font-semibold hover:bg-[#1765cc] transition-colors">
+            Explore Harare web design
+          </a>
+          <a href="/contact/" class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#1a73e8] text-[#1a73e8] text-sm font-semibold hover:bg-[#e8f0fe] transition-colors">
+            Talk to our team
+          </a>
+        </div>
       </div>
     </section>
 
@@ -117,11 +132,11 @@ const services = [
               </div>
 
               <a
-                href="/contact/"
+                href={`/services/${service.slug}/`}
                 class="inline-flex items-center gap-2 px-6 py-3 rounded text-sm font-medium text-white transition-all hover:translate-x-1 group"
                 style={`background-color: ${service.color}`}
               >
-                Get Started
+                Learn more
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>

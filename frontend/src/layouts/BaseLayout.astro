@@ -29,6 +29,11 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="en" href={canonicalURL} />
+    <link rel="alternate" hreflang="en-ZW" href={canonicalURL} />
+    <meta name="geo.region" content="ZW" />
+    <meta name="geo.placename" content="Harare, Zimbabwe" />
+    <meta name="geo.position" content="-17.8252;31.0335" />
+    <meta name="ICBM" content="-17.8252, 31.0335" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Zimnovate" />
@@ -78,12 +83,26 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
       "url": "https://zimnovate.co.zw",
       "logo": "https://zimnovate.co.zw/logo.png",
       "description": "African digital agency specializing in branding, UI/UX, web development, and digital marketing.",
-      "areaServed": {
-        "@type": "Place",
-        "name": "Africa"
-      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Harare"
+        },
+        {
+          "@type": "Continent",
+          "name": "Africa"
+        }
+      ],
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Harare, Zimbabwe",
+        "addressLocality": "Harare",
+        "addressRegion": "Mashonaland East",
+        "postalCode": "00263",
         "addressCountry": "ZW"
       },
       "contactPoint": {
