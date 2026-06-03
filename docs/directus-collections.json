@@ -1,0 +1,57 @@
+{
+  "collections": [
+    {
+      "collection": "posts",
+      "fields": [
+        { "field": "title", "type": "string" },
+        { "field": "slug", "type": "string" },
+        { "field": "excerpt", "type": "string" },
+        { "field": "content", "type": "text" },
+        { "field": "status", "type": "string", "choices": ["draft","published","archived"] },
+        { "field": "published_at", "type": "datetime" },
+        { "field": "featured_image", "type": "file" },
+        { "field": "seo_title", "type": "string" },
+        { "field": "seo_description", "type": "string" },
+        { "field": "author", "type": "relation", "collection": "users" },
+        { "field": "categories", "type": "m2m", "collection": "categories" },
+        { "field": "tags", "type": "m2m", "collection": "tags" }
+      ]
+    },
+    {
+      "collection": "categories",
+      "fields": [
+        { "field": "name", "type": "string" },
+        { "field": "slug", "type": "string" },
+        { "field": "color", "type": "string" }
+      ]
+    },
+    {
+      "collection": "tags",
+      "fields": [
+        { "field": "name", "type": "string" },
+        { "field": "slug", "type": "string" }
+      ]
+    },
+    {
+      "collection": "users",
+      "fields": [
+        { "field": "email", "type": "string" },
+        { "field": "full_name", "type": "string" },
+        { "field": "bio", "type": "text" },
+        { "field": "avatar", "type": "file" }
+      ]
+    },
+    {
+      "collection": "team_members",
+      "fields": [
+        { "field": "full_name", "type": "string" },
+        { "field": "role_title", "type": "string" },
+        { "field": "biography", "type": "text" },
+        { "field": "profile_image", "type": "file" },
+        { "field": "social_links", "type": "json" },
+        { "field": "email", "type": "string" },
+        { "field": "is_active", "type": "boolean" }
+      ]
+    }
+  ]
+}
