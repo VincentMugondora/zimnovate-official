@@ -1,10 +1,10 @@
 ---
 const navItems = [
   { label: 'Overview', href: '/' },
-  { label: 'Solutions', href: '/services' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/insights' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Solutions', href: '/services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Blog', href: '/insights/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -50,7 +50,7 @@ const currentPath = Astro.url.pathname;
 
       <!-- Right side: CTA Button -->
       <div class="hidden lg:flex items-center gap-3.5">
-        <a href="/contact" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
+          <a href="/contact/" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
           Start now
         </a>
       </div>
@@ -94,7 +94,7 @@ const currentPath = Astro.url.pathname;
 
         <!-- Mobile CTA -->
         <div class="mt-2 px-4">
-          <a href="/contact" class="block px-5 py-3 text-sm font-medium text-white bg-[#1a73e8] rounded hover:bg-[#1765cc] transition-colors text-center">
+          <a href="/contact/" class="block px-5 py-3 text-sm font-medium text-white bg-[#1a73e8] rounded hover:bg-[#1765cc] transition-colors text-center">
             Start now
           </a>
         </div>
