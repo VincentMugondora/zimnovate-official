@@ -34,13 +34,13 @@ export async function getStaticPaths() {
   }
 }
 
-let { post } = Astro.props;
+let { post } = Astro.props as { post: any };
 
 // If post is null (we only returned slugs from getStaticPaths), fetch full post data at build time
 if (!post) {
   const DIRECTUS_URL = import.meta.env.PUBLIC_DIRECTUS_URL || '';
   const DIRECTUS_TOKEN = import.meta.env.PUBLIC_DIRECTUS_TOKEN || '';
-  const slug = Astro.params.slug;
+  const slug = (Astro.params as any).slug;
   if (DIRECTUS_URL) {
     const url = new URL(`${DIRECTUS_URL.replace(/\/$/, '')}/items/posts`);
     url.searchParams.set('filter[slug][_eq]', slug);
