@@ -12,6 +12,7 @@ interface Props {
 const { title, description, image, canonical, noindex } = Astro.props;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ?? new URL('/og-default.svg', Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
 ---
 
 <!doctype html>
@@ -25,7 +26,7 @@ const ogImage = image ?? new URL('/og-default.svg', Astro.site);
     <meta name="author" content="Zimnovate" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="alternate" hrefLang="en" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={canonicalURL} />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Zimnovate" />
@@ -44,6 +45,18 @@ const ogImage = image ?? new URL('/og-default.svg', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={title} />
+
+    {analyticsId ? (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />
+        <script set:html={
+          `window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${analyticsId}', { send_page_view: true });`
+        } />
+      </>
+    ) : null}
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
