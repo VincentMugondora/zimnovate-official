@@ -1,0 +1,11 @@
+# LLMS Metadata for Zimnovate
+
+site: https://zimnovate.co.zw
+name: Zimnovate
+description: African digital agency building fast, conversion-focused websites, branding, and digital marketing for businesses in Zimbabwe and across Africa.
+contact: https://zimnovate.co.zw/contact/
+docs: https://www.seoptimer.com/blog/llms-txt/
+
+# Notes
+# This file is intended to help LLM crawlers quickly understand the site.
+# Keep this file small, accurate, and easy to crawl.

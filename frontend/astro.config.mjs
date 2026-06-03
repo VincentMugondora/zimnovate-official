@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://zimnovate.com',
+  site: 'https://zimnovate.co.zw',
   output: 'static',
   integrations: [sitemap()],
   vite: {
