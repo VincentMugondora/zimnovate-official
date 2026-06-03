@@ -38,7 +38,7 @@ services:
       DB_PASSWORD: 'directus_password'
 
       # Directus admin user credentials
-      ADMIN_EMAIL: 'admin@zimnovate.local'
+      ADMIN_EMAIL: 'admin@zimnovate.com'
       ADMIN_PASSWORD: 'admin_password_123'
 
       # Enable CORS for the local Astro dev server
