@@ -1,0 +1,45 @@
+---
+export const ssr = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+
+// Server-side fetch to our Plausible proxy
+const period = '30d';
+const res = await fetch(`${Astro.site?.toString() || ''}/api/plausible-proxy?period=${period}`);
+let data = null;
+if (res.ok) data = await res.json();
+---
+
+<BaseLayout title="Admin Analytics | Zimnovate" description="Admin analytics dashboard" noindex>
+  <Header />
+  <main class="max-w-6xl mx-auto py-16 px-4">
+    <h1 class="text-3xl font-bold mb-6">Admin Analytics</h1>
+    <p class="text-sm text-[#5f6368] mb-8">Summary for last 30 days</p>
+
+    {data ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="p-6 bg-white rounded shadow">
+          <h3 class="text-sm text-[#5f6368]">Pageviews</h3>
+          <div class="text-2xl font-bold">{data.results?.pageviews || data.pageviews || '—'}</div>
+        </div>
+        <div class="p-6 bg-white rounded shadow">
+          <h3 class="text-sm text-[#5f6368]">Visitors</h3>
+          <div class="text-2xl font-bold">{data.results?.visitors || data.visitors || '—'}</div>
+        </div>
+        <div class="p-6 bg-white rounded shadow">
+          <h3 class="text-sm text-[#5f6368]">Top Page</h3>
+          <div class="text-lg">{data.results?.top_page || '—'}</div>
+        </div>
+      </div>
+    ) : (
+      <div class="p-6 bg-yellow-50 rounded">Unable to load analytics. Ensure PLAUSIBLE_API_KEY is set.</div>
+    )}
+
+    <div class="bg-white rounded p-6 shadow">
+      <h2 class="text-xl font-semibold mb-4">Most visited pages (sample)</h2>
+      <pre class="text-sm text-[#5f6368] overflow-auto">{JSON.stringify(data?.results || data || {}, null, 2)}</pre>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

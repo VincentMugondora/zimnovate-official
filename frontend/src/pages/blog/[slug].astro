@@ -3,140 +3,69 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
 
-export function getStaticPaths() {
-  const posts = [
-    {
-      slug: '10-ways-to-speed-up-your-website',
-      title: '10 Ways to Speed Up Your Website in 2026',
-      excerpt: 'Learn the latest techniques to improve your website performance and deliver faster experiences to your users, especially on mobile devices.',
-      category: 'Web Development',
-      categoryColor: '#34a853',
-      date: 'May 28, 2026',
-      readTime: '5 min read',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop',
-      author: 'Zimnovate Team',
-      content: `
-        <p>Website speed is crucial for user experience and SEO. Here are the top 10 ways to make your website blazing fast in 2026.</p>
+export async function getStaticPaths() {
+  const DIRECTUS_URL = import.meta.env.PUBLIC_DIRECTUS_URL || '';
+  const DIRECTUS_TOKEN = import.meta.env.PUBLIC_DIRECTUS_TOKEN || '';
 
-        <h2>1. Optimize Images</h2>
-        <p>Images are often the largest files on your website. Use modern formats like WebP and AVIF, and implement lazy loading for images below the fold.</p>
+  if (!DIRECTUS_URL) {
+    // Fallback to existing hard-coded posts if Directus isn't configured
+    const posts = [
+      { slug: '10-ways-to-speed-up-your-website' },
+      { slug: 'complete-guide-to-branding-for-african-startups' },
+      { slug: 'ui-ux-best-practices-for-mobile-first-design' },
+    ];
 
-        <h2>2. Minimize HTTP Requests</h2>
-        <p>Every file your page needs requires a separate HTTP request. Combine files where possible and use CSS sprites for icons.</p>
+    return posts.map(post => ({ params: { slug: post.slug }, props: { post: null } }));
+  }
 
-        <h2>3. Enable Browser Caching</h2>
-        <p>Browser caching stores static files locally on your visitors' devices, reducing load times on subsequent visits.</p>
-
-        <h2>4. Use a Content Delivery Network (CDN)</h2>
-        <p>CDNs distribute your content across multiple servers worldwide, reducing the physical distance between your users and your server.</p>
-
-        <h2>5. Minify CSS, JavaScript, and HTML</h2>
-        <p>Remove unnecessary characters from your code without changing functionality. This reduces file sizes significantly.</p>
-
-        <h2>6. Implement Critical CSS</h2>
-        <p>Load only the CSS needed for above-the-fold content initially, then load the rest asynchronously.</p>
-
-        <h2>7. Reduce Server Response Time</h2>
-        <p>Optimize your database queries, use caching mechanisms, and consider upgrading your hosting if needed.</p>
-
-        <h2>8. Use Lazy Loading</h2>
-        <p>Load images and videos only when they're about to enter the viewport, not all at once on page load.</p>
-
-        <h2>9. Optimize Web Fonts</h2>
-        <p>Limit the number of font variants you use, and consider using system fonts for faster rendering.</p>
-
-        <h2>10. Monitor Performance Regularly</h2>
-        <p>Use tools like Google PageSpeed Insights, Lighthouse, and WebPageTest to continuously monitor and improve your site's performance.</p>
-
-        <h2>Conclusion</h2>
-        <p>Implementing these techniques will significantly improve your website's speed, leading to better user experience, higher engagement, and improved SEO rankings.</p>
-      `,
-    },
-    {
-      slug: 'complete-guide-to-branding-for-african-startups',
-      title: 'The Complete Guide to Branding for African Startups',
-      excerpt: 'Everything you need to know about building a strong brand identity that resonates with your target audience and stands out in competitive markets.',
-      category: 'Branding',
-      categoryColor: '#EA4335',
-      date: 'May 25, 2026',
-      readTime: '8 min read',
-      image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop',
-      author: 'Zimnovate Team',
-      content: `
-        <p>Building a strong brand is essential for startup success. This comprehensive guide covers everything you need to know about branding in African markets.</p>
-
-        <h2>Understanding Brand Identity</h2>
-        <p>Your brand identity is more than just a logo—it's the complete visual and emotional experience your customers have with your business.</p>
-
-        <h2>Key Elements of Strong Branding</h2>
-        <p>A successful brand includes a memorable logo, consistent color palette, clear typography, compelling messaging, and a unique brand voice.</p>
-
-        <h2>Research Your Market</h2>
-        <p>Understanding your target audience is crucial. Conduct market research to identify their needs, preferences, and pain points.</p>
-
-        <h2>Define Your Brand Strategy</h2>
-        <p>Clarify your mission, vision, and values. What makes you different from competitors? What promise do you make to customers?</p>
-
-        <h2>Create Visual Assets</h2>
-        <p>Design a professional logo, choose your color palette carefully, and establish typography guidelines that reflect your brand personality.</p>
-
-        <h2>Develop Your Brand Voice</h2>
-        <p>How does your brand communicate? Is it formal or casual? Professional or friendly? Consistent voice builds recognition.</p>
-
-        <h2>Build Brand Guidelines</h2>
-        <p>Document everything in a brand style guide to ensure consistency across all touchpoints and team members.</p>
-
-        <h2>Conclusion</h2>
-        <p>Strong branding takes time and effort, but it's one of the most valuable investments you can make in your startup's future.</p>
-      `,
-    },
-    {
-      slug: 'ui-ux-best-practices-for-mobile-first-design',
-      title: 'UI/UX Best Practices for Mobile-First Design',
-      excerpt: 'Discover the essential principles of creating intuitive, user-friendly interfaces optimized for mobile devices and smaller screens.',
-      category: 'Design',
-      categoryColor: '#1a73e8',
-      date: 'May 22, 2026',
-      readTime: '6 min read',
-      image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=800&fit=crop',
-      author: 'Zimnovate Team',
-      content: `
-        <p>Mobile-first design is no longer optional—it's essential. Here's how to create exceptional mobile user experiences.</p>
-
-        <h2>Start with Mobile</h2>
-        <p>Design for the smallest screen first, then scale up. This ensures your core experience works everywhere.</p>
-
-        <h2>Prioritize Content</h2>
-        <p>Mobile screens are small. Focus on what matters most and remove unnecessary elements.</p>
-
-        <h2>Optimize Touch Targets</h2>
-        <p>Make buttons and interactive elements at least 44x44 pixels to ensure they're easy to tap.</p>
-
-        <h2>Use Readable Typography</h2>
-        <p>Body text should be at least 16px. Ensure sufficient contrast for readability in various lighting conditions.</p>
-
-        <h2>Minimize Input Requirements</h2>
-        <p>Typing on mobile is tedious. Use dropdowns, checkboxes, and autofill wherever possible.</p>
-
-        <h2>Optimize Images and Media</h2>
-        <p>Compress images, use responsive images, and consider using video sparingly to maintain performance.</p>
-
-        <h2>Test on Real Devices</h2>
-        <p>Emulators are useful, but nothing beats testing on actual phones and tablets.</p>
-
-        <h2>Conclusion</h2>
-        <p>Great mobile UX requires thoughtful design decisions at every step. Prioritize your users' needs and test extensively.</p>
-      `,
-    },
-  ];
-
-  return posts.map(post => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const url = new URL(`${DIRECTUS_URL.replace(/\/$/, '')}/items/posts`);
+  url.searchParams.set('fields', 'slug');
+  url.searchParams.set('limit', '100');
+  try {
+    const res = await fetch(url.toString(), {
+      headers: DIRECTUS_TOKEN ? { Authorization: `Bearer ${DIRECTUS_TOKEN}` } : undefined,
+    });
+    const data = await res.json();
+    const items = data.data || data;
+    return items.map((p) => ({ params: { slug: p.slug }, props: { post: null } }));
+  } catch (err) {
+    console.warn('Directus fetch failed, falling back to sample posts', err);
+    return [{ params: { slug: '10-ways-to-speed-up-your-website' }, props: { post: null } }];
+  }
 }
 
-const { post } = Astro.props;
+let { post } = Astro.props;
+
+// If post is null (we only returned slugs from getStaticPaths), fetch full post data at build time
+if (!post) {
+  const DIRECTUS_URL = import.meta.env.PUBLIC_DIRECTUS_URL || '';
+  const DIRECTUS_TOKEN = import.meta.env.PUBLIC_DIRECTUS_TOKEN || '';
+  const slug = Astro.params.slug;
+  if (DIRECTUS_URL) {
+    const url = new URL(`${DIRECTUS_URL.replace(/\/$/, '')}/items/posts`);
+    url.searchParams.set('filter[slug][_eq]', slug);
+    url.searchParams.set('fields', 'id,title,slug,excerpt,content,category.name,category.color,author.full_name,author.slug,featured_image.data.full_url,published_at,status');
+    const res = await fetch(url.toString(), {
+      headers: DIRECTUS_TOKEN ? { Authorization: `Bearer ${DIRECTUS_TOKEN}` } : undefined,
+    });
+    const json = await res.json();
+    const item = (json.data && json.data[0]) || (json && json[0]);
+    if (item) {
+      post = {
+        title: item.title,
+        slug: item.slug,
+        excerpt: item.excerpt,
+        category: item.category?.name || 'Article',
+        categoryColor: item.category?.color || '#1a73e8',
+        date: item.published_at || item.created_at || new Date().toISOString(),
+        readTime: '5 min read',
+        image: item.featured_image?.data?.full_url || '/og-default.svg',
+        author: item.author?.full_name || 'Zimnovate',
+        content: item.content || '',
+      };
+    }
+  }
+}
 ---
 
 <BaseLayout
