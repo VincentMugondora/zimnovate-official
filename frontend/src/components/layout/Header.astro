@@ -48,26 +48,54 @@ const currentPath = Astro.url.pathname;
         </div>
       </div>
 
-      <!-- Right side: CTA Button -->
-      <div class="hidden lg:flex items-center gap-3.5">
-          <a href="/contact/" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
+      <!-- Right side: Search + CTA Button -->
+      <div class="hidden lg:flex items-center gap-4">
+        <!-- Desktop Search Trigger Button -->
+        <button
+          type="button"
+          id="desktop-search-trigger"
+          class="flex items-center gap-3 px-3 py-2 text-sm text-[#5f6368] bg-[#f1f3f4] hover:bg-[#e8eaed] rounded-lg border border-[#dadce0]/30 hover:border-[#dadce0] transition-all cursor-pointer w-48 xl:w-56"
+        >
+          <svg class="w-4 h-4 text-[#5f6368] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span class="flex-1 text-left text-xs font-normal">Search...</span>
+          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[9px] font-mono text-neutral-400 bg-white border border-[#dadce0] rounded-sm select-none">
+            Ctrl K
+          </kbd>
+        </button>
+
+        <a href="/contact/" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
           Start now
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button
-        type="button"
-        class="lg:hidden p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        id="mobile-menu-button"
-      >
-        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <!-- Mobile Controls (Search + Hamburger) -->
+      <div class="lg:hidden flex items-center gap-1.5">
+        <button
+          type="button"
+          id="mobile-search-trigger"
+          class="p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
+          aria-label="Open search"
+        >
+          <svg class="w-5.5 h-5.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          id="mobile-menu-button"
+        >
+          <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Menu -->
@@ -103,7 +131,126 @@ const currentPath = Astro.url.pathname;
   </nav>
 </header>
 
+<!-- Spotlight Search Modal -->
+<div
+  id="search-modal"
+  class="fixed inset-0 z-[100] hidden items-start justify-center pt-20 sm:pt-32 px-4"
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Backdrop (Glassmorphic Backdrop Blur) -->
+  <div
+    id="search-backdrop"
+    class="fixed inset-0 bg-neutral-900/40 backdrop-blur-md transition-opacity duration-300 opacity-0"
+  ></div>
+
+  <!-- Search Card Container -->
+  <div
+    id="search-card"
+    class="relative w-full max-w-2xl bg-white/95 backdrop-blur-xl rounded-2xl border border-neutral-200/80 shadow-2xl overflow-hidden transition-all duration-300 transform scale-95 opacity-0 flex flex-col max-h-[60vh] sm:max-h-[70vh]"
+  >
+    <!-- Header (Search Input + Close Hint) -->
+    <div class="flex items-center gap-3 px-4 py-4 border-b border-neutral-100">
+      <svg class="w-5 h-5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Type to search pages, services, articles..."
+        class="flex-1 bg-transparent text-neutral-800 placeholder-neutral-400 focus:outline-none text-base outline-none border-none py-1"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button
+        type="button"
+        id="search-close-btn"
+        class="text-xs text-neutral-400 hover:text-neutral-600 px-2 py-1 rounded bg-neutral-100 hover:bg-neutral-200 transition-colors"
+      >
+        ESC
+      </button>
+    </div>
+
+    <!-- Results Area -->
+    <div id="search-results-container" class="flex-1 overflow-y-auto px-2 py-3 custom-scrollbar">
+      <!-- Search status message -->
+      <div id="search-status" class="px-4 py-3 text-sm text-neutral-500 hidden">
+        Start typing to search...
+      </div>
+
+      <!-- Quick suggestions / default recommendations -->
+      <div id="search-suggestions" class="space-y-4">
+        <div class="px-3">
+          <h4 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Suggested Pages</h4>
+          <div class="mt-2 space-y-1">
+            <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-700 hover:bg-neutral-50 hover:text-[#1a73e8] transition-colors group">
+              <span class="w-6 h-6 rounded bg-blue-50 flex items-center justify-center text-[#1a73e8] group-hover:bg-blue-100 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              </span>
+              <div class="flex-1 text-sm font-medium">Home Overview</div>
+            </a>
+            <a href="/services/" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-700 hover:bg-neutral-50 hover:text-[#1a73e8] transition-colors group">
+              <span class="w-6 h-6 rounded bg-green-50 flex items-center justify-center text-green-600 group-hover:bg-green-100 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              </span>
+              <div class="flex-1 text-sm font-medium">Solutions & Services</div>
+            </a>
+            <a href="/insights/" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-700 hover:bg-neutral-50 hover:text-[#1a73e8] transition-colors group">
+              <span class="w-6 h-6 rounded bg-yellow-50 flex items-center justify-center text-yellow-600 group-hover:bg-yellow-100 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </span>
+              <div class="flex-1 text-sm font-medium">Insights & Blog</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="px-3">
+          <h4 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Popular Services</h4>
+          <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <a href="/seo-zimbabwe/" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-neutral-100 hover:border-neutral-200 bg-neutral-50/50 hover:bg-white text-neutral-700 hover:text-[#1a73e8] transition-all hover:shadow-xs">
+              <div class="flex-1">
+                <div class="text-[10px] text-neutral-400 font-medium">SEO & Marketing</div>
+                <div class="text-sm font-semibold mt-0.5">SEO Zimbabwe</div>
+              </div>
+            </a>
+            <a href="/harare-web-design/" class="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-neutral-100 hover:border-neutral-200 bg-neutral-50/50 hover:bg-white text-neutral-700 hover:text-[#1a73e8] transition-all hover:shadow-xs">
+              <div class="flex-1">
+                <div class="text-[10px] text-neutral-400 font-medium">Web Development</div>
+                <div class="text-sm font-semibold mt-0.5">Harare Web Design</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search results list -->
+      <div id="search-results-list" class="space-y-1 hidden">
+        <!-- Results populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Footer / Keyboard shortcuts guide -->
+    <div class="px-4 py-3 bg-neutral-50 border-t border-neutral-100/60 flex items-center justify-between text-[11px] text-neutral-400 select-none">
+      <div class="flex items-center gap-3">
+        <span><kbd class="px-1 py-0.5 bg-white border border-neutral-200 rounded shadow-xs font-mono">↑↓</kbd> Navigate</span>
+        <span><kbd class="px-1 py-0.5 bg-white border border-neutral-200 rounded shadow-xs font-mono">Enter</kbd> Select</span>
+      </div>
+      <div>
+        <span><kbd class="px-1 py-0.5 bg-white border border-neutral-200 rounded shadow-xs font-mono">ESC</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+  interface SearchItem {
+    title: string;
+    description: string;
+    url: string;
+    category: string;
+    keywords: string;
+  }
+
   // Mobile menu toggle
   const button = document.getElementById('mobile-menu-button');
   const menu = document.getElementById('mobile-menu');
@@ -121,6 +268,222 @@ const currentPath = Astro.url.pathname;
       button?.setAttribute('aria-expanded', 'false');
     }
   });
+
+  // Search logic
+  let searchIndex: SearchItem[] = [];
+  let isFetchingIndex = false;
+
+  const searchModal = document.getElementById('search-modal');
+  const searchBackdrop = document.getElementById('search-backdrop');
+  const searchCard = document.getElementById('search-card');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement;
+  const searchCloseBtn = document.getElementById('search-close-btn');
+  const searchSuggestions = document.getElementById('search-suggestions');
+  const searchResultsList = document.getElementById('search-results-list');
+  const searchStatus = document.getElementById('search-status');
+  
+  const desktopSearchTrigger = document.getElementById('desktop-search-trigger');
+  const mobileSearchTrigger = document.getElementById('mobile-search-trigger');
+
+  async function loadSearchIndex() {
+    if (searchIndex.length > 0 || isFetchingIndex) return;
+    isFetchingIndex = true;
+    try {
+      const res = await fetch('/api/search.json');
+      searchIndex = await res.json();
+    } catch (err) {
+      console.error('Failed to load search index:', err);
+    } finally {
+      isFetchingIndex = false;
+    }
+  }
+
+  function openSearch() {
+    if (!searchModal) return;
+    loadSearchIndex(); // prefetch index
+    
+    // Close mobile menu if open
+    if (menu && !menu.classList.contains('hidden')) {
+      menu.classList.add('hidden');
+      button?.setAttribute('aria-expanded', 'false');
+    }
+
+    // Show modal
+    searchModal.classList.remove('hidden');
+    searchModal.classList.add('flex');
+    
+    // Animate
+    setTimeout(() => {
+      searchBackdrop?.classList.remove('opacity-0');
+      searchBackdrop?.classList.add('opacity-100');
+      searchCard?.classList.remove('scale-95', 'opacity-0');
+      searchCard?.classList.add('scale-100', 'opacity-100');
+      searchInput?.focus();
+    }, 10);
+
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSearch() {
+    if (!searchModal) return;
+    
+    // Animate out
+    searchBackdrop?.classList.remove('opacity-100');
+    searchBackdrop?.classList.add('opacity-0');
+    searchCard?.classList.remove('scale-100', 'opacity-100');
+    searchCard?.classList.add('scale-95', 'opacity-0');
+    
+    setTimeout(() => {
+      searchModal.classList.remove('flex');
+      searchModal.classList.add('hidden');
+      if (searchInput) searchInput.value = '';
+      if (searchSuggestions) searchSuggestions.classList.remove('hidden');
+      if (searchResultsList) {
+        searchResultsList.classList.add('hidden');
+        searchResultsList.innerHTML = '';
+      }
+      if (searchStatus) searchStatus.classList.add('hidden');
+    }, 300);
+
+    document.body.style.overflow = '';
+  }
+
+  // Open triggers
+  desktopSearchTrigger?.addEventListener('click', openSearch);
+  mobileSearchTrigger?.addEventListener('click', openSearch);
+
+  // Close triggers
+  searchCloseBtn?.addEventListener('click', closeSearch);
+  searchBackdrop?.addEventListener('click', closeSearch);
+
+  // Hotkey listener: Ctrl+K or Cmd+K
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  // Handle Search Input
+  searchInput?.addEventListener('input', (e) => {
+    const value = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    
+    if (!value) {
+      searchSuggestions?.classList.remove('hidden');
+      searchResultsList?.classList.add('hidden');
+      if (searchStatus) searchStatus.classList.add('hidden');
+      return;
+    }
+
+    searchSuggestions?.classList.add('hidden');
+    searchResultsList?.classList.remove('hidden');
+
+    const matches = searchIndex.filter(item => {
+      return (
+        item.title.toLowerCase().includes(value) ||
+        item.description.toLowerCase().includes(value) ||
+        item.keywords.toLowerCase().includes(value) ||
+        item.category.toLowerCase().includes(value)
+      );
+    });
+
+    if (matches.length === 0) {
+      if (searchStatus) {
+        searchStatus.textContent = `No results found for "${value}"`;
+        searchStatus.classList.remove('hidden');
+      }
+      if (searchResultsList) searchResultsList.innerHTML = '';
+      return;
+    }
+
+    if (searchStatus) searchStatus.classList.add('hidden');
+
+    // Render matches
+    if (searchResultsList) {
+      searchResultsList.innerHTML = matches.map((item, idx) => {
+        let categoryColorClass = 'bg-blue-50 text-[#1a73e8] border-blue-100';
+        let iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`; // default page icon
+
+        if (item.category === 'Services') {
+          categoryColorClass = 'bg-green-50 text-green-700 border-green-100';
+          iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`;
+        } else if (item.category === 'Blog') {
+          categoryColorClass = 'bg-yellow-50 text-yellow-700 border-yellow-100';
+          iconSvg = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>`;
+        }
+
+        return `
+          <a
+            href="${item.url}"
+            class="search-result-item flex items-start gap-3 px-4 py-3 rounded-xl hover:bg-neutral-50/80 transition-colors group"
+            data-index="${idx}"
+          >
+            <div class="w-8 h-8 rounded-lg ${categoryColorClass.split(' ')[0]} flex items-center justify-center ${categoryColorClass.split(' ')[1]} shrink-0 transition-colors group-hover:scale-105 duration-300">
+              ${iconSvg}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-neutral-800 truncate">${item.title}</span>
+                <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full border ${categoryColorClass}">${item.category}</span>
+              </div>
+              <p class="text-xs text-neutral-400 mt-1 truncate max-w-[95%]">${item.description}</p>
+            </div>
+            <div class="shrink-0 text-neutral-300 group-hover:text-[#1a73e8] transition-colors self-center">
+              <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </a>
+        `;
+      }).join('');
+      
+      // Reset active index when query results change
+      activeIndex = -1;
+    }
+  });
+
+  // Handle Keyboard Navigation within Modal
+  let activeIndex = -1;
+
+  document.addEventListener('keydown', (e) => {
+    if (!searchModal || searchModal.classList.contains('hidden')) return;
+
+    const items = document.querySelectorAll('.search-result-item') as NodeListOf<HTMLElement>;
+    
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSearch();
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (items.length === 0) return;
+      activeIndex = (activeIndex + 1) % items.length;
+      updateActiveItem(items);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (items.length === 0) return;
+      activeIndex = (activeIndex - 1 + items.length) % items.length;
+      updateActiveItem(items);
+    } else if (e.key === 'Enter') {
+      if (activeIndex >= 0 && activeIndex < items.length) {
+        e.preventDefault();
+        items[activeIndex].click();
+      }
+    }
+  });
+
+  function updateActiveItem(items: NodeListOf<HTMLElement>) {
+    items.forEach((item, idx) => {
+      if (idx === activeIndex) {
+        item.classList.add('bg-neutral-100/90');
+        item.scrollIntoView({ block: 'nearest' });
+      } else {
+        item.classList.remove('bg-neutral-100/90');
+      }
+    });
+  }
 </script>
 
 <style>
@@ -134,5 +497,18 @@ const currentPath = Astro.url.pathname;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
   }
 </style>

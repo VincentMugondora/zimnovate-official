@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-export const get: APIRoute = async ({ request, url }) => {
+export const GET: APIRoute = async ({ request, url }) => {
   const PLAUSIBLE_API_KEY = process.env.PLAUSIBLE_API_KEY;
   const SITE = process.env.PLAUSIBLE_SITE_ID || process.env.PUBLIC_PLAUSIBLE_DOMAIN;
 
