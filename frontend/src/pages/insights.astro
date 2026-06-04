@@ -5,222 +5,187 @@ import Footer from '../components/layout/Footer.astro';
 
 const posts = [
   {
-    slug: '10-ways-to-speed-up-your-website',
-    title: '10 Ways to Speed Up Your Website in 2026',
-    excerpt: 'Learn the latest techniques to improve your website performance and deliver faster experiences to your users, especially on mobile devices.',
-    category: 'Web Development',
-    categoryColor: '#34a853',
-    date: 'May 28, 2026',
-    readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&fm=webp&q=60',
+    slug: 'shaping-future-african-insights',
+    title: 'Shaping the Future: African Insights on Global Tech Adoption',
+    excerpt: 'An in-depth look at how emerging markets are leapfrogging legacy infrastructure and establishing new paradigms in software engineering and digital product design.',
+    category: 'Strategy',
+    date: 'Oct 24, 2024',
+    readTime: '8 min read',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=500&fit=crop&auto=format&q=80',
     featured: true,
   },
   {
-    slug: 'complete-guide-to-branding-for-african-startups',
-    title: 'The Complete Guide to Branding for African Startups',
-    excerpt: 'Everything you need to know about building a strong brand identity that resonates with your target audience and stands out in competitive markets.',
-    category: 'Branding',
-    categoryColor: '#EA4335',
-    date: 'May 25, 2026',
-    readTime: '8 min read',
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop&fm=webp&q=60',
+    slug: 'scaling-microservices-high-volume',
+    title: 'Scaling Microservices for High-Volume Transactional Platforms',
+    excerpt: 'A deep dive into architectural patterns that ensure resilience and maintainability when handling millions of concurrent requests in fintech environments.',
+    category: 'Engineering',
+    date: 'Oct 18, 2024',
+    readTime: '12 min read',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop&auto=format&q=80',
     featured: false,
   },
   {
-    slug: 'ui-ux-best-practices-for-mobile-first-design',
-    title: 'UI/UX Best Practices for Mobile-First Design',
-    excerpt: 'Discover the essential principles of creating intuitive, user-friendly interfaces optimized for mobile devices and smaller screens.',
+    slug: 'ethical-imperative-algorithmic-ux',
+    title: 'The Ethical Imperative in Algorithmic UX Design',
+    excerpt: 'Examining the responsibility of product designers when creating interfaces powered by AI, focusing on transparency and user agency.',
     category: 'Design',
-    categoryColor: '#1a73e8',
-    date: 'May 22, 2026',
-    readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=600&h=400&fit=crop&fm=webp&q=60',
-    featured: false,
-  },
-  {
-    slug: 'seo-strategies-that-work-2026',
-    title: 'SEO Strategies That Actually Work in 2026',
-    excerpt: 'Cut through the noise with proven SEO tactics that drive organic traffic and help your business rank higher in search results.',
-    category: 'Marketing',
-    categoryColor: '#FBBC05',
-    date: 'May 20, 2026',
-    readTime: '7 min read',
-    image: 'https://images.unsplash.com/photo-1432888622747-4eb9a8f2c293?w=600&h=400&fit=crop&fm=webp&q=60',
-    featured: false,
-  },
-  {
-    slug: 'how-to-choose-cms-for-business',
-    title: 'How to Choose the Right CMS for Your Business',
-    excerpt: 'A comprehensive comparison of popular content management systems to help you make the best choice for your website needs.',
-    category: 'Web Development',
-    categoryColor: '#34a853',
-    date: 'May 18, 2026',
+    date: 'Oct 12, 2024',
     readTime: '10 min read',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop&fm=webp&q=60',
+    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=500&fit=crop&auto=format&q=80',
     featured: false,
   },
   {
-    slug: 'building-digital-marketing-strategy',
-    title: 'Building a Successful Digital Marketing Strategy',
-    excerpt: 'Learn how to create and execute a digital marketing plan that drives real results and grows your business online.',
-    category: 'Marketing',
-    categoryColor: '#FBBC05',
-    date: 'May 15, 2026',
-    readTime: '9 min read',
-    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop&fm=webp&q=60',
+    slug: 'digital-transformation-legacy-institutions',
+    title: 'Navigating Digital Transformation in Legacy Institutions',
+    excerpt: 'A strategic framework for migrating enterprise operations to cloud-native solutions without disrupting core business continuity.',
+    category: 'Strategy',
+    date: 'Sep 28, 2024',
+    readTime: '15 min read',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop&auto=format&q=80',
     featured: false,
   },
 ];
 
-const categories = [
-  { name: 'All Posts', color: '#5f6368', count: posts.length },
-  { name: 'Branding', color: '#EA4335', count: posts.filter(p => p.category === 'Branding').length },
-  { name: 'Design', color: '#1a73e8', count: posts.filter(p => p.category === 'Design').length },
-  { name: 'Web Development', color: '#34a853', count: posts.filter(p => p.category === 'Web Development').length },
-  { name: 'Marketing', color: '#FBBC05', count: posts.filter(p => p.category === 'Marketing').length },
-];
+const categories = ['All', 'Engineering', 'Design', 'Strategy', 'Case Studies'];
 ---
 
 <BaseLayout
-  title="Insights — SEO, UX, Web Development & Marketing Guides | Zimnovate"
-  description="Read our SEO, UX, web development and digital marketing guides for African businesses. Learn practical tips to improve website performance, visibility and lead generation."
-  keywords="SEO guides, UX best practices, web development tips, African digital marketing, website performance, lead generation"
+  title="Blog — Digital Insights & Engineering Strategies | Zimnovate"
+  description="Explore engineering strategies, design paradigms, and digital transformation insights from Zimnovate. Learn from African tech perspectives on global innovation."
+  keywords="engineering blog, digital strategy, UX design, software architecture, African tech, digital transformation"
 >
   <Header />
-  <main>
-    <!-- Hero Section -->
-    <section class="pt-24 pb-16 md:pt-32 md:pb-20 bg-linear-to-br from-neutral-50 to-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-block px-3 py-1 bg-[#e8f0fe] rounded-full text-xs font-medium text-[#1a73e8] mb-4">
-          Blog
+  <main class="bg-[#f8f9fa]">
+    <!-- Hero: Featured Article -->
+    <header class="min-h-[60vh] flex items-center justify-center bg-[#f8f9fa]">
+      <div class="max-w-4xl mx-auto px-4 md:px-10 text-center py-12">
+        <div class="flex flex-col items-center space-y-8">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#fdc003] text-[#6c5000] text-xs leading-4 tracking-wider font-semibold px-3 py-1 rounded-full uppercase">Trending</span>
+            <span class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] uppercase">Featured Article</span>
+          </div>
+          <h1 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold text-[#191c1d]">
+            Shaping the Future: <span class="bg-[#fdc003] px-2 inline-block">African Insights</span> on Global Tech Adoption
+          </h1>
+          <p class="text-lg leading-7 text-[#424654] max-w-2xl mx-auto opacity-90">
+            An in-depth look at how emerging markets are leapfrogging legacy infrastructure and establishing new paradigms in software engineering and digital product design.
+          </p>
+          <div class="flex items-center gap-4 text-[#424654] text-sm leading-5">
+            <span class="flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span>8 min read</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <time datetime="2024-10-24">Published Oct 24, 2024</time>
+          </div>
+          <a
+            href="/blog/shaping-future-african-insights/"
+            class="mt-8 bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-10 py-4 rounded-lg hover:bg-[#003fa3] transition-all duration-300 inline-flex items-center gap-2 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
+          >
+            Read Article
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
         </div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-[#202124] mb-6 leading-tight max-w-4xl mx-auto">
-          Insights & Resources
-        </h1>
-        <p class="text-lg sm:text-xl text-[#5f6368] max-w-3xl mx-auto leading-relaxed">
-          Practical SEO, UX, web development, and digital marketing insights to help African businesses grow online.
-        </p>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <section class="w-full max-w-7xl mx-auto px-4 md:px-10 py-8 border-t border-[#E5E7EB]" aria-label="Article categories">
+      <div class="flex flex-nowrap overflow-x-auto gap-3 pb-2 scrollbar-hide items-center">
+        {categories.map((cat, index) => (
+          <button
+            class={`shrink-0 text-sm leading-4 tracking-wider font-semibold px-5 py-2 rounded-full transition-colors ${
+              index === 0
+                ? 'bg-[#0044ae] text-white'
+                : 'bg-[#f3f4f5] text-[#424654] hover:bg-[#e1e3e4] border border-[#E5E7EB]'
+            }`}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
     </section>
 
-    <!-- Featured Post -->
-    {posts.filter(post => post.featured).map(post => (
-      <section class="py-12 px-4 sm:px-6 md:px-10 bg-white">
-        <div class="max-w-7xl mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div class="order-2 lg:order-1">
-              <div class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-4" style={`background-color: ${post.categoryColor}20; color: ${post.categoryColor}`}>
-                Featured
-              </div>
-              <h2 class="text-3xl sm:text-4xl font-bold text-[#202124] mb-4">
-                {post.title}
-              </h2>
-              <p class="text-base text-[#5f6368] mb-6 leading-relaxed">
-                {post.excerpt}
-              </p>
-              <div class="flex items-center gap-4 text-sm text-[#5f6368] mb-6">
-                <span class="font-medium" style={`color: ${post.categoryColor}`}>{post.category}</span>
-                <span>•</span>
-                <span>{post.date}</span>
-                <span>•</span>
-                <span>{post.readTime}</span>
-              </div>
-              <a href={`/blog/${post.slug}`} class="inline-flex items-center gap-2 px-6 py-3 bg-[#1a73e8] text-white text-sm font-medium rounded hover:bg-[#1765cc] transition-colors">
-                Read Article
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-            <div class="order-1 lg:order-2">
-              <div class="aspect-4/3 rounded-2xl overflow-hidden shadow-xl">
+    <!-- Article Grid -->
+    <section class="w-full max-w-7xl mx-auto px-4 md:px-10 py-12 pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {posts.filter(post => !post.featured).map(post => (
+          <article class="flex flex-col bg-white border border-[#E5E7EB] rounded-lg overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer">
+            <a href={`/blog/${post.slug}/`} class="block">
+              <figure class="aspect-[16/10] w-full bg-[#edeeef] overflow-hidden">
                 <img
                   src={post.image}
-                  srcset={`${post.image.replace('w=600', 'w=400')} 400w, ${post.image} 600w, ${post.image.replace('w=600', 'w=800')} 800w`}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  srcset={`${post.image.replace('w=800', 'w=400')} 400w, ${post.image} 800w, ${post.image.replace('w=800', 'w=1200')} 1200w`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   alt={post.title}
-                  class="w-full h-full object-cover"
-                  width="600"
-                  height="400"
-                  loading="eager"
+                  class="w-full h-full object-cover grayscale mix-blend-multiply opacity-80 group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="500"
                 />
+              </figure>
+              <div class="p-6 flex flex-col flex-grow">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-[#e7e8e9] text-[#424654] text-xs leading-4 tracking-wider font-semibold px-3 py-1 rounded-full">{post.category}</span>
+                  <time datetime={post.date.split(' ').reverse().join('-')} class="text-[#424654] text-sm leading-5">{post.date}</time>
+                </div>
+                <h2 class="text-2xl leading-8 font-semibold text-[#191c1d] mb-3 group-hover:text-[#0044ae] transition-colors line-clamp-2">
+                  {post.title}
+                </h2>
+                <p class="text-base leading-6 text-[#424654] mb-6 line-clamp-3">
+                  {post.excerpt}
+                </p>
+                <div class="mt-auto pt-4 border-t border-[#E5E7EB] flex items-center text-[#0044ae] text-sm leading-4 tracking-wider font-semibold">
+                  Read Post
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    ))}
-
-    <!-- Categories Filter -->
-    <section class="py-8 px-4 sm:px-6 md:px-10 bg-[#f8f9fa] border-y border-[#e8e8e8]">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-wrap gap-3 justify-center">
-          {categories.map(cat => (
-            <button class="px-4 py-2 bg-white border border-[#e8e8e8] rounded-full text-sm font-medium text-[#5f6368] hover:border-[#1a73e8] hover:text-[#1a73e8] transition-all">
-              {cat.name} ({cat.count})
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Blog Posts Grid -->
-    <section class="py-16 px-4 sm:px-6 md:px-10 bg-white">
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.filter(post => !post.featured).map(post => (
-            <a href={`/blog/${post.slug}`} class="block">
-              <article class="bg-white border border-[#e8e8e8] rounded-2xl overflow-hidden hover:shadow-xl transition-all group">
-                <div class="aspect-video overflow-hidden">
-                  <img
-                    src={post.image}
-                    srcset={`${post.image.replace('w=600', 'w=400')} 400w, ${post.image} 600w`}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    alt={post.title}
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    width="600"
-                    height="400"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="p-6">
-                  <div class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-3" style={`background-color: ${post.categoryColor}20; color: ${post.categoryColor}`}>
-                    {post.category}
-                  </div>
-                  <h3 class="text-xl font-bold text-[#202124] mb-3 group-hover:text-[#1a73e8] transition-colors">
-                    {post.title}
-                  </h3>
-                  <p class="text-sm text-[#5f6368] mb-4 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                  <div class="flex items-center justify-between text-xs text-[#5f6368]">
-                    <span>{post.date}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-              </article>
             </a>
-          ))}
-        </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-12 flex justify-center">
+        <button class="border border-[#E5E7EB] bg-white text-[#191c1d] text-sm leading-4 tracking-wider font-semibold px-8 py-3 rounded-lg hover:bg-[#f3f4f5] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2">
+          Load More Articles
+        </button>
       </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="py-20 px-4 sm:px-6 md:px-10 bg-[#202124]">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
-          Stay Updated
+    <!-- Newsletter CTA -->
+    <section class="w-full bg-[#f3f4f5] py-24 border-t border-[#E5E7EB]">
+      <div class="max-w-xl mx-auto px-4 text-center">
+        <svg class="w-10 h-10 text-[#0044ae] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#191c1d] mb-4">
+          Subscribe to our Insights
         </h2>
-        <p class="text-lg text-[#e8e8e8] mb-8">
-          Get the latest tips and insights delivered straight to your inbox
+        <p class="text-base leading-6 text-[#424654] mb-8">
+          Get the latest engineering strategies, design paradigms, and agency news delivered directly to your inbox monthly.
         </p>
-        <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+        <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" aria-label="Newsletter subscription">
+          <label for="email-input" class="sr-only">Email address</label>
           <input
+            id="email-input"
             type="email"
-            placeholder="Enter your email"
-            class="flex-1 px-6 py-3 rounded border border-[#dadce0] focus:outline-none focus:border-[#1a73e8] text-sm"
+            name="email"
+            required
+            class="flex-grow bg-white border border-[#E5E7EB] rounded-lg px-4 py-3 text-base text-[#191c1d] focus:outline-none focus:border-[#0044ae] focus:ring-1 focus:ring-[#0044ae] transition-colors placeholder:text-[#737686]"
+            placeholder="Enter your email address"
+            autocomplete="email"
           />
-          <button type="submit" class="px-8 py-3 bg-[#1a73e8] text-white text-sm font-medium rounded hover:bg-[#1765cc] transition-colors whitespace-nowrap">
+          <button
+            type="submit"
+            class="bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-6 py-3 rounded-lg hover:bg-[#003fa3] transition-all duration-300 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
+          >
             Subscribe
           </button>
         </form>
@@ -229,3 +194,13 @@ const categories = [
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
