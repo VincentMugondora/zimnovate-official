@@ -73,322 +73,182 @@ const services = [
   keywords="Zimbabwe digital agency, African digital services, branding services, UX design, web development, SEO, digital marketing, conversion optimization, responsive websites"
 >
   <Header />
-  <main class="overflow-x-hidden bg-[#fafafa]">
+  <main class="overflow-x-hidden">
     <!-- Hero Section -->
-    <section class="relative pt-32 pb-24 md:pt-40 md:pb-36 bg-[#0B0C10] overflow-hidden text-white" id="solutions-hero">
-      <!-- Glow Gradients -->
-      <div class="absolute inset-0 z-0">
-        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[radial-gradient(ellipse_at_top_left,var(--color-blue-600),transparent)] opacity-15 blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[radial-gradient(ellipse_at_bottom_right,var(--color-rose-600),transparent)] opacity-10 blur-[120px]"></div>
-        <div class="absolute top-[30%] right-[20%] w-[40%] h-[40%] rounded-full bg-[radial-gradient(ellipse_at_center,var(--color-emerald-600),transparent)] opacity-10 blur-[100px]"></div>
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-28 bg-slate-950 overflow-hidden text-white" id="solutions-hero">
+      <div class="absolute inset-0">
+        <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-sky-600/20 blur-3xl"></div>
+        <div class="absolute right-0 top-24 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div class="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl"></div>
       </div>
-      
-      <!-- Subtle Grid Overlay -->
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] opacity-20"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-full text-xs font-semibold text-blue-400 mb-6 uppercase tracking-wider">
-          Digital Solutions
+        <div class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] text-slate-200 mb-6">
+          Services & Solutions
         </div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 max-w-4xl mx-auto leading-[1.1] bg-clip-text text-transparent bg-linear-to-r from-white via-[#f1f3f4] to-neutral-400">
-          Zimbabwe and African digital services built to <span class="text-[#1a73e8] bg-clip-text bg-linear-to-r from-blue-400 to-[#1a73e8]">rank</span> and <span class="text-[#34a853] bg-clip-text bg-linear-to-r from-emerald-400 to-[#34a853]">convert</span>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight text-white max-w-4xl mx-auto mb-6">
+          Digital solutions built for <span class="text-emerald-300">African businesses</span>
         </h1>
-        <p class="text-lg sm:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed mb-8">
-          From brand identity and UX design to SEO-friendly web development and digital marketing, we help Zimbabwean and African businesses grow online with measurable lead generation and search visibility.
+
+        <p class="mx-auto max-w-3xl text-base sm:text-lg leading-8 text-slate-300 mb-10">
+          We design and build high-converting web applications, robust digital products, and scalable marketing systems for growth in emerging markets.
         </p>
 
-        <!-- Quick Jump Links / Interactive Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto" id="quick-jump-container">
-          <a href="#branding" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#EA4335]/50 hover:bg-[#EA4335]/10 text-sm font-semibold transition-all group">
-            <span class="w-2 h-2 rounded-full bg-[#EA4335]"></span>
-            Branding
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="/contact/" class="inline-flex items-center justify-center rounded-2xl bg-sky-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-500">
+            Get a Free Audit
           </a>
-          <a href="#ui-ux" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#1a73e8]/50 hover:bg-[#1a73e8]/10 text-sm font-semibold transition-all group">
-            <span class="w-2 h-2 rounded-full bg-[#1a73e8]"></span>
-            UI/UX Design
+          <a href="/pricing/" class="inline-flex items-center justify-center rounded-2xl border border-slate-200/20 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-sky-100 hover:bg-white/15">
+            Book a Discovery Call
           </a>
-          <a href="#web-development" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#34a853]/50 hover:bg-[#34a853]/10 text-sm font-semibold transition-all group">
-            <span class="w-2 h-2 rounded-full bg-[#34a853]"></span>
-            Web Development
-          </a>
-          <a href="#digital-marketing" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#FBBC05]/50 hover:bg-[#FBBC05]/10 text-sm font-semibold transition-all group">
-            <span class="w-2 h-2 rounded-full bg-[#FBBC05]"></span>
-            Digital Marketing
-          </a>
-        </div>
-
-        <!-- City & SEO Badges -->
-        <div class="mt-12 flex flex-wrap justify-center gap-4 text-xs text-neutral-500 border-t border-white/5 pt-8 max-w-xl mx-auto">
-          <span class="flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-md">
-            📍 Harare SEO & Development
-          </span>
-          <span class="flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-md">
-            📍 Bulawayo Brand Strategy
-          </span>
-          <span class="flex items-center gap-1.5 px-3 py-1 bg-white/5 rounded-md">
-            🌍 Pan-African Local UX
-          </span>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Section Links -->
-    <section class="py-16 bg-white border-b border-neutral-100" id="regional-hubs">
+    <!-- Trusted By Section -->
+    <section class="border-t border-slate-200/70 bg-white py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl font-bold text-neutral-800 mb-10">Dedicated Regional Services</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <a href="/harare-web-design/" id="card-harare-web" class="group relative p-6 rounded-2xl border border-neutral-100 hover:border-blue-100 bg-[#fbfcfd] hover:bg-white transition-all duration-300 hover:shadow-lg text-left flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#1a73e8] mb-4 group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Harare Web Design</h3>
-              <p class="text-sm text-neutral-500 leading-relaxed mb-4">Speedy, responsive, and technical builds tailored to rank in Zimbabwe search engines.</p>
-            </div>
-            <span class="text-sm font-semibold text-[#1a73e8] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">Explore Service <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-          </a>
-          
-          <a href="/harare-ui-ux/" id="card-harare-ux" class="group relative p-6 rounded-2xl border border-neutral-100 hover:border-emerald-100 bg-[#fbfcfd] hover:bg-white transition-all duration-300 hover:shadow-lg text-left flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-[#34a853] mb-4 group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-              </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Harare UI/UX</h3>
-              <p class="text-sm text-neutral-500 leading-relaxed mb-4">Mobile-first user research and interactive design built for African users.</p>
-            </div>
-            <span class="text-sm font-semibold text-[#34a853] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">Explore Service <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-          </a>
-
-          <a href="/seo-zimbabwe/" id="card-seo-zim" class="group relative p-6 rounded-2xl border border-neutral-100 hover:border-amber-100 bg-[#fbfcfd] hover:bg-white transition-all duration-300 hover:shadow-lg text-left flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-[#FBBC05] mb-4 group-hover:scale-110 transition-transform">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-              </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">SEO Zimbabwe</h3>
-              <p class="text-sm text-neutral-500 leading-relaxed mb-4">Local keyword campaigns, link building, and site audits to rank on top of Google.</p>
-            </div>
-            <span class="text-sm font-semibold text-[#FBBC05] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">Explore Service <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
-          </a>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500 mb-8">
+          Trusted by innovative teams
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-8 text-slate-500 opacity-80">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-sky-600">W</div>
+            <span class="font-semibold">Shopify</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-rose-600">M</div>
+            <span class="font-semibold">Meta</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-emerald-600">S</div>
+            <span class="font-semibold">Stripe</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">G</div>
+            <span class="font-semibold">Google</span>
+          </div>
+          <div class="hidden md:flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-violet-600">S</div>
+            <span class="font-semibold">Spotify</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Details Alternating Sections -->
-    <section id="services-details" class="py-24 px-4 sm:px-6 md:px-10 bg-neutral-50 border-b border-neutral-200/50">
-      <div class="max-w-7xl mx-auto space-y-36">
-        {services.map((service, index) => {
-          // Custom HSL theme variables
-          let bgLight = 'bg-blue-50/50';
-          let textThemeColor = 'text-[#1a73e8]';
-          let buttonBg = 'bg-[#1a73e8] hover:bg-[#1765cc]';
-          
-          if (service.slug === 'branding') {
-            bgLight = 'bg-rose-50/50';
-            textThemeColor = 'text-[#EA4335]';
-            buttonBg = 'bg-[#EA4335] hover:bg-[#d93829]';
-          } else if (service.slug === 'ui-ux') {
-            bgLight = 'bg-blue-50/50';
-            textThemeColor = 'text-[#1a73e8]';
-            buttonBg = 'bg-[#1a73e8] hover:bg-[#1765cc]';
-          } else if (service.slug === 'web-development') {
-            bgLight = 'bg-emerald-50/50';
-            textThemeColor = 'text-[#34a853]';
-            buttonBg = 'bg-[#34a853] hover:bg-[#2a8a45]';
-          } else if (service.slug === 'digital-marketing') {
-            bgLight = 'bg-amber-50/50';
-            textThemeColor = 'text-[#e59d04]';
-            buttonBg = 'bg-[#FBBC05] hover:bg-[#e5a803]';
-          }
-
-          return (
-            <div id={service.slug} class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center scroll-mt-24 ${index % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}>
-              <!-- Text Content -->
-              <div class={index % 2 === 1 ? 'lg:col-start-2' : ''}>
-                <div class={`inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-5 ${bgLight} ${textThemeColor} border border-current/10`}>
-                  {service.title}
-                </div>
-
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-900 leading-[1.1] mb-5">
-                  {service.tagline}
-                </h2>
-
-                <p class="text-base sm:text-lg text-neutral-500 mb-8 leading-relaxed">
-                  {service.description}
-                </p>
-
-                <!-- Features Checklist -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                  {service.features.map((feature) => (
-                    <div class="flex items-start gap-3">
-                      <span class={`w-5 h-5 rounded-full ${bgLight} flex items-center justify-center shrink-0 mt-0.5`}>
-                        <svg class={`w-3 h-3 ${textThemeColor}`} fill="currentColor" viewBox="0 0 20 20">
-                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                      </span>
-                      <span class="text-sm font-medium text-neutral-600">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div class="flex items-center gap-4">
-                  <a
-                    href={`/services/${service.slug}/`}
-                    class={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white transition-all hover:shadow-md hover:translate-x-0.5 group ${buttonBg}`}
-                  >
-                    Learn more
-                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Gorgeous Image Frame with Soft Shadow & Border -->
-              <div class={`relative group ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
-                <div class="absolute -inset-1 rounded-3xl bg-linear-to-tr from-neutral-200/40 to-neutral-200/0 opacity-30 group-hover:opacity-100 transition-opacity duration-500 blur-xl"></div>
-                <div class="relative aspect-4/3 rounded-2xl overflow-hidden border border-neutral-200/60 shadow-xl group-hover:shadow-2xl transition-all duration-500">
-                  <img
-                    src={service.image}
-                    srcset={`${service.image.replace('w=800', 'w=600')} 600w, ${service.image} 800w`}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    alt={service.title}
-                    class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                  />
-                  <!-- Colored radial overlay on image corner -->
-                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent,rgba(0,0,0,0.15))] opacity-60"></div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+    <!-- Core Approach -->
+    <section class="bg-slate-50 py-20 md:py-28">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="mx-auto mb-8 h-1 w-16 rounded-full bg-emerald-300"></div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-6">
+          Engineering clarity from complexity.
+        </h2>
+        <p class="text-base sm:text-lg leading-8 text-slate-600">
+          Our design philosophy centers on reducing cognitive load through generous whitespace, clear hierarchy, and purposeful interactions. We build digital experiences that perform reliably even in emerging market conditions.
+        </p>
       </div>
     </section>
 
-    <!-- Stats Dashboard Section -->
-    <section class="py-24 px-4 sm:px-6 md:px-10 bg-white border-b border-neutral-100" id="performance-metrics">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-20">
-          <div class="inline-block px-3 py-1 bg-blue-50 rounded-full text-xs font-semibold text-blue-600 mb-4 uppercase tracking-wider">
-            Our Performance Metrics
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 mb-4">
-            Results That Speak
+    <!-- Service Offerings Grid -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-6 md:grid-cols-2">
+          {services.map((service) => (
+            <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-8 transition hover:-translate-y-1 hover:shadow-xl">
+              <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-slate-900 shadow-sm">
+                <span class="text-xl">{service.title.charAt(0)}</span>
+              </div>
+              <h3 class="text-2xl font-semibold text-slate-900 mb-3">{service.title}</h3>
+              <p class="text-sm leading-7 text-slate-600 mb-6">{service.tagline}</p>
+              <ul class="space-y-3 text-sm text-slate-600">
+                {service.features.slice(0, 3).map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-white text-xs">✓</span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Solution Showcase -->
+    <section class="bg-slate-50 py-20 md:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
+            Engineered for performance.
           </h2>
-          <p class="text-base sm:text-lg text-neutral-500 max-w-2xl mx-auto">
-            We measure success by the commercial value, speed, and visibility we create for our partners.
+          <p class="text-base sm:text-lg leading-8 text-slate-600 mb-8">
+            We don't just build websites; we engineer robust digital products. Our development team focuses on resilient architectures, fast load times, and seamless interactions for every connection quality.
           </p>
+          <a href="/about/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-sky-700 transition">
+            Learn about our stack
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="p-8 rounded-2xl bg-neutral-50/50 border border-neutral-100 hover:border-blue-100 hover:bg-white hover:shadow-lg transition-all duration-300 group text-center" id="stat-projects">
-            <div class="text-5xl font-black text-blue-600 mb-2 group-hover:scale-105 transition-transform duration-300">50+</div>
-            <h4 class="text-sm font-bold text-neutral-800 mb-1">Projects Delivered</h4>
-            <p class="text-xs text-neutral-500 mt-1">High-performance digital products across various industries in Africa.</p>
-          </div>
-          
-          <div class="p-8 rounded-2xl bg-neutral-50/50 border border-neutral-100 hover:border-emerald-100 hover:bg-white hover:shadow-lg transition-all duration-300 group text-center" id="stat-sat">
-            <div class="text-5xl font-black text-emerald-600 mb-2 group-hover:scale-105 transition-transform duration-300">98%</div>
-            <h4 class="text-sm font-bold text-neutral-800 mb-1">Client Satisfaction</h4>
-            <p class="text-xs text-neutral-500 mt-1">Customer-focused partnerships with ongoing post-launch support.</p>
-          </div>
-
-          <div class="p-8 rounded-2xl bg-neutral-50/50 border border-neutral-100 hover:border-amber-100 hover:bg-white hover:shadow-lg transition-all duration-300 group text-center" id="stat-traffic">
-            <div class="text-5xl font-black text-amber-500 mb-2 group-hover:scale-105 transition-transform duration-300">2x</div>
-            <h4 class="text-sm font-bold text-neutral-800 mb-1">Avg. Traffic Growth</h4>
-            <p class="text-xs text-neutral-500 mt-1">SEO strategies optimized specifically for local search queries.</p>
-          </div>
-
-          <div class="p-8 rounded-2xl bg-neutral-50/50 border border-neutral-100 hover:border-rose-100 hover:bg-white hover:shadow-lg transition-all duration-300 group text-center" id="stat-speed">
-            <div class="text-5xl font-black text-rose-500 mb-2 group-hover:scale-105 transition-transform duration-300">&lt; 2s</div>
-            <h4 class="text-sm font-bold text-neutral-800 mb-1">Page Load Time</h4>
-            <p class="text-xs text-neutral-500 mt-1">Lightweight builds optimized for 3G networks and mobile connections.</p>
-          </div>
+        <div class="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=900&fit=crop&fm=webp&q=80"
+            alt="A sleek modern laptop displaying dashboards and code in a clean, professional workspace."
+            class="h-full min-h-[320px] w-full object-cover"
+            width="1200"
+            height="900"
+            loading="lazy"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent,rgba(15,23,42,0.18))]" />
         </div>
       </div>
     </section>
 
-    <!-- Process Section with Flow Layout -->
-    <section class="py-24 px-4 sm:px-6 md:px-10 bg-neutral-50" id="workflow-section">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-20">
-          <div class="inline-block px-3 py-1 bg-emerald-50 rounded-full text-xs font-semibold text-emerald-600 mb-4 uppercase tracking-wider">
-            Workflow Roadmap
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 mb-4">
-            How We Work
-          </h2>
-          <p class="text-base sm:text-lg text-neutral-500 max-w-2xl mx-auto">
-            A battle-tested structured development cycle that ensures transparency and pixel-perfect quality.
-          </p>
-        </div>
-
-        <div class="relative max-w-5xl mx-auto">
-          <!-- Connective line on desktop -->
-          <div class="hidden lg:block absolute top-[52px] left-8 right-8 h-0.5 bg-linear-to-r from-blue-400 via-emerald-400 via-amber-400 to-rose-400 z-0"></div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
-            <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center" id="process-step-1">
-              <div class="w-14 h-14 mx-auto mb-5 bg-[#1a73e8] border-4 border-white shadow-md rounded-full flex items-center justify-center text-white text-xl font-black">
-                1
+    <!-- Our Process -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-white">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Our Process</h2>
+        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-8 text-slate-600">
+          A systematic approach to delivering high-quality digital products, keeping you involved at every critical milestone.
+        </p>
+      </div>
+      <div class="relative">
+        <div class="hidden md:block absolute left-0 right-0 top-24 h-px bg-slate-200"></div>
+        <div class="grid gap-8 md:grid-cols-4 relative z-10">
+          {[
+            { label: 'Discover & Define', description: 'We dive deep into your objectives, audience, and technical needs to create a clear roadmap.' },
+            { label: 'Design & Refine', description: 'We build wireframes and prototypes, then refine the experience with real feedback.' },
+            { label: 'Develop & Test', description: 'We write clean, maintainable code while validating performance and accessibility.' },
+            { label: 'Launch & Support', description: 'We deploy confidently and keep improving with analytics, updates, and support.' },
+          ].map((step, index) => (
+            <div class="flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-slate-50 p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-900 text-lg font-bold shadow-sm">
+                {String(index + 1).padStart(2, '0')}
               </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Discovery</h3>
-              <p class="text-xs text-neutral-500 leading-relaxed">We research your market, analyze local competition, and define technical project parameters.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center" id="process-step-2">
-              <div class="w-14 h-14 mx-auto mb-5 bg-[#34a853] border-4 border-white shadow-md rounded-full flex items-center justify-center text-white text-xl font-black">
-                2
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">{step.label}</h3>
+                <p class="text-sm leading-6 text-slate-600">{step.description}</p>
               </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Strategy</h3>
-              <p class="text-xs text-neutral-500 leading-relaxed">We prototype structures, document specs, and create a clear visual and UX roadmap.</p>
             </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center" id="process-step-3">
-              <div class="w-14 h-14 mx-auto mb-5 bg-[#FBBC05] border-4 border-white shadow-md rounded-full flex items-center justify-center text-white text-xl font-black">
-                3
-              </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Execution</h3>
-              <p class="text-xs text-neutral-500 leading-relaxed">We develop using performance-first tools like Astro, with routine updates and feedback.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center" id="process-step-4">
-              <div class="w-14 h-14 mx-auto mb-5 bg-[#EA4335] border-4 border-white shadow-md rounded-full flex items-center justify-center text-white text-xl font-black">
-                4
-              </div>
-              <h3 class="text-lg font-bold text-neutral-800 mb-2">Launch & Grow</h3>
-              <p class="text-xs text-neutral-500 leading-relaxed">We launch with optimization checks and provide ongoing SEO audits to drive traffic.</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
 
-    <!-- Glassmorphic CTA Card -->
-    <section class="py-24 px-4 sm:px-6 md:px-10 bg-[#0B0C10] relative overflow-hidden text-center" id="solutions-cta">
-      <!-- Ambient Glows -->
-      <div class="absolute inset-0 z-0">
-        <div class="absolute top-[20%] left-[30%] w-[35%] h-[35%] rounded-full bg-[radial-gradient(circle_at_center,var(--color-blue-700),transparent)] opacity-10 blur-[120px]"></div>
-      </div>
-
-      <div class="relative z-10 max-w-4xl mx-auto">
-        <div class="p-8 sm:p-12 md:p-16 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl">
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            Ready to Transform Your Business?
-          </h2>
-          <p class="text-base sm:text-lg text-neutral-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Let's discuss your project and find the perfect solution to help your business grow and succeed online in Zimbabwe.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="/contact/" class="w-full sm:w-auto px-8 py-4 bg-[#1a73e8] hover:bg-[#1765cc] text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-lg">
-              Schedule Free Consultation
-            </a>
-            <a href="/work/" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/15 hover:border-white/30 text-white text-sm font-bold rounded-xl transition-all hover:bg-white/10">
-              View Our Work
-            </a>
-          </div>
+    <!-- Final CTA -->
+    <section class="bg-slate-950 text-white py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">Ready to Transform Your Digital Presence?</h2>
+        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-8 text-slate-300 mb-10">
+          Let's build a digital presence that turns visitors into qualified leads. Partner with Zimnovate to transform your ideas into scalable, high-performing reality.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="/contact/" class="inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-8 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300">
+            Book a Discovery Call
+          </a>
+          <a href="/pricing/" class="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15">
+            View Pricing Options
+          </a>
         </div>
       </div>
     </section>
