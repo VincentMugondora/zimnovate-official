@@ -2,69 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-
-const services = [
-  {
-    slug: 'branding',
-    title: 'Branding',
-    tagline: 'Build a memorable identity that resonates in Zimbabwe',
-    description: 'Your brand is more than a logo — it\'s the story you tell, the values you represent, and the promise you make to customers. We create brand identities for Zimbabwe and African markets that are strategically positioned to stand out locally and build long-term trust.',
-    features: [
-      'Brand strategy & positioning',
-      'Logo & visual identity design',
-      'Brand guidelines & style systems',
-      'Messaging & tone of voice',
-      'Marketing collateral design',
-    ],
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop&fm=webp&q=60',
-    color: 'hsl(354, 75%, 55%)',
-  },
-  {
-    slug: 'ui-ux',
-    title: 'UI/UX Design',
-    tagline: 'Interfaces optimized for mobile-first Zimbabwean users',
-    description: 'Great design isn\'t just beautiful — it\'s intuitive, fast, and conversion-focused. We craft user experiences that work flawlessly on mobile devices in Zimbabwe and across Africa, guiding visitors toward clear actions and stronger conversions.',
-    features: [
-      'User research & journey mapping',
-      'Wireframing & prototyping',
-      'Mobile-first responsive design',
-      'Conversion-focused interfaces',
-      'Usability testing & optimization',
-    ],
-    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&h=600&fit=crop&fm=webp&q=60',
-    color: 'hsl(217, 90%, 56%)',
-  },
-  {
-    slug: 'web-development',
-    title: 'Web Development',
-    tagline: 'Lightning-fast websites that perform for Zimbabwe',
-    description: 'We build websites that are blazing fast, SEO-optimized, and maintainable. Every line of code is written with Zimbabwean and African audiences in mind, so your site works beautifully everywhere from 5G to 3G.',
-    features: [
-      'Custom website development',
-      'Performance optimization (<2s load)',
-      'SEO-friendly architecture',
-      'Mobile-responsive code',
-      'CMS integration & training',
-    ],
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&fm=webp&q=60',
-    color: 'hsl(142, 72%, 43%)',
-  },
-  {
-    slug: 'digital-marketing',
-    title: 'Digital Marketing',
-    tagline: 'Growth strategies for Zimbabwean brands',
-    description: 'Marketing that actually moves the needle. We create data-driven campaigns from SEO and content marketing to paid ads and social media, all tailored to Zimbabwean and African audiences to attract qualified leads and boost local search visibility.',
-    features: [
-      'SEO & content strategy',
-      'Social media management',
-      'Paid advertising campaigns',
-      'Email marketing automation',
-      'Analytics & performance tracking',
-    ],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&fm=webp&q=60',
-    color: 'hsl(38, 95%, 48%)',
-  },
-];
 ---
 
 <BaseLayout
@@ -73,185 +10,245 @@ const services = [
   keywords="Zimbabwe digital agency, African digital services, branding services, UX design, web development, SEO, digital marketing, conversion optimization, responsive websites"
 >
   <Header />
-  <main class="overflow-x-hidden">
-    <!-- Hero Section -->
-    <section class="relative pt-24 pb-16 md:pt-32 md:pb-28 bg-slate-950 overflow-hidden text-white" id="solutions-hero">
-      <div class="absolute inset-0">
-        <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-sky-600/20 blur-3xl"></div>
-        <div class="absolute right-0 top-24 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
-        <div class="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl"></div>
-      </div>
-
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] text-slate-200 mb-6">
-          Services & Solutions
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight text-white max-w-4xl mx-auto mb-6">
-          Digital solutions built for <span class="text-emerald-300">African businesses</span>
-        </h1>
-
-        <p class="mx-auto max-w-3xl text-base sm:text-lg leading-8 text-slate-300 mb-10">
-          We design and build high-converting web applications, robust digital products, and scalable marketing systems for growth in emerging markets.
-        </p>
-
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a href="/contact/" class="inline-flex items-center justify-center rounded-2xl bg-sky-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-500">
-            Get a Free Audit
-          </a>
-          <a href="/pricing/" class="inline-flex items-center justify-center rounded-2xl border border-slate-200/20 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white transition hover:border-sky-100 hover:bg-white/15">
-            Book a Discovery Call
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trusted By Section -->
-    <section class="border-t border-slate-200/70 bg-white py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500 mb-8">
-          Trusted by innovative teams
-        </p>
-        <div class="flex flex-wrap justify-center items-center gap-8 text-slate-500 opacity-80">
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-sky-600">W</div>
-            <span class="font-semibold">Shopify</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-rose-600">M</div>
-            <span class="font-semibold">Meta</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-emerald-600">S</div>
-            <span class="font-semibold">Stripe</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">G</div>
-            <span class="font-semibold">Google</span>
-          </div>
-          <div class="hidden md:flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 text-violet-600">S</div>
-            <span class="font-semibold">Spotify</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Approach -->
-    <section class="bg-slate-50 py-20 md:py-28">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="mx-auto mb-8 h-1 w-16 rounded-full bg-emerald-300"></div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-6">
-          Engineering clarity from complexity.
-        </h2>
-        <p class="text-base sm:text-lg leading-8 text-slate-600">
-          Our design philosophy centers on reducing cognitive load through generous whitespace, clear hierarchy, and purposeful interactions. We build digital experiences that perform reliably even in emerging market conditions.
-        </p>
-      </div>
-    </section>
-
-    <!-- Service Offerings Grid -->
-    <section class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-6 md:grid-cols-2">
-          {services.map((service) => (
-            <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-8 transition hover:-translate-y-1 hover:shadow-xl">
-              <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-slate-900 shadow-sm">
-                <span class="text-xl">{service.title.charAt(0)}</span>
-              </div>
-              <h3 class="text-2xl font-semibold text-slate-900 mb-3">{service.title}</h3>
-              <p class="text-sm leading-7 text-slate-600 mb-6">{service.tagline}</p>
-              <ul class="space-y-3 text-sm text-slate-600">
-                {service.features.slice(0, 3).map((feature) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-white text-xs">✓</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Detailed Solution Showcase -->
-    <section class="bg-slate-50 py-20 md:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
-            Engineered for performance.
-          </h2>
-          <p class="text-base sm:text-lg leading-8 text-slate-600 mb-8">
-            We don't just build websites; we engineer robust digital products. Our development team focuses on resilient architectures, fast load times, and seamless interactions for every connection quality.
-          </p>
-          <a href="/about/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-sky-700 transition">
-            Learn about our stack
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-        <div class="relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-xl">
-          <img
-            src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=900&fit=crop&fm=webp&q=80"
-            alt="A sleek modern laptop displaying dashboards and code in a clean, professional workspace."
-            class="h-full min-h-[320px] w-full object-cover"
-            width="1200"
-            height="900"
-            loading="lazy"
-          />
-          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent,rgba(15,23,42,0.18))]" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Process -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-white">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Our Process</h2>
-        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-8 text-slate-600">
-          A systematic approach to delivering high-quality digital products, keeping you involved at every critical milestone.
-        </p>
-      </div>
-      <div class="relative">
-        <div class="hidden md:block absolute left-0 right-0 top-24 h-px bg-slate-200"></div>
-        <div class="grid gap-8 md:grid-cols-4 relative z-10">
-          {[
-            { label: 'Discover & Define', description: 'We dive deep into your objectives, audience, and technical needs to create a clear roadmap.' },
-            { label: 'Design & Refine', description: 'We build wireframes and prototypes, then refine the experience with real feedback.' },
-            { label: 'Develop & Test', description: 'We write clean, maintainable code while validating performance and accessibility.' },
-            { label: 'Launch & Support', description: 'We deploy confidently and keep improving with analytics, updates, and support.' },
-          ].map((step, index) => (
-            <div class="flex flex-col gap-6 rounded-3xl border border-slate-200/80 bg-slate-50 p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-900 text-lg font-bold shadow-sm">
-                {String(index + 1).padStart(2, '0')}
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">{step.label}</h3>
-                <p class="text-sm leading-6 text-slate-600">{step.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="bg-slate-950 text-white py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">Ready to Transform Your Digital Presence?</h2>
-        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-8 text-slate-300 mb-10">
-          Let's build a digital presence that turns visitors into qualified leads. Partner with Zimnovate to transform your ideas into scalable, high-performing reality.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a href="/contact/" class="inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-8 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300">
-            Book a Discovery Call
-          </a>
-          <a href="/pricing/" class="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15">
-            View Pricing Options
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+  <main id="main-content" class="bg-[#f8f9fa] text-[#191c1d] antialiased selection:bg-[#005ae0] selection:text-white">
+<!-- Hero Section -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-10 pt-24 md:pt-[120px] pb-16 text-center flex flex-col items-center">
+<h1 class="text-[28px] md:text-[48px] leading-[36px] md:leading-[56px] tracking-[-0.02em] font-bold max-w-4xl mx-auto mb-6" style="font-family: 'Literata', serif;">
+                Digital Solutions Built for <br class="hidden md:block"/>
+<span class="text-[#fdc003]">African Businesses</span>
+</h1>
+<p class="text-lg leading-7 text-[#424654] max-w-2xl mx-auto mb-10" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                We design and build high-converting web applications, robust digital products, and scalable marketing systems for growth in emerging markets.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+<button class="bg-[#0044ae] text-white text-sm leading-4 tracking-[0.05em] font-semibold px-8 py-3.5 rounded-lg hover:bg-[#003fa3] transition-colors w-full sm:w-auto" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    Get a Free Audit
+                </button>
+<button class="border-2 border-[#c3c6d7] text-[#191c1d] text-sm leading-4 tracking-[0.05em] font-semibold px-8 py-3.5 rounded-lg hover:border-[#0044ae] hover:text-[#0044ae] transition-colors w-full sm:w-auto bg-[#f8f9fa]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    Book a Discovery Call
+                </button>
+</div>
+</section>
+<!-- Trusted By Section -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-10 py-12 border-t border-[#E5E7EB]">
+<p class="text-center text-sm leading-4 tracking-[0.05em] font-semibold text-[#6B7280] mb-8 uppercase tracking-wider" style="font-family: 'Plus Jakarta Sans', sans-serif;">Trusted by innovative teams</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale">
+<!-- Abstract placeholders for logos to match style -->
+<div class="h-8 flex items-center gap-2"><span class="material-symbols-outlined text-[32px]">webhook</span> <span class="font-bold text-xl tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">Shopify</span></div>
+<div class="h-8 flex items-center gap-2"><span class="material-symbols-outlined text-[32px]">all_inclusive</span> <span class="font-bold text-xl tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">Meta</span></div>
+<div class="h-8 flex items-center gap-2"><span class="material-symbols-outlined text-[32px]">payments</span> <span class="font-bold text-xl tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">Stripe</span></div>
+<div class="h-8 flex items-center gap-2"><span class="material-symbols-outlined text-[32px]">cloud</span> <span class="font-bold text-xl tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">Google</span></div>
+<div class="h-8 hidden md:flex items-center gap-2"><span class="material-symbols-outlined text-[32px]">music_note</span> <span class="font-bold text-xl tracking-tight" style="font-family: 'Plus Jakarta Sans', sans-serif;">Spotify</span></div>
+</div>
+</section>
+<!-- The Core Approach -->
+<section class="bg-[#f8f9fa] py-20 md:py-[120px]">
+<div class="max-w-3xl mx-auto px-4 md:px-10 text-center">
+<div class="w-12 h-1 bg-[#fdc003] mx-auto mb-8"></div>
+<h2 class="text-[28px] md:text-[32px] leading-[36px] md:leading-10 font-bold mb-6 text-[#191c1d]" style="font-family: 'Literata', serif;">
+                    Engineering clarity from complexity.
+                </h2>
+<p class="text-base leading-6 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    Our design philosophy centers on Corporate Minimalism — reducing cognitive load through generous whitespace, clear typographic hierarchy, and purposeful interactions. We don't just build software; we engineer digital platforms that perform flawlessly even in challenging connectivity environments typical of emerging markets.
+                </p>
+</div>
+</section>
+<!-- Service Offerings Grid -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-10 py-20 md:py-[120px]">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-card">
+<div class="w-12 h-12 rounded-full bg-[#f3f4f5] flex items-center justify-center mb-6 text-[#0044ae]">
+<span class="material-symbols-outlined text-2xl">design_services</span>
+</div>
+<h3 class="text-2xl leading-8 font-semibold mb-3 text-[#191c1d]" style="font-family: 'Literata', serif;">UI/UX Design</h3>
+<p class="text-sm leading-5 text-[#424654] mb-6 min-h-[40px]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        User-centric interfaces optimized for engagement and conversion across all devices.
+                    </p>
+<ul class="space-y-3 text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            User Research &amp; Testing
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Wireframing &amp; Prototyping
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Design System Creation
+                        </li>
+</ul>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-card">
+<div class="w-12 h-12 rounded-full bg-[#f3f4f5] flex items-center justify-center mb-6 text-[#0044ae]">
+<span class="material-symbols-outlined text-2xl">code</span>
+</div>
+<h3 class="text-2xl leading-8 font-semibold mb-3 text-[#191c1d]" style="font-family: 'Literata', serif;">Web Development</h3>
+<p class="text-sm leading-5 text-[#424654] mb-6 min-h-[40px]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        High-performance, scalable web applications built with modern architectural patterns.
+                    </p>
+<ul class="space-y-3 text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Custom Web Applications
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            E-Commerce Systems
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            API Integration &amp; Development
+                        </li>
+</ul>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-card">
+<div class="w-12 h-12 rounded-full bg-[#f3f4f5] flex items-center justify-center mb-6 text-[#0044ae]">
+<span class="material-symbols-outlined text-2xl">branding_watermark</span>
+</div>
+<h3 class="text-2xl leading-8 font-semibold mb-3 text-[#191c1d]" style="font-family: 'Literata', serif;">Brand Identity</h3>
+<p class="text-sm leading-5 text-[#424654] mb-6 min-h-[40px]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        Cohesive visual systems and messaging strategies that build institutional trust.
+                    </p>
+<ul class="space-y-3 text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Logo &amp; Identity Design
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Visual Guidelines
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Brand Strategy
+                        </li>
+</ul>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-card">
+<div class="w-12 h-12 rounded-full bg-[#f3f4f5] flex items-center justify-center mb-6 text-[#0044ae]">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+<h3 class="text-2xl leading-8 font-semibold mb-3 text-[#191c1d]" style="font-family: 'Literata', serif;">Digital Marketing</h3>
+<p class="text-sm leading-5 text-[#424654] mb-6 min-h-[40px]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        Data-driven acquisition strategies focusing on ROI and targeted content delivery.
+                    </p>
+<ul class="space-y-3 text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Technical SEO Optimization
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Content Strategy
+                        </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#0044ae] mt-0.5">check_circle</span>
+                            Performance Analytics
+                        </li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Detailed Solution Showcase -->
+<section class="bg-[#f8f9fa] py-20 md:py-[120px] overflow-hidden">
+<div class="max-w-[1280px] mx-auto px-4 md:px-10 flex flex-col md:flex-row items-center gap-12 md:gap-24">
+<div class="flex-1 order-2 md:order-1 relative">
+<div class="absolute inset-0 bg-[#b2c5ff]/20 rounded-xl transform -rotate-3 scale-105"></div>
+<img alt="A sleek, modern laptop displaying complex code and analytics dashboards sitting on a minimalist desk." class="relative z-10 rounded-xl shadow-lg border border-[#E5E7EB] w-full h-auto object-cover aspect-[4/3]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxbikE4EzE3eUe5fnCr4mCy49RKx7IXUIWvNt48HipQSIkiMQTjATWC8hMZeAcyCO5M9rycY-WRVDupGnHoG_r3hti9jXzGEidYpubVmCRTxxG42G7wxWuWCd6KMj7pfbLyYTHPBOsyJS8wu4IfZHQ4U6rcUoRvUZnA75YFkE0bdI-_96aaLytBgoVkhHx1xjdJCf-TKhnN9h-lr3XkrcxUQhMHvL0NGh33aVvdXghBhYC_bTvvrx7aQopcHo96Xz0qcgtb_lIoAw"/>
+</div>
+<div class="flex-1 order-1 md:order-2">
+<h2 class="text-[28px] md:text-[32px] leading-[36px] md:leading-10 font-bold mb-6 text-[#191c1d]" style="font-family: 'Literata', serif;">
+                        Engineered for <br/>Performance
+                    </h2>
+<p class="text-base leading-6 text-[#424654] mb-8" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        We don't just build websites; we engineer robust digital products. Our development team focuses on creating resilient architectures that perform flawlessly, ensuring optimal load times and seamless interactions regardless of the user's connection quality.
+                    </p>
+<a class="inline-flex items-center gap-2 text-sm leading-4 tracking-[0.05em] font-semibold text-[#0044ae] hover:text-[#003fa3] transition-colors group" href="#" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        Learn about our stack
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Our Process -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-10 py-20 md:py-[120px]">
+<div class="text-center mb-16">
+<h2 class="text-[28px] md:text-[32px] leading-[36px] md:leading-10 font-bold mb-4 text-[#191c1d]" style="font-family: 'Literata', serif;">Our Process</h2>
+<p class="text-base leading-6 text-[#424654] max-w-2xl mx-auto" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    A systematic approach to delivering high-quality digital products, keeping you involved at every critical milestone.
+                </p>
+</div>
+<div class="relative">
+<!-- Connector Line (Desktop) -->
+<div class="hidden md:block absolute top-[28px] left-[10%] right-[10%] h-px bg-[#E5E7EB]"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 relative z-10">
+<!-- Step 1 -->
+<div class="flex flex-row md:flex-col items-start md:items-center gap-6 md:gap-4 text-left md:text-center">
+<div class="w-14 h-14 rounded-full bg-[#f8f9fa] border-2 border-[#E5E7EB] flex items-center justify-center text-2xl leading-8 font-semibold text-[#6B7280] shrink-0" style="font-family: 'Literata', serif;">
+                            01
+                        </div>
+<div>
+<h4 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#191c1d] mb-2 uppercase tracking-wide" style="font-family: 'Plus Jakarta Sans', sans-serif;">Discover &amp; Define</h4>
+<p class="text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">We dive deep into your business objectives, target audience, and technical requirements to define a clear project roadmap.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-row md:flex-col items-start md:items-center gap-6 md:gap-4 text-left md:text-center">
+<div class="w-14 h-14 rounded-full bg-[#f8f9fa] border-2 border-[#E5E7EB] flex items-center justify-center text-2xl leading-8 font-semibold text-[#6B7280] shrink-0" style="font-family: 'Literata', serif;">
+                            02
+                        </div>
+<div>
+<h4 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#191c1d] mb-2 uppercase tracking-wide" style="font-family: 'Plus Jakarta Sans', sans-serif;">Design &amp; Refine</h4>
+<p class="text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">Creating wireframes and high-fidelity mockups, iterating based on feedback to establish the perfect user experience.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-row md:flex-col items-start md:items-center gap-6 md:gap-4 text-left md:text-center">
+<div class="w-14 h-14 rounded-full bg-[#f8f9fa] border-2 border-[#E5E7EB] flex items-center justify-center text-2xl leading-8 font-semibold text-[#6B7280] shrink-0" style="font-family: 'Literata', serif;">
+                            03
+                        </div>
+<div>
+<h4 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#191c1d] mb-2 uppercase tracking-wide" style="font-family: 'Plus Jakarta Sans', sans-serif;">Develop &amp; Test</h4>
+<p class="text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">Writing clean, robust code while conducting rigorous QA testing to ensure cross-device compatibility and performance.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-row md:flex-col items-start md:items-center gap-6 md:gap-4 text-left md:text-center">
+<div class="w-14 h-14 rounded-full bg-[#f8f9fa] border-2 border-[#0044ae] flex items-center justify-center text-2xl leading-8 font-semibold text-[#0044ae] bg-[#dae2ff]/20 shrink-0" style="font-family: 'Literata', serif;">
+                            04
+                        </div>
+<div>
+<h4 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#191c1d] mb-2 uppercase tracking-wide" style="font-family: 'Plus Jakarta Sans', sans-serif;">Launch &amp; Support</h4>
+<p class="text-sm leading-5 text-[#424654]" style="font-family: 'Plus Jakarta Sans', sans-serif;">Smooth deployment followed by ongoing maintenance, analytics review, and optimization to ensure continuous growth.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="bg-[#002B5B] text-white py-24 px-4 md:px-10 text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-[28px] md:text-[32px] leading-[36px] md:leading-10 font-bold mb-6" style="font-family: 'Literata', serif;">
+                    Ready to Transform Your Digital Presence?
+                </h2>
+<p class="text-base leading-6 text-[#d9e0ff] mb-10" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                    Let's build a digital presence that turns visitors into qualified leads. Partner with Zimnovate to transform your ideas into scalable, high-performing reality.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-[#fdc003] text-[#6c5000] text-sm leading-4 tracking-[0.05em] font-semibold px-8 py-3.5 rounded-lg hover:bg-[#fabd00] transition-colors" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        Book a Discovery Call
+                    </button>
+<button class="border border-white/30 text-white text-sm leading-4 tracking-[0.05em] font-semibold px-8 py-3.5 rounded-lg hover:bg-white/10 transition-colors" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        View Pricing Options
+                    </button>
+</div>
+</div>
+</section>
+</main>
   <Footer />
 </BaseLayout>
