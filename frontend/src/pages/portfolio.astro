@@ -37,29 +37,67 @@ const otherProjects = sortedProjects.filter(p => !p.data.featured);
     <!-- Portfolio Grid -->
     <section class="max-w-7xl mx-auto px-4 md:px-10 pb-24">
       <!-- Featured Large Project -->
-      <div class="mb-6">
-        <a href="/portfolio/zevstot/" class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-          <div class="flex flex-col md:flex-row h-full">
-            <div class="w-full md:w-3/5 h-64 md:h-[500px] bg-[#e1e3e4] relative overflow-hidden">
+      {featuredProject && (
+        <div class="mb-6">
+          <a href={`/portfolio/${featuredProject.slug}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+            <div class="flex flex-col md:flex-row h-full">
+              <div class="w-full md:w-3/5 h-64 md:h-[500px] bg-[#e1e3e4] relative overflow-hidden">
+                <img
+                  src={featuredProject.data.heroImage}
+                  alt={`${featuredProject.data.title} Project Showcase`}
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width="1200"
+                  height="800"
+                />
+              </div>
+              <div class="w-full md:w-2/5 p-8 md:p-12 flex flex-col justify-center">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#dae2ff] text-[#001848] font-semibold text-sm leading-4 tracking-wider mb-6 self-start">
+                  {featuredProject.data.category}
+                </div>
+                <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4 group-hover:text-[#0044ae] transition-colors">
+                  {featuredProject.data.title}
+                </h2>
+                <p class="text-base leading-6 text-[#424654] mb-8">
+                  {featuredProject.data.subtitle}
+                </p>
+                <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
+                  View Case Study
+                  <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      )}
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {otherProjects.slice(0, 3).map((project) => (
+          <a href={`/portfolio/${project.slug}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
+            <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop&auto=format&q=80"
-                alt="Zevstot Branding Project Showcase"
+                src={project.data.heroImage}
+                alt={`${project.data.title} Project`}
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
                 decoding="async"
-                width="1200"
-                height="800"
+                width="800"
+                height="600"
               />
             </div>
-            <div class="w-full md:w-2/5 p-8 md:p-12 flex flex-col justify-center">
-              <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#dae2ff] text-[#001848] font-semibold text-sm leading-4 tracking-wider mb-6 self-start">
-                Branding &amp; UI/UX
+            <div class="p-8 flex flex-col flex-grow">
+              <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
+                {project.data.category}
               </div>
-              <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4 group-hover:text-[#0044ae] transition-colors">
-                Zevstot: Transforming Tech Startup Identity
-              </h2>
-              <p class="text-base leading-6 text-[#424654] mb-8">
-                A complete brand overhaul and product design system for a rising fintech startup, establishing trust and driving user acquisition through cohesive visual language and intuitive interfaces.
+              <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
+                {project.data.title}
+              </h3>
+              <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
+                {project.data.subtitle}
               </p>
               <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
                 View Case Study
@@ -68,110 +106,9 @@ const otherProjects = sortedProjects.filter(p => !p.data.featured);
                 </svg>
               </div>
             </div>
-          </div>
-        </a>
-      </div>
+          </a>
+        ))}
 
-      <!-- Two Column Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <!-- Project 2 -->
-        <a href="/portfolio/mugo-plumbing/" class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
-          <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&auto=format&q=80"
-              alt="Mugo Plumbing Solutions App"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="600"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow">
-            <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
-              Web Development
-            </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
-              Mugo Plumbing Solutions
-            </h3>
-            <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-              Modern service booking platform with real-time scheduling and mobile-optimized design for field technicians.
-            </p>
-            <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
-              View Case Study
-              <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- Project 3 -->
-        <a href="/portfolio/hustlr/" class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
-          <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&auto=format&q=80"
-              alt="Hustlr PWA Interface"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="600"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow">
-            <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
-              Web Apps &amp; PWA
-            </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
-              Hustlr Gig Economy Platform
-            </h3>
-            <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-              Gig economy platform connecting freelancers across Africa. Built with PWA technology for offline functionality and fast performance.
-            </p>
-            <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
-              View Case Study
-              <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <!-- Second Two Column Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Project 4 -->
-        <a href="/portfolio/vehicle-diagnostic/" class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
-          <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&auto=format&q=80"
-              alt="Vehicle Diagnostic System Dashboard"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="600"
-            />
-          </div>
-          <div class="p-8 flex flex-col flex-grow">
-            <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
-              Digital Product Design
-            </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
-              Vehicle Diagnostic System
-            </h3>
-            <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-              Intelligent diagnostic platform with real-time vehicle health monitoring, predictive maintenance, and comprehensive reporting.
-            </p>
-            <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
-              View Case Study
-              <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </div>
-          </div>
-        </a>
 
         <!-- More Projects Coming Soon -->
         <div class="block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden flex flex-col h-full">
