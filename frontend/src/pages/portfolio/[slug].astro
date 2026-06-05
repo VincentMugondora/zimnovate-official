@@ -207,11 +207,11 @@ const caseStudy = Astro.props;
   <Header />
   <main class="pt-20">
     <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-4 md:px-10 pt-20 pb-16 text-center">
-      <span class="inline-block bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider px-4 py-1.5 rounded-full mb-8 uppercase">
+    <section class="max-w-[1280px] mx-auto px-4 md:px-10 pt-24 pb-16 text-center">
+      <span class="inline-block bg-[#e1e3e4] text-[#191c1d] text-sm leading-4 tracking-wider font-semibold px-4 py-1.5 rounded-full mb-8 uppercase">
         CASE STUDY
       </span>
-      <h1 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold text-[#002B5B] mb-6 max-w-4xl mx-auto">
+      <h1 class="text-[28px] md:text-[48px] leading-[36px] md:leading-[56px] tracking-[-0.02em] font-bold text-[#002B5B] mb-6 max-w-4xl mx-auto">
         {caseStudy.title}
       </h1>
       <p class="text-lg leading-7 text-[#424654] max-w-2xl mx-auto">
@@ -220,7 +220,7 @@ const caseStudy = Astro.props;
     </section>
 
     <!-- Project Overview -->
-    <section class="max-w-7xl mx-auto px-4 md:px-10 pb-24">
+    <section class="max-w-[1280px] mx-auto px-4 md:px-10 pb-24">
       <!-- Hero Image -->
       <div class="w-full h-[400px] md:h-[600px] rounded-xl border border-[#E5E7EB] overflow-hidden bg-[#edeeef] mb-12 relative shadow-sm">
         <img
@@ -250,15 +250,15 @@ const caseStudy = Astro.props;
         <!-- Metadata -->
         <div class="md:col-span-4 mt-8 md:mt-0 bg-[#f3f4f5] p-6 rounded-lg border border-[#E5E7EB]">
           <div class="mb-6">
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#6B7280] mb-1 uppercase">Services</h3>
+            <h3 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#6B7280] mb-1 uppercase">Services</h3>
             <p class="text-base leading-6 text-[#002B5B] font-medium">{caseStudy.services}</p>
           </div>
           <div class="mb-6">
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#6B7280] mb-1 uppercase">Client</h3>
+            <h3 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#6B7280] mb-1 uppercase">Client</h3>
             <p class="text-base leading-6 text-[#002B5B] font-medium">{caseStudy.client}</p>
           </div>
           <div>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#6B7280] mb-1 uppercase">Year</h3>
+            <h3 class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#6B7280] mb-1 uppercase">Year</h3>
             <p class="text-base leading-6 text-[#002B5B] font-medium">{caseStudy.year}</p>
           </div>
         </div>
@@ -267,8 +267,8 @@ const caseStudy = Astro.props;
 
     <!-- The Challenge -->
     <section class="bg-[#f3f4f5] py-24 border-y border-[#E5E7EB]">
-      <div class="max-w-7xl mx-auto px-4 md:px-10">
-        <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-10 text-center md:text-left">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-10">
+        <h2 class="text-[32px] leading-10 font-bold text-[#002B5B] mb-10 text-center md:text-left">
           The Challenge
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-base leading-6 text-[#424654]">
@@ -287,8 +287,8 @@ const caseStudy = Astro.props;
     </section>
 
     <!-- Our Process -->
-    <section class="max-w-7xl mx-auto px-4 md:px-10 py-24">
-      <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-12 text-center">
+    <section class="max-w-[1280px] mx-auto px-4 md:px-10 py-24">
+      <h2 class="text-[32px] leading-10 font-bold text-[#002B5B] mb-12 text-center">
         Our Process
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -323,10 +323,10 @@ const caseStudy = Astro.props;
 
     <!-- The Impact -->
     <section class="bg-[#f8f9fa] py-24 border-t border-[#E5E7EB]">
-      <div class="max-w-7xl mx-auto px-4 md:px-10">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-10">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-5 mb-10 md:mb-0">
-            <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-6">
+            <h2 class="text-[32px] leading-10 font-bold text-[#002B5B] mb-6">
               The Impact
             </h2>
             <p class="text-base leading-6 text-[#424654]">
@@ -336,10 +336,10 @@ const caseStudy = Astro.props;
           <div class="md:col-span-6 md:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {caseStudy.impact.metrics.map((metric: any) => (
               <div class="bg-white p-8 rounded-xl border border-[#E5E7EB] text-center">
-                <div class="text-[48px] leading-14 font-bold text-[#0044ae] mb-2">
+                <div class="text-[48px] leading-[56px] tracking-[-0.02em] font-bold text-[#0044ae] mb-2">
                   {metric.value}
                 </div>
-                <div class="text-sm leading-4 tracking-wider font-semibold text-[#6B7280] uppercase">
+                <div class="text-sm leading-4 tracking-[0.05em] font-semibold text-[#6B7280] uppercase">
                   {metric.label}
                 </div>
               </div>
@@ -352,12 +352,12 @@ const caseStudy = Astro.props;
     <!-- CTA -->
     <section class="bg-[#002B5B] py-24 text-center">
       <div class="max-w-3xl mx-auto px-4 md:px-10">
-        <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-white mb-8">
+        <h2 class="text-[32px] leading-10 font-bold text-white mb-8">
           Ready to transform your digital presence?
         </h2>
         <a
           href="/contact/"
-          class="inline-flex items-center justify-center bg-[#fdc003] hover:bg-[#fabd00] text-[#6c5000] font-semibold text-sm leading-4 tracking-wider py-4 px-8 rounded-lg transition-colors duration-200 shadow-sm"
+          class="inline-block bg-[#fdc003] hover:bg-[#fabd00] text-[#002B5B] text-sm leading-4 tracking-[0.05em] font-semibold py-4 px-8 rounded-lg transition-colors duration-200 shadow-sm"
         >
           Schedule a Consultation
         </a>
