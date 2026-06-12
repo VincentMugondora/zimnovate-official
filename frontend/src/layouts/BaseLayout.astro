@@ -74,6 +74,12 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
     <!-- Preconnect to external domains for faster resource loading -->
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
@@ -159,5 +165,11 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
 
   .skip-link:focus {
     top: 0;
+  }
+
+  .custom-underline {
+    background-image: linear-gradient(transparent 90%, #002B5B 10%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
 </style>

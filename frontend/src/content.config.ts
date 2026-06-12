@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const projectsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/[!R]*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
