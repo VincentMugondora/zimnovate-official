@@ -2,66 +2,188 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import Hero from '../components/sections/Hero.astro';
-import WhatWeDoBest from '../components/sections/WhatWeDoBot.astro';
-import RealResults from '../components/sections/RealResults.astro';
-import WhyStartupsLove from '../components/sections/WhyStartupsLove.astro';
-import OurProcess from '../components/sections/OurProcess.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
 ---
 
 <BaseLayout
-  title="Zimnovate | Zimbabwe digital agency for brand design, UX, web development & SEO"
-  description="Zimnovate is a Zimbabwe-based African digital agency delivering brand identity, UX design, web app development, SEO, and digital marketing for startups, SMEs and product launches in Harare and across Zimbabwe."
-  keywords="Zimbabwe digital agency, Harare web design, Zimbabwe branding, African UX, Zimbabwe web development, SEO strategy, digital marketing, local search visibility"
+  title="Zimnovate | Launch Fast With Our Agency"
+  description="We help startups design, develop, and market digital experiences that turn ideas into impact."
 >
   <Header />
-  <main id="main-content">
-    <Hero subtitle="Build a high-converting African brand with UX design, web apps, SEO-friendly websites, and marketing systems that turn visitors into leads." buttonText="Start now" />
-    <!-- Brand/Heading Section -->
-    <section class="w-full py-28 md:py-44 px-4 sm:px-6 md:px-10">
-      <div class="max-w-4xl mx-auto text-center space-y-8 md:space-y-10">
-        <h2 class="font-['Literata'] text-4xl md:text-5xl font-bold text-neutral-900 leading-snug tracking-tight">
-          Brand identity, UX design, web app development and SEO strategy for Zimbabwe and <span class="custom-underline">African business growth.</span>
-        </h2>
-        <p class="font-['Plus_Jakarta_Sans'] text-lg sm:text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed">
-          Zimnovate helps Harare startups, Zimbabwe SMEs and African digital teams build stronger brands, launch responsive web apps, and execute SEO-focused digital marketing strategies. Our services combine brand identity, UX design, web development, SEO, and conversion optimization so your online presence ranks higher, attracts more qualified leads, and converts local customers.
-        </p>
+  <main id="main-content" class="bg-white font-['Inter',sans-serif]">
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 px-6 max-w-4xl mx-auto text-center overflow-visible">
+      <!-- Light purple circle -->
+      <div class="absolute -top-10 right-[15%] w-[320px] h-[320px] bg-[#f9e8ff] rounded-full -z-10"></div>
+      
+      <h1 class="text-[52px] sm:text-[64px] font-bold leading-[1.1] mb-6 tracking-tight">
+        <span class="text-[#b500ff]">Launch Fast</span><br />
+        <span class="text-[#202124]">With Our Agency</span>
+      </h1>
+      <p class="text-[15px] sm:text-[17px] text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
+        We help startups design, develop, and market digital experiences that turn ideas into impact.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#" class="px-6 py-2.5 bg-[#007bff] text-white rounded-[4px] font-medium text-[15px] hover:bg-blue-600 transition-colors w-full sm:w-auto text-center">Book a Discovery Call</a>
+        <a href="#" class="px-6 py-2.5 bg-white text-[#007bff] border border-[#007bff] rounded-[4px] font-medium text-[15px] hover:bg-blue-50 transition-colors w-full sm:w-auto text-center">View our Work</a>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="w-full pb-28 md:pb-36 px-4 sm:px-6 md:px-10">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="bg-white border border-neutral-200/60 p-10 md:p-12 rounded-lg text-left space-y-6 transition-all duration-300 hover:border-brand-500/20 hover:shadow-sm">
-            <span class="material-symbols-outlined text-brand-600 text-[32px]">brush</span>
-            <h3 class="text-xl md:text-2xl font-semibold text-neutral-900">Brand identity &amp; design</h3>
-            <p class="text-base text-neutral-600 leading-relaxed">We create memorable brand identity, visual systems, and messaging that connect with African audiences, improve search visibility, and support long-term growth.</p>
-          </div>
-          <div class="bg-white border border-neutral-200/60 p-10 md:p-12 rounded-lg text-left space-y-6 transition-all duration-300 hover:border-brand-500/20 hover:shadow-sm">
-            <span class="material-symbols-outlined text-brand-600 text-[32px]">code</span>
-            <h3 class="text-xl md:text-2xl font-semibold text-neutral-900">Web apps &amp; development</h3>
-            <p class="text-base text-neutral-600 leading-relaxed">From responsive websites to custom web apps and e-commerce platforms, we build development solutions that perform on mobile, desktop, and slow networks across Africa.</p>
-          </div>
-          <div class="bg-white border border-neutral-200/60 p-10 md:p-12 rounded-lg text-left space-y-6 transition-all duration-300 hover:border-brand-500/20 hover:shadow-sm">
-            <span class="material-symbols-outlined text-brand-600 text-[32px]">trending_up</span>
-            <h3 class="text-xl md:text-2xl font-semibold text-neutral-900">Digital strategy &amp; growth</h3>
-            <p class="text-base text-neutral-600 leading-relaxed">Our digital strategy combines SEO, content, UX, and analytics so your brand, design and development work drives measurable results and generates more qualified leads.</p>
-          </div>
+    <!-- What We Do Best -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div class="max-w-xl">
+          <h2 class="text-[28px] font-bold text-[#202124] mb-3 tracking-tight">What We Do Best</h2>
+          <p class="text-[14px] text-gray-600">From product design to development and marketing, we help startups bring bold ideas to life.</p>
         </div>
-        <div class="pt-20 text-center">
-          <a href="/services/" class="inline-block bg-neutral-900 text-white px-10 py-4 rounded-lg hover:bg-neutral-800 transition-all duration-300 font-semibold text-sm tracking-wide uppercase shadow-sm">
-            EXPLORE OUR SOLUTIONS
+        <a href="#" class="px-6 py-2.5 bg-[#007bff] text-white rounded-[4px] font-medium text-[14px] hover:bg-blue-600 transition-colors shrink-0">Book a Discovery Call</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="flex flex-col h-full border border-blue-200 rounded-[12px] overflow-hidden bg-white">
+          <div class="p-6 flex-1">
+            <h3 class="text-[19px] font-bold text-[#007bff] mb-3 tracking-tight">UI/UX Design</h3>
+            <p class="text-[13px] text-gray-600 mb-6 leading-relaxed">We craft intuitive, user-focused interfaces that make digital products simple, engaging, and easy to use.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Mobile Design</span>
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Website Design</span>
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Dashboard Design</span>
+            </div>
+          </div>
+          <a href="#" class="px-6 py-3 bg-blue-50 text-[13px] font-medium flex justify-between items-center text-gray-800 hover:bg-blue-100 transition-colors">
+            Explore <span class="w-4 h-4 bg-white flex items-center justify-center rounded text-[10px]">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex flex-col h-full border border-orange-200 rounded-[12px] overflow-hidden bg-white">
+          <div class="p-6 flex-1">
+            <h3 class="text-[19px] font-bold text-[#ff9800] mb-3 tracking-tight">Graphics Design</h3>
+            <p class="text-[13px] text-gray-600 mb-6 leading-relaxed">We create eye-catching visuals that elevate your message across social media, print, and digital campaigns.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Social Media</span>
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Print Design</span>
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Motion Graphics</span>
+            </div>
+          </div>
+          <a href="#" class="px-6 py-3 bg-[#fff9f0] text-[13px] font-medium flex justify-between items-center text-gray-800 hover:bg-orange-100 transition-colors">
+            Explore <span class="w-4 h-4 bg-white flex items-center justify-center rounded text-[10px]">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex flex-col h-full border border-blue-200 rounded-[12px] overflow-hidden bg-white">
+          <div class="p-6 flex-1">
+            <h3 class="text-[19px] font-bold text-[#007bff] mb-3 tracking-tight">Branding Design</h3>
+            <p class="text-[13px] text-gray-600 mb-6 leading-relaxed">We build memorable visual identities that tell your story clearly and connect with your audience from the first glance.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Logo Design</span>
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Brand Strategy</span>
+              <span class="px-2.5 py-1 bg-blue-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-blue-100">Visual Identity</span>
+            </div>
+          </div>
+          <a href="#" class="px-6 py-3 bg-blue-50 text-[13px] font-medium flex justify-between items-center text-gray-800 hover:bg-blue-100 transition-colors">
+            Explore <span class="w-4 h-4 bg-white flex items-center justify-center rounded text-[10px]">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flex flex-col h-full border border-orange-200 rounded-[12px] overflow-hidden bg-white">
+          <div class="p-6 flex-1">
+            <h3 class="text-[19px] font-bold text-[#ff9800] mb-3 tracking-tight">Web Development</h3>
+            <p class="text-[13px] text-gray-600 mb-6 leading-relaxed">We develop fast, responsive websites that blend modern design with seamless performance on any device.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Front End</span>
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Back End</span>
+              <span class="px-2.5 py-1 bg-orange-50 text-[10px] font-medium text-gray-700 rounded-[16px] border border-orange-100">Responsive Design</span>
+            </div>
+          </div>
+          <a href="#" class="px-6 py-3 bg-[#fff9f0] text-[13px] font-medium flex justify-between items-center text-gray-800 hover:bg-orange-100 transition-colors">
+            Explore <span class="w-4 h-4 bg-white flex items-center justify-center rounded text-[10px]">&rarr;</span>
           </a>
         </div>
       </div>
     </section>
-    <WhatWeDoBest />
-    <RealResults />
-    <WhyStartupsLove />
-    <OurProcess />
-    <ContactSection />
+
+    <!-- Real Results From Bold Ideas -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="mb-10 max-w-[540px]">
+        <h2 class="text-[26px] font-bold text-[#202124] mb-3 tracking-tight">Real Results From Bold Ideas</h2>
+        <p class="text-[13px] text-gray-700 leading-relaxed">Discover how we've helped startups and brands transform their visions into standout digital experiences, from strategy and design to full-scale development and launch.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Card 1 -->
+        <div class="border border-[#f0cf73] rounded-[16px] overflow-hidden p-6 bg-white">
+          <div class="w-full h-[260px] bg-[#f8f9fa] rounded-[12px] mb-6"></div>
+          <h3 class="text-[18px] font-bold text-[#202124] mb-2">Heading 3</h3>
+          <p class="text-[12px] text-gray-700 mb-6 leading-[1.65]">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
+          <a href="#" class="inline-flex px-5 py-2 bg-[#007bff] text-white rounded-[4px] text-[13px] font-medium hover:bg-blue-600 transition-colors items-center gap-2">Explore &rarr;</a>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="border border-[#75b0fa] rounded-[16px] overflow-hidden p-6 bg-white">
+          <div class="w-full h-[260px] bg-[#f8f9fa] rounded-[12px] mb-6"></div>
+          <h3 class="text-[18px] font-bold text-[#202124] mb-2">Heading 3</h3>
+          <p class="text-[12px] text-gray-700 mb-6 leading-[1.65]">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
+          <a href="#" class="inline-flex px-5 py-2 bg-[#007bff] text-white rounded-[4px] text-[13px] font-medium hover:bg-blue-600 transition-colors items-center gap-2">Explore &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Startups Love Working With Us -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="mb-10 max-w-[600px]">
+        <h2 class="text-[26px] font-bold text-[#202124] mb-3 tracking-tight">Why Startups Love Working With Us</h2>
+        <p class="text-[13px] text-gray-500">Startups choose us because we speak their language: strategy, speed, and design that actually works in the real world.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Startup-Focused -->
+        <div class="border border-orange-200 rounded-[12px] p-6 bg-white flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 border border-orange-300 rounded flex items-center justify-center mb-6 text-[#ff9800]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 10.5L21 3m-7.5 7.5L9 21m4.5-10.5V3l-9 7.5h7.5zM21 3v7.5l-7.5 9v-7.5" /></svg>
+            </div>
+            <h3 class="text-[17px] font-bold text-[#ff9800] mb-3">Startup-Focused</h3>
+            <p class="text-[12px] text-gray-600 leading-relaxed">We get what it means to build from zero. That's why our process is lean, fast, and designed for early-stage founders. We help you shape ideas that not only look great but also attract investors, users, and momentum.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Design That Solves -->
+        <div class="rounded-[12px] p-6 bg-[#eef5fc] flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 border border-blue-200 rounded flex items-center justify-center mb-6 text-[#007bff]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+            </div>
+            <h3 class="text-[17px] font-bold text-[#007bff] mb-3">Design That Solves</h3>
+            <p class="text-[12px] text-gray-600 leading-relaxed">We don't design for aesthetics alone — every pixel has a purpose. Our work blends beauty with strategy, ensuring your brand and product actually drive growth and user trust.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Collaborative To The Core (Tall) -->
+        <div class="rounded-[12px] p-8 bg-[#fdf8f0] md:row-span-2 flex flex-col">
+          <div class="w-10 h-10 border border-orange-200 rounded flex items-center justify-center mb-auto text-[#ff9800]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-[17px] font-bold text-[#ff9800] mb-3">Collaborative To The Core</h3>
+            <p class="text-[12px] text-gray-600 leading-relaxed">We work with you, not just for you. Expect open communication, shared brainstorming, and a transparent design journey that feels like teamwork, not outsourcing.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: All-In-One Creative Powerhouse (Wide) -->
+        <div class="border border-blue-200 rounded-[12px] p-6 bg-white md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 border border-blue-200 rounded flex items-center justify-center mb-6 text-[#007bff]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </div>
+            <h3 class="text-[17px] font-bold text-[#007bff] mb-3">All-In-One Creative Powerhouse</h3>
+            <p class="text-[12px] text-gray-600 leading-relaxed max-w-[90%]">From branding to UI/UX to development, we've got the skills to take your idea from concept to launch. One team, one vision, and a whole lot of creative energy behind your success. We bring strategy and storytelling together so your brand feels cohesive, purposeful, and built to last.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
