@@ -13,8 +13,8 @@ import Footer from '../components/layout/Footer.astro';
     <!-- Hero Section -->
     <section class="relative mx-auto w-full max-w-[800px] h-[450px] flex flex-col justify-center gap-5 overflow-visible px-4 md:px-8 xl:px-0 mt-[100px]">
       <!-- Dynamic Ellipse with Image -->
-      <div id="hero-ellipse" class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] border-[1.5px] border-[#F8E6FE] rounded-full pointer-events-none lg:z-auto transition-colors duration-500 overflow-hidden">
-        <img id="hero-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Hero dynamic image" class="w-full h-full object-cover mix-blend-overlay opacity-60 transition-opacity duration-300" />
+      <div id="hero-ellipse" class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] rounded-full pointer-events-none lg:z-auto transition-colors duration-500 flex items-center justify-center">
+        <img id="hero-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Hero dynamic image" class="w-[65%] h-[65%] object-cover rounded-[12px] shadow-xl transition-opacity duration-300" />
       </div>
       
       <h1 class="relative z-10 w-full text-left text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-tight lg:leading-none tracking-tight capitalize">
@@ -226,7 +226,7 @@ import Footer from '../components/layout/Footer.astro';
           
           // Fade back in
           textEl.style.opacity = '1';
-          imgEl.style.opacity = '0.6';
+          imgEl.style.opacity = '1';
         }, 300); // Wait for fade out to complete
       }, 3500); // Change every 3.5 seconds
     }
