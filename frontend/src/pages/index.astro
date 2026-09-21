@@ -12,11 +12,13 @@ import Footer from '../components/layout/Footer.astro';
   <main id="main-content" class="bg-[#F8F9FA] font-['Inter',sans-serif]">
     <!-- Hero Section -->
     <section class="relative mx-auto w-full max-w-[800px] h-[450px] flex flex-col justify-center gap-5 overflow-visible px-4 md:px-8 xl:px-0 mt-[100px]">
-      <!-- Light purple circle (Ellipse 1) -->
-      <div class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] border-[1.5px] border-[#F8E6FE] rounded-full pointer-events-none lg:z-auto"></div>
+      <!-- Dynamic Ellipse with Image -->
+      <div id="hero-ellipse" class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] border-[1.5px] border-[#F8E6FE] rounded-full pointer-events-none lg:z-auto transition-colors duration-500 overflow-hidden">
+        <img id="hero-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Hero dynamic image" class="w-full h-full object-cover mix-blend-overlay opacity-60 transition-opacity duration-300" />
+      </div>
       
       <h1 class="relative z-10 w-full text-left text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-tight lg:leading-none tracking-tight capitalize">
-        <span class="text-[#BB03F9]">Launch Fast</span><br />
+        <span id="hero-text" class="text-[#BB03F9] transition-opacity duration-300 inline-block">Launch Fast</span><br />
         <span class="text-[#202124]">With Our Agency</span>
       </h1>
       
@@ -189,3 +191,44 @@ import Footer from '../components/layout/Footer.astro';
   </main>
   <Footer />
 </BaseLayout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const states = [
+      { text: "Launch Fast", color: "#BB03F9", bg: "#F8E6FE", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" },
+      { text: "Scale Smart", color: "#FF5722", bg: "#FFECE5", img: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=500&q=80" },
+      { text: "Build Bold", color: "#00C4B5", bg: "#E6F9F8", img: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=500&q=80" }
+    ];
+    let currentIndex = 0;
+    
+    const textEl = document.getElementById("hero-text");
+    const ellipseEl = document.getElementById("hero-ellipse");
+    const imgEl = document.getElementById("hero-image");
+
+    if (textEl && ellipseEl && imgEl) {
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % states.length;
+        const state = states[currentIndex];
+        
+        // Fade out
+        textEl.style.opacity = '0';
+        imgEl.style.opacity = '0';
+        
+        setTimeout(() => {
+          // Update content and colors while hidden
+          textEl.textContent = state.text;
+          textEl.style.color = state.color;
+          
+          ellipseEl.style.backgroundColor = state.bg;
+          ellipseEl.style.borderColor = state.bg;
+          
+          imgEl.src = state.img;
+          
+          // Fade back in
+          textEl.style.opacity = '1';
+          imgEl.style.opacity = '0.6';
+        }, 300); // Wait for fade out to complete
+      }, 3500); // Change every 3.5 seconds
+    }
+  });
+</script>
