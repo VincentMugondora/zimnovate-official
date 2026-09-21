@@ -44,9 +44,9 @@ import Footer from '../components/layout/Footer.astro';
         </a>
       </div>
 
-      <div class="flex flex-nowrap overflow-x-auto gap-[10px] snap-x snap-mandatory hide-scrollbar">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[10px]">
         <!-- Card 1 -->
-        <div class="flex flex-col w-[85vw] md:w-[372px] shrink-0 h-auto md:h-[375px] snap-start bg-[#E5F2FF] border-[1.5px] border-[#99CAFF] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
+        <div class="flex flex-col w-full h-full min-h-[375px] bg-[#E5F2FF] border-[1.5px] border-[#99CAFF] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
           <div class="bg-white rounded-[12px] p-5 md:p-6 flex-1 flex flex-col">
             <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#007bff] mb-3">UI/UX Design</h3>
             <p class="text-[14px] text-[#374151] mb-6 leading-relaxed font-['Inter'] flex-1">We craft intuitive, user-focused interfaces that make digital products simple, engaging, and easy to use.</p>
@@ -65,7 +65,7 @@ import Footer from '../components/layout/Footer.astro';
         </div>
 
         <!-- Card 2 -->
-        <div class="flex flex-col w-[85vw] md:w-[372px] shrink-0 h-auto md:h-[375px] snap-start bg-[#FFF5E5] border-[1.5px] border-[#FFCC80] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
+        <div class="flex flex-col w-full h-full min-h-[375px] bg-[#FFF5E5] border-[1.5px] border-[#FFCC80] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
           <div class="bg-white rounded-[12px] p-5 md:p-6 flex-1 flex flex-col">
             <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#f59e0b] mb-3">Graphics Design</h3>
             <p class="text-[14px] text-[#374151] mb-6 leading-relaxed font-['Inter'] flex-1">We create eye-catching visuals that elevate your message across social media, print, and digital campaigns.</p>
@@ -84,7 +84,7 @@ import Footer from '../components/layout/Footer.astro';
         </div>
 
         <!-- Card 3 -->
-        <div class="flex flex-col w-[85vw] md:w-[372px] shrink-0 h-auto md:h-[375px] snap-start bg-[#E5F2FF] border-[1.5px] border-[#99CAFF] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
+        <div class="flex flex-col w-full h-full min-h-[375px] bg-[#E5F2FF] border-[1.5px] border-[#99CAFF] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
           <div class="bg-white rounded-[12px] p-5 md:p-6 flex-1 flex flex-col">
             <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#007bff] mb-3">Branding Design</h3>
             <p class="text-[14px] text-[#374151] mb-6 leading-relaxed font-['Inter'] flex-1">We build memorable visual identities that tell your story clearly and connect with your audience from the first glance.</p>
@@ -103,7 +103,7 @@ import Footer from '../components/layout/Footer.astro';
         </div>
 
         <!-- Card 4 -->
-        <div class="flex flex-col w-[85vw] md:w-[372px] shrink-0 h-auto md:h-[375px] snap-start bg-[#FFF5E5] border-[1.5px] border-[#FFCC80] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
+        <div class="flex flex-col w-full h-full min-h-[375px] bg-[#FFF5E5] border-[1.5px] border-[#FFCC80] rounded-[16px] pt-[16px] px-[8px] pb-[16px] gap-[10px] transition-transform hover:-translate-y-1">
           <div class="bg-white rounded-[12px] p-5 md:p-6 flex-1 flex flex-col">
             <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#f59e0b] mb-3">Web Development</h3>
             <p class="text-[14px] text-[#374151] mb-6 leading-relaxed font-['Inter'] flex-1">We develop fast, responsive websites that blend modern design with seamless performance on any device.</p>
@@ -130,30 +130,34 @@ import Footer from '../components/layout/Footer.astro';
         <p class="text-[15px] md:text-[16px] text-[#374151] font-['Inter'] leading-relaxed">Discover how we've helped startups and brands transform their visions into standout digital experiences, from strategy and design to full-scale development and launch.</p>
       </div>
 
-      <div class="flex flex-nowrap overflow-x-auto gap-8 snap-x snap-mandatory hide-scrollbar">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- Card 1 -->
-        <div class="w-[85vw] md:w-[776px] shrink-0 h-auto md:h-[636px] bg-white border-[2px] border-[#FDD99A] rounded-[24px] p-6 flex flex-col snap-start transition-transform hover:-translate-y-1">
+        <div class="w-full h-full min-h-[500px] bg-white border-[2px] border-[#FDD99A] rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1">
           <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8"></div>
-          <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
-          <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
-          <div>
-            <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
-              Explore 
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
+          <div class="px-2 pb-2 flex-1 flex flex-col">
+            <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
+            <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
+            <div>
+              <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
+                Explore 
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
           </div>
         </div>
         
         <!-- Card 2 -->
-        <div class="w-[85vw] md:w-[776px] shrink-0 h-auto md:h-[636px] bg-white border-[2px] border-[#0080FF] rounded-[24px] p-6 flex flex-col snap-start transition-transform hover:-translate-y-1">
+        <div class="w-full h-full min-h-[500px] bg-white border-[2px] border-[#0080FF] rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1">
           <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8"></div>
-          <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
-          <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
-          <div>
-            <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
-              Explore 
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
+          <div class="px-2 pb-2 flex-1 flex flex-col">
+            <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
+            <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
+            <div>
+              <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
+                Explore 
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
