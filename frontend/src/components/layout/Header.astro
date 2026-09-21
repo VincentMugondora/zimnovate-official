@@ -103,10 +103,10 @@ const currentPath = Astro.url.pathname;
           return (
             <a
               href={item.href}
-              class={`px-4 py-3 rounded font-medium text-sm transition-colors ${
+              class={`px-4 py-3 rounded font-['Inter'] font-normal text-[24px] leading-none transition-colors ${
                 isActive
-                  ? 'bg-blue-50 text-[#1a73e8]'
-                  : 'text-[#202124] hover:bg-gray-100'
+                  ? 'bg-blue-50 text-[#0080FF]'
+                  : 'text-[#202124] hover:bg-gray-100 hover:text-[#0080FF]'
               }`}
             >
               {item.label}
