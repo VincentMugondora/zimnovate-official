@@ -346,6 +346,71 @@ import Footer from '../components/layout/Footer.astro';
         </div>
       </div>
     </section>
+
+    <!-- CTA / Contact Section -->
+    <section class="py-24 px-4 lg:px-[120px] max-w-[1920px] mx-auto">
+      <div class="bg-white border border-[#E5E7EB] rounded-[24px] p-8 lg:p-16 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+          
+          <!-- Left Column -->
+          <div class="flex flex-col">
+            <h2 class="text-[36px] lg:text-[44px] font-bold font-['Space_Grotesk'] text-[#0080FF] leading-[1.2] mb-6">
+              Let's Build Something<br/>Great Together
+            </h2>
+            <p class="text-[15px] text-[#6B7280] font-['Inter'] leading-relaxed mb-10 max-w-[450px]">
+              We'd love to hear from you. Whether you're ready to start a project, need a quote, or just want to chat about your idea — our team's here to help.
+            </p>
+
+            <div class="flex flex-col gap-6 mb-10">
+              <div>
+                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Email:</span>
+                <span class="block text-[16px] text-[#111827] font-semibold font-['Inter']">techservices-agency.org</span>
+              </div>
+              <div>
+                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Email:</span>
+                <span class="block text-[16px] text-[#111827] font-semibold font-['Inter'] mb-1">+263 77 560 2738</span>
+                <span class="block text-[14px] text-[#6B7280] font-['Inter']">Available Mon-Fri 09:00 - 16:00</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors w-max">
+                Live Chat 
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (Form) -->
+          <div class="bg-[#EDF5FF] border border-[#D1E8FF] rounded-[16px] p-8 lg:p-10 flex flex-col justify-center">
+            <form class="flex flex-col gap-5">
+              <div>
+                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Full name</label>
+                <input type="text" placeholder="john doe" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
+              </div>
+              
+              <div>
+                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Email address</label>
+                <input type="email" placeholder="example@email.com/org..." class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
+              </div>
+
+              <div>
+                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">How can we assist you?</label>
+                <textarea placeholder="Enter your message" class="w-full h-[120px] p-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]"></textarea>
+              </div>
+
+              <div class="flex justify-end mt-2">
+                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors">
+                  Send Message 
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
