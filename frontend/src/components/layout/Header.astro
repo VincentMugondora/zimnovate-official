@@ -1,45 +1,41 @@
 ---
 const navItems = [
-  { label: 'Overview', href: '/' },
-  { label: 'Solutions', href: '/services/' },
-  { label: 'Work', href: '/portfolio/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Blog', href: '/insights/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Case Studies', href: '/portfolio/' },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 bg-white">
-  <nav class="px-10 py-[18px]" aria-label="Main navigation">
+<header class="sticky top-0 z-50 bg-[#F8F9FA] border-b border-[#7A7A7A] h-[120px] flex items-center">
+  <nav class="w-full px-8 max-w-7xl mx-auto" aria-label="Main navigation">
     <div class="flex items-center justify-between">
       <!-- Left side: Logo + Nav Links -->
-      <div class="flex items-center gap-12">
+      <div class="flex items-center gap-10">
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-1 text-[22px] font-normal">
-          <span class="text-[#4285F4]">Z</span>
-          <span class="text-[#EA4335]">i</span>
-          <span class="text-[#FBBC05]">m</span>
-          <span class="text-[#4285F4]">n</span>
-          <span class="text-[#34A853]">o</span>
-          <span class="text-[#EA4335]">v</span>
-          <span class="text-[#4285F4]">a</span>
-          <span class="text-[#FBBC05]">t</span>
-          <span class="text-[#34A853]">e</span>
+        <a href="/" class="flex items-center" aria-label="Home">
+          <svg viewBox="0 0 100 100" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#1d262d"/>
+            <path d="M25 13v74a50 50 0 0 0 16 3V10a50 50 0 0 0-16 3z" fill="#f0c036"/>
+            <path d="M41 10v80a50 50 0 0 0 18 0V10a50 50 0 0 0-18 0z" fill="#d03d36"/>
+            <path d="M59 10v80a50 50 0 0 0 16-3V13a50 50 0 0 0-16-3z" fill="#3275b2"/>
+            <rect y="38" width="100" height="24" fill="#1d262d"/>
+            <text x="50" y="55" font-size="14" font-weight="bold" fill="white" text-anchor="middle" font-family="sans-serif">Logoipsum</text>
+          </svg>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <div class="hidden lg:flex items-center gap-7">
+        <div class="hidden lg:flex items-center gap-8">
           {navItems.map((item) => {
             const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
             return (
               <a
                 href={item.href}
-                class={`text-[15px] font-medium transition-colors ${
+                class={`text-[15px] transition-colors ${
                   isActive
-                    ? 'text-[#1a73e8]'
-                    : 'text-[#202124] hover:text-[#1a73e8]'
+                    ? 'text-blue-500 font-medium'
+                    : 'text-gray-800 hover:text-blue-500 font-normal'
                 }`}
               >
                 {item.label}
@@ -55,19 +51,16 @@ const currentPath = Astro.url.pathname;
         <button
           type="button"
           id="desktop-search-trigger"
-          class="flex items-center gap-3 px-3 py-2 text-sm text-[#5f6368] bg-[#f1f3f4] hover:bg-[#e8eaed] rounded-lg border border-[#dadce0]/30 hover:border-[#dadce0] transition-all cursor-pointer w-48 xl:w-56"
+          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-500 bg-transparent border border-gray-300 hover:border-gray-400 rounded transition-all cursor-pointer w-72"
         >
-          <svg class="w-4 h-4 text-[#5f6368] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span class="flex-1 text-left text-xs font-normal">Search...</span>
-          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[9px] font-mono text-neutral-400 bg-white border border-[#dadce0] rounded-sm select-none">
-            Ctrl K
-          </kbd>
+          <span class="flex-1 text-left text-gray-500">Search</span>
         </button>
 
-        <a href="/contact/" class="px-[22px] py-[10px] text-sm font-medium text-white bg-[#1a73e8] border border-transparent rounded hover:bg-[#1765cc] transition-colors">
-          Start now
+        <a href="/contact/" class="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition-colors">
+          Get a Qoute
         </a>
       </div>
 
