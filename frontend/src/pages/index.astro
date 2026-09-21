@@ -14,7 +14,7 @@ import Footer from '../components/layout/Footer.astro';
     <section class="relative mx-auto w-full max-w-[800px] h-[450px] flex flex-col justify-center gap-5 overflow-visible px-4 md:px-8 xl:px-0 mt-[100px]">
       <!-- Dynamic Ellipse with Image -->
       <div id="hero-ellipse" class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] rounded-full pointer-events-none lg:z-auto transition-colors duration-700 ease-out flex items-center justify-center">
-        <img id="hero-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Hero dynamic image" class="w-[65%] h-[65%] object-cover rounded-[12px] shadow-xl transform scale-100 opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);" />
+        <img id="hero-image" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Hero dynamic image" class="w-[65%] h-[65%] object-cover rounded-[12px] shadow-xl transform opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: perspective(600px) rotateY(0deg);" />
       </div>
       
       <h1 class="relative z-10 w-full text-left text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-tight lg:leading-none tracking-tight capitalize">
@@ -210,24 +210,44 @@ import Footer from '../components/layout/Footer.astro';
         currentIndex = (currentIndex + 1) % states.length;
         const state = states[currentIndex];
         
-        // Fade out
+        // 1. Animate out
         textEl.style.opacity = '0';
+        textEl.style.transform = 'translateY(-20px)';
+        
+        // 3D Flip out for the image card
         imgEl.style.opacity = '0';
+        imgEl.style.transform = 'perspective(600px) rotateY(90deg)';
         
         setTimeout(() => {
-          // Update content and colors while hidden
+          // 2. Snap to starting position for next animation (no transition)
+          textEl.style.transition = 'none';
           textEl.textContent = state.text;
           textEl.style.color = state.color;
+          textEl.style.transform = 'translateY(20px)';
+          
+          imgEl.style.transition = 'none';
+          imgEl.src = state.img;
+          // Snap image to -90deg so it completes the flip from the other side
+          imgEl.style.transform = 'perspective(600px) rotateY(-90deg)';
           
           ellipseEl.style.backgroundColor = state.bg;
           ellipseEl.style.borderColor = state.bg;
           
-          imgEl.src = state.img;
+          // Force browser reflow to apply the 'none' transition instantly
+          void textEl.offsetHeight;
+          void imgEl.offsetHeight;
           
-          // Fade back in
+          // 3. Animate in (restore transition, move to natural position)
+          const transitionEase = 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+          textEl.style.transition = transitionEase;
           textEl.style.opacity = '1';
+          textEl.style.transform = 'translateY(0)';
+          
+          imgEl.style.transition = transitionEase;
           imgEl.style.opacity = '1';
-        }, 300); // Wait for fade out to complete
+          // Flip into place
+          imgEl.style.transform = 'perspective(600px) rotateY(0deg)';
+        }, 400); // Wait for fade out to complete
       }, 3500); // Change every 3.5 seconds
     }
   });
