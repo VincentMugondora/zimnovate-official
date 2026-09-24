@@ -14,7 +14,7 @@ Inside of your Astro project, you'll see the following folders and files:
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Contact Us | Zimnovate Digital Agency</title>
+<title>Contact Us | Grantee Convening 2026 Digital Agency</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -132,7 +132,7 @@ Inside of your Astro project, you'll see the following folders and files:
 <!-- TopNavBar -->
 <header class="w-full top-0 sticky z-50 bg-surface border-b border-surface-border transition-all duration-300" id="main-nav">
 <div class="flex justify-between items-center h-20 max-w-container-max mx-auto px-margin-desktop">
-<div class="font-headline-md text-headline-md font-bold text-deep-navy">Zimnovate</div>
+<div class="font-headline-md text-headline-md font-bold text-deep-navy">Grantee Convening 2026</div>
 <nav class="hidden md:flex items-center space-x-8">
 <a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors duration-200" href="#">Services</a>
 <a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors duration-200" href="#">Portfolio</a>
@@ -213,7 +213,7 @@ Inside of your Astro project, you'll see the following folders and files:
 <span class="material-symbols-outlined text-secondary-container" data-icon="mail">mail</span>
 <div>
 <p class="font-label-md text-label-md text-secondary-fixed mb-1">Email Us</p>
-<p class="font-body-md text-body-md opacity-90">hello@zimnovate.com</p>
+<p class="font-body-md text-body-md opacity-90">hello@grantee-convening-2026.com</p>
 </div>
 </div>
 </div>
@@ -233,7 +233,7 @@ Inside of your Astro project, you'll see the following folders and files:
 <div class="max-w-3xl mx-auto">
 <div class="text-center mb-12">
 <h2 class="font-headline-lg text-headline-lg text-deep-navy mb-4">Frequently Asked Questions</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Common queries about working with Zimnovate.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Common queries about working with Grantee Convening 2026.</p>
 </div>
 <div class="space-y-4">
 <details class="faq-accordion group bg-surface-container-lowest border border-surface-border rounded-xl">
@@ -286,7 +286,7 @@ Inside of your Astro project, you'll see the following folders and files:
 <footer class="w-full pt-20 pb-10 bg-deep-navy">
 <div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-start gap-12">
 <div class="space-y-6">
-<div class="font-headline-md text-headline-md text-surface-container-lowest">Zimnovate</div>
+<div class="font-headline-md text-headline-md text-surface-container-lowest">Grantee Convening 2026</div>
 <p class="text-on-tertiary-container max-w-sm opacity-70">
                     Leading the digital transformation in Africa through innovative software architecture and data-driven strategies.
                 </p>
@@ -318,7 +318,7 @@ Inside of your Astro project, you'll see the following folders and files:
 </div>
 </div>
 <div class="max-w-container-max mx-auto px-margin-desktop mt-20 pt-8 border-t border-white/10">
-<p class="text-on-tertiary-container font-body-sm text-body-sm opacity-50">© 2024 Zimnovate Digital Agency. All rights reserved.</p>
+<p class="text-on-tertiary-container font-body-sm text-body-sm opacity-50">© 2024 Grantee Convening 2026 Digital Agency. All rights reserved.</p>
 </div>
 </footer>
 <script>

@@ -16,7 +16,7 @@ export async function getStaticPaths() {
       date: 'October 24, 2024',
       readTime: '8 min read',
       image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=500&fit=crop&auto=format&q=80',
-      author: 'Zimnovate Team',
+      author: 'Grantee Convening 2026 Team',
       content: `
         <p>As the digital landscape undergoes a seismic shift, the African continent is emerging not just as a consumer, but as a critical laboratory for tech innovation. From mobile fintech solutions to decentralized energy grids, the leapfrogging effect is creating a unique blueprint for global adoption.</p>
 
@@ -37,7 +37,7 @@ export async function getStaticPaths() {
 
         <blockquote>
           <p>"The future of global technology isn't being written in the boardrooms of the established elite, but in the collaborative spaces of Lagos, Nairobi, and Harare."</p>
-          <cite>— Tinashe Marowa, Lead Strategist at Zimnovate</cite>
+          <cite>— Tinashe Marowa, Lead Strategist at Grantee Convening 2026</cite>
         </blockquote>
 
         <p>In conclusion, the intersection of local necessity and global technical standards is where the next decade of innovation will be defined. As we continue to monitor these trends, the focus remains on authoritative innovation and technical precision.</p>
@@ -51,7 +51,7 @@ export async function getStaticPaths() {
       date: 'October 18, 2024',
       readTime: '12 min read',
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=500&fit=crop&auto=format&q=80',
-      author: 'Zimnovate Team',
+      author: 'Grantee Convening 2026 Team',
       content: '<p>Detailed content about microservices architecture...</p>'
     },
     {
@@ -62,7 +62,7 @@ export async function getStaticPaths() {
       date: 'October 12, 2024',
       readTime: '10 min read',
       image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=500&fit=crop&auto=format&q=80',
-      author: 'Zimnovate Team',
+      author: 'Grantee Convening 2026 Team',
       content: '<p>Detailed content about ethical UX design...</p>'
     }
   ];
@@ -112,7 +112,7 @@ if (!post) {
           date: item.published_at || new Date().toISOString(),
           readTime: '8 min read',
           image: item.featured_image?.data?.full_url || '/og-default.svg',
-          author: item.author?.full_name || 'Zimnovate Team',
+          author: item.author?.full_name || 'Grantee Convening 2026 Team',
           content: item.content || '',
         };
       }
@@ -130,7 +130,7 @@ if (!post) {
     date: new Date().toISOString(),
     readTime: '1 min read',
     image: '/og-default.svg',
-    author: 'Zimnovate Team',
+    author: 'Grantee Convening 2026 Team',
     content: '<p>We could not find the article you were looking for.</p>',
   };
 }
@@ -159,7 +159,7 @@ const relatedPosts = [
 ---
 
 <BaseLayout
-  title={`${post.title} | Zimnovate Blog`}
+  title={`${post.title} | Grantee Convening 2026 Blog`}
   description={post.excerpt}
   image={post.image}
 >
@@ -174,20 +174,20 @@ const relatedPosts = [
       "author": {
         "@type": "Organization",
         "name": post.author,
-        "url": "https://zimnovate.co.zw"
+        "url": "https://grantee-convening-2026.co.zw"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Zimnovate",
-        "url": "https://zimnovate.co.zw",
+        "name": "Grantee Convening 2026",
+        "url": "https://grantee-convening-2026.co.zw",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://zimnovate.co.zw/logo.png"
+          "url": "https://grantee-convening-2026.co.zw/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://zimnovate.co.zw/blog/${post.slug}`
+        "@id": `https://grantee-convening-2026.co.zw/blog/${post.slug}`
       }
     })} />
   </Fragment>

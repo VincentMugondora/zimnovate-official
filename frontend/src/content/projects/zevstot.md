@@ -32,6 +32,6 @@ impact:
     - value: "40%"
       label: "Faster Onboarding"
 brief:
-  - "Zevstot approached Zimnovate with a critical challenge: their existing platform lacked the institutional trust required to scale in the competitive fintech landscape. Our objective was to completely reimagine their digital presence, creating a cohesive design system that balances technical sophistication with user-centric accessibility."
+  - "Zevstot approached Grantee Convening 2026 with a critical challenge: their existing platform lacked the institutional trust required to scale in the competitive fintech landscape. Our objective was to completely reimagine their digital presence, creating a cohesive design system that balances technical sophistication with user-centric accessibility."
   - "By stripping away unnecessary ornamentation and focusing on data clarity, we developed an interface that empowers users to make financial decisions with confidence. The resulting corporate minimalist aesthetic established Zevstot as a serious, modern player in the market."
 ---
