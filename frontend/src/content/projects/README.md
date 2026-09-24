@@ -1,6 +1,6 @@
 # Portfolio Projects
 
-This directory contains all portfolio case studies for the Grantee Convening 2026 website.
+This directory contains all portfolio case studies for the Zimnovate website.
 
 ## How to Add a New Project
 

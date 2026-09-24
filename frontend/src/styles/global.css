@@ -23,8 +23,8 @@
   --color-neutral-900: #111111;
 
   /* Typography */
-  --font-display: "Calibri", "Helvetica Neue", sans-serif;
-  --font-body: "Calibri", "Helvetica Neue", sans-serif;
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
 
   /* Font Sizes */
   --font-size-display-xl: clamp(2.5rem, 6vw, 5rem);

@@ -6,10 +6,10 @@ export const GET: APIRoute = async () => {
   const pages = [
     {
       title: 'Home',
-      description: 'Grantee Convening 2026 is a modern digital agency offering high-performance web design, brand systems, and marketing solutions.',
+      description: 'Zimnovate is a modern digital agency offering high-performance web design, brand systems, and marketing solutions.',
       url: '/',
       category: 'Pages',
-      keywords: 'home index overview main agency grantee-convening-2026 digital agency'
+      keywords: 'home index overview main agency zimnovate digital agency'
     },
     {
       title: 'Services & Solutions',
@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
     },
     {
       title: 'About Us',
-      description: 'Meet the Grantee Convening 2026 team. Learn about our mission, vision, values, and how we deliver digital excellence.',
+      description: 'Meet the Zimnovate team. Learn about our mission, vision, values, and how we deliver digital excellence.',
       url: '/about/',
       category: 'Pages',
       keywords: 'about company team mission values Harare agency'
@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
     },
     {
       title: 'Contact Us',
-      description: 'Ready to build something amazing? Reach out to Grantee Convening 2026 for a free consultation or project estimate.',
+      description: 'Ready to build something amazing? Reach out to Zimnovate for a free consultation or project estimate.',
       url: '/contact/',
       category: 'Pages',
       keywords: 'contact phone email address location quote map consultation hire us'

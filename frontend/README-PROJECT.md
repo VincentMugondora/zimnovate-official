@@ -1,4 +1,4 @@
-# Grantee Convening 2026 Website
+# Zimnovate Website
 
 Premium digital agency website built with Astro, Tailwind CSS, and TypeScript.
 
@@ -96,4 +96,4 @@ npm run build
 
 ## 📧 Contact
 
-For questions or customization: hello@grantee-convening-2026.com
+For questions or customization: hello@zimnovate.com
