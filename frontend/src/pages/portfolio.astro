@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
 const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const getProjectSlug = (project: (typeof allProjects)[number]) =>
+  ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+  project.id.replace(/\.md$/, '');
 const featuredProject = sortedProjects.find(p => p.data.featured);
 const otherProjects = sortedProjects.filter(p => !p.data.featured);
 ---
@@ -39,7 +42,7 @@ const otherProjects = sortedProjects.filter(p => !p.data.featured);
       <!-- Featured Large Project -->
       {featuredProject && (
         <div class="mb-6">
-          <a href={`/portfolio/${featuredProject.slug}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <a href={`/portfolio/${getProjectSlug(featuredProject)}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
             <div class="flex flex-col md:flex-row h-full">
               <div class="w-full md:w-3/5 h-64 md:h-[500px] bg-[#e1e3e4] relative overflow-hidden">
                 <img
@@ -77,7 +80,7 @@ const otherProjects = sortedProjects.filter(p => !p.data.featured);
       <!-- Projects Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {otherProjects.slice(0, 3).map((project) => (
-          <a href={`/portfolio/${project.slug}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
+          <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
             <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
               <img
                 src={project.data.heroImage}
