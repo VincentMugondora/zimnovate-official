@@ -3,58 +3,52 @@ const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
   { label: 'Case Studies', href: '/portfolio/' },
-  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 bg-[#F8F9FA] border-b border-[#7A7A7A] h-[80px] flex items-center">
+<header class="sticky top-0 z-50 bg-[#F8FAFC]/95 backdrop-blur-md border-b border-[#E2E8F0] h-[80px] flex items-center">
   <nav class="w-full px-4 lg:px-[120px] max-w-[1440px] mx-auto" aria-label="Main navigation">
-    <div class="flex items-center justify-between">
-      <!-- Left side: Logo + Nav Links -->
-      <div class="flex items-center gap-10">
-        <!-- Logo -->
-        <a href="/" class="flex items-center" aria-label="Home">
-          <img src="/logo.png" alt="Zimnovate Logo" class="w-11 h-11 object-contain" />
-        </a>
+    <div class="flex items-center justify-between gap-6">
+      <!-- Left: Logo + Wordmark -->
+      <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="Zimnovate Home">
+        <img src="/logo.png" alt="Zimnovate Logo" class="w-8 h-8 object-contain" />
+        <span class="font-['Space_Grotesk'] text-[22px] font-bold tracking-[-0.03em] text-[#0F172A] leading-none">
+          zimnovate.
+        </span>
+      </a>
 
-        <!-- Desktop Navigation Links -->
-        <div class="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => {
-            const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-            return (
-              <a
-                href={item.href}
-                class={`font-['Inter'] text-[18px] leading-none tracking-normal transition-colors ${
-                  isActive
-                    ? 'text-[#0080FF] font-normal'
-                    : 'text-gray-800 hover:text-[#0080FF] font-normal'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </div>
+      <!-- Center: Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center gap-9">
+        {navItems.map((item) => {
+          const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              class={`font-['Inter'] text-[15px] leading-none tracking-[-0.01em] transition-colors ${
+                isActive
+                  ? 'text-[#1D3EE6] font-semibold'
+                  : 'text-[#475569] hover:text-[#0F172A] font-medium'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
       </div>
 
-      <!-- Right side: Search + CTA Button -->
-      <div class="hidden lg:flex items-center gap-4">
-        <!-- Desktop Search Trigger Button -->
-        <button
-          type="button"
-          id="desktop-search-trigger"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-500 bg-transparent border border-gray-300 hover:border-gray-400 rounded transition-all cursor-pointer w-72"
+      <!-- Right: Dark CTA Button -->
+      <div class="hidden lg:flex items-center shrink-0">
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2.5 px-6 py-3 text-[14px] font-['Inter'] font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] rounded-[12px] transition-colors"
         >
-          <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <span class="flex-1 text-left text-gray-500">Search</span>
-        </button>
-
-        <a href="/contact/" class="px-5 py-2 text-sm font-medium text-white bg-blue-500 rounded hover:bg-blue-600 transition-colors">
           Get a Quote
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
         </a>
       </div>
 
@@ -63,17 +57,17 @@ const currentPath = Astro.url.pathname;
         <button
           type="button"
           id="mobile-search-trigger"
-          class="p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
+          class="p-2 rounded-lg text-[#0F172A] hover:bg-[#E2E8F0]/60 transition-colors"
           aria-label="Open search"
         >
-          <svg class="w-5.5 h-5.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </button>
 
         <button
           type="button"
-          class="p-2 rounded text-[#202124] hover:bg-gray-100 transition-colors"
+          class="p-2 rounded-lg text-[#0F172A] hover:bg-[#E2E8F0]/60 transition-colors"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobile-menu"
@@ -89,18 +83,18 @@ const currentPath = Astro.url.pathname;
     <!-- Mobile Menu -->
     <div
       id="mobile-menu"
-      class="hidden lg:hidden pt-4 pb-3 border-t border-gray-200 mt-4"
+      class="hidden lg:hidden pt-4 pb-4 border-t border-[#E2E8F0] mt-4 bg-[#F8FAFC]"
     >
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-1.5">
         {navItems.map((item) => {
           const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
           return (
             <a
               href={item.href}
-              class={`px-4 py-3 rounded font-['Inter'] font-normal text-[18px] leading-none transition-colors ${
+              class={`px-4 py-3 rounded-lg font-['Inter'] text-[16px] leading-none transition-colors ${
                 isActive
-                  ? 'bg-blue-50 text-[#0080FF]'
-                  : 'text-[#202124] hover:bg-gray-100 hover:text-[#0080FF]'
+                  ? 'bg-[#EFF6FF] text-[#1D3EE6] font-semibold'
+                  : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A] font-medium'
               }`}
             >
               {item.label}
@@ -109,9 +103,15 @@ const currentPath = Astro.url.pathname;
         })}
 
         <!-- Mobile CTA -->
-        <div class="mt-2 px-4">
-          <a href="/contact/" class="block px-5 py-3 text-sm font-medium text-white bg-[#1a73e8] rounded hover:bg-[#1765cc] transition-colors text-center">
-            Start now
+        <div class="mt-3 px-1">
+          <a
+            href="/contact/"
+            class="flex items-center justify-center gap-2 px-5 py-3 text-[14px] font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] rounded-[12px] transition-colors"
+          >
+            Get a Quote
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </a>
         </div>
       </div>
