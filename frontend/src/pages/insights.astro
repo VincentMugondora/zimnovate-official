@@ -94,7 +94,7 @@ const categories = ['All', 'Engineering', 'Design', 'Strategy', 'Case Studies'];
     </header>
 
     <!-- Filters -->
-    <section class="w-full max-w-7xl mx-auto px-4 md:px-10 py-8 border-t border-[#E5E7EB]" aria-label="Article categories">
+    <section class="w-full max-w-[1440px] mx-auto px-4 lg:px-[120px] py-8 border-t border-[#E5E7EB]" aria-label="Article categories">
       <div class="flex flex-nowrap overflow-x-auto gap-3 pb-2 scrollbar-hide items-center">
         {categories.map((cat, index) => (
           <button
@@ -112,7 +112,7 @@ const categories = ['All', 'Engineering', 'Design', 'Strategy', 'Case Studies'];
     </section>
 
     <!-- Article Grid -->
-    <section class="w-full max-w-7xl mx-auto px-4 md:px-10 py-12 pb-24">
+    <section class="w-full max-w-[1440px] mx-auto px-4 lg:px-[120px] py-12 pb-24">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {posts.filter(post => !post.featured).map(post => (
           <article class="flex flex-col bg-white border border-[#E5E7EB] rounded-lg overflow-hidden hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer">
