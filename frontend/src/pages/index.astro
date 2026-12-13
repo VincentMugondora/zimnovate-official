@@ -217,38 +217,58 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
       </div>
     </section>
 
-    <!-- Real Results From Bold Ideas -->
+    <!-- Our Work -->
     <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="mb-12 max-w-[800px]">
-        <h2 class="text-[32px] md:text-[36px] font-['Space_Grotesk'] font-bold text-[#000000] mb-4 tracking-tight">Real Results From Bold Ideas</h2>
-        <p class="text-[15px] md:text-[16px] text-[#374151] font-['Inter'] leading-relaxed">Discover how we've helped startups and brands transform their visions into standout digital experiences, from strategy and design to full-scale development and launch.</p>
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div class="max-w-[620px]">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+            02 / OUR WORK
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[36px] md:text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-3">
+            See what we can build.
+          </h2>
+          <p class="font-['Inter'] text-[15px] md:text-[16px] leading-relaxed text-[#64748B]">
+            Two recent live projects showing how we approach visual identity, UX, and digital product engineering.
+          </p>
+        </div>
+        <a href="/portfolio/" class="inline-flex items-center gap-2 font-['Inter'] text-[14px] font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0">
+          View all work
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
         {featuredProjects.map((project, idx) => (
-          <div class={`w-full h-full min-h-[500px] bg-white border-[2px] ${idx === 0 ? 'border-[#FDD99A]' : 'border-[#0080FF]'} rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1`}>
-            <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8 overflow-hidden">
+          <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block focus:outline-none">
+            <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] transition-shadow duration-300 group-hover:shadow-md">
               <img
                 src={project.data.heroImage}
                 alt={`${project.data.title} case study preview`}
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 loading="lazy"
                 decoding="async"
-                width="800"
-                height="600"
+                width="1440"
+                height="900"
               />
             </div>
-            <div class="px-2 pb-2 flex-1 flex flex-col">
-              <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">{project.data.title}</h3>
-              <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">{project.data.subtitle}</p>
-              <div>
-                <a href={`/portfolio/${getProjectSlug(project)}/`} class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
-                  Explore
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                </a>
-              </div>
+
+            <div class="mt-4 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
+              <span class="font-semibold text-[#2563EB]">
+                PROJECT {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span class="font-medium text-[#64748B] text-right">
+                {project.data.category}
+              </span>
             </div>
-          </div>
+
+            <h3 class="mt-2 font-['Space_Grotesk'] text-[22px] md:text-[24px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              {project.data.title}
+            </h3>
+
+            <p class="mt-1.5 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              {project.data.subtitle}
+            </p>
+          </a>
         ))}
       </div>
     </section>
