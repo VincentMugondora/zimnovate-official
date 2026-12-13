@@ -5,10 +5,10 @@ client: "Vincent Mugondora"
 services: "Web Development, Brand Identity, Performance & SEO"
 year: "2026"
 category: "Personal Brand & Web"
-heroImage: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/vincent-mugondora.png"
 liveUrl: "https://vincentmugondora.com/"
 featured: false
-order: 8
+order: 7
 challenge:
   intro: "Engineers who build software, run AI experiments, write technical essays, and teach coding bootcamps often end up with scattered links across half a dozen platforms."
   detail: "Vincent Mugondora needed one fast, cohesive home that brings together his software engineering work, AI lab, writing, speaking engagements, teaching programs, and certificates while loading quickly on African mobile networks."

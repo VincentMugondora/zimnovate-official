@@ -5,10 +5,10 @@ client: "Uncommon.org / Oak Foundation"
 services: "Web Application, Registration Flow, UI/UX Design"
 year: "2026"
 category: "Events & Non-Profit"
-heroImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/oak-grantee-convening.png"
 liveUrl: "https://oak.uncommon.org/"
 featured: false
-order: 7
+order: 6
 challenge:
   intro: "Coordinating an international grantee convening involves dozens of partner organizations, travel schedules, and attendee details that quickly break down over email threads."
   detail: "The organizers needed a dedicated, trustworthy registration and management portal where guests could register smoothly and the team could keep attendee records accurate."

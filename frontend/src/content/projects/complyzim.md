@@ -5,10 +5,10 @@ client: "ComplyZim"
 services: "Web Application, Product Design, UX Architecture"
 year: "2026"
 category: "Civic Tech & SaaS"
-heroImage: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/complyzim.png"
 liveUrl: "https://complyzim.onrender.com/"
 featured: false
-order: 9
+order: 4
 challenge:
   intro: "Starting or formalizing a business in Zimbabwe means figuring out which registrations, licences, permits, and supporting documents apply to your exact sector."
   detail: "Most founders lose weeks chasing conflicting advice and surprise fees. ComplyZim needed a clear, guided web tool that turns complex regulatory requirements into a straightforward checklist with estimated costs."

@@ -5,10 +5,10 @@ client: "Hustlr"
 services: "Web Apps, Conversational UX, Product Design"
 year: "2025"
 category: "Web Apps & AI"
-heroImage: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/hustlr.png"
 liveUrl: "https://hustlr.chat/"
-featured: false
-order: 3
+featured: true
+order: 1
 challenge:
   intro: "Most gig marketplaces ask users to download a heavy app, create an account, and wait on slow mobile data. In Zimbabwe, people already run their daily business on WhatsApp."
   detail: "Hustlr needed a web presence and conversational booking flow that works over low bandwidth, supports English, Shona, and Ndebele, and matches homeowners or businesses with vetted plumbers, electricians, cleaners, tutors, and solar installers."

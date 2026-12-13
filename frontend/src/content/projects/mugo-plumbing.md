@@ -5,10 +5,10 @@ client: "Mugo Plumbing Solutions"
 services: "Web Development, UX Design, Local SEO"
 year: "2025"
 category: "Web Development"
-heroImage: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1600&h=900&fit=crop&auto=format&q=80"
-liveUrl: "https://mugoplumbingsolutions.co.zw/"
+heroImage: "/images/projects/mugo-plumbing.png"
+liveUrl: "https://www.mugoplumbing.co.zw/"
 featured: false
-order: 2
+order: 3
 challenge:
   intro: "When a pipe bursts at night, nobody wants to dig through slow pages or fill out a ten-field form. Mugo Plumbing Solutions needed a fast site that turns urgent visits into immediate calls and WhatsApp bookings."
   detail: "The site also had to cover a wide service catalog (emergency leaks, solar geysers, boreholes, JoJo tanks, blocked drains, and commercial SLAs) while staying easy to scan on mobile data across Harare and other Zimbabwean cities."

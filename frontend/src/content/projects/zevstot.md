@@ -6,8 +6,8 @@ services: "Branding, UI/UX Design, Design System"
 year: "2024"
 category: "Branding & UI/UX"
 heroImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&h=900&fit=crop&auto=format&q=80"
-featured: true
-order: 1
+featured: false
+order: 8
 challenge:
   intro: "In the rapidly evolving financial technology sector, establishing absolute trust from the first interaction is paramount. Zevstot's original interface, while functional, suffered from visual clutter and inconsistent typographic hierarchies."
   detail: "Furthermore, the brand lacked a distinct identity that could differentiate it from legacy banking institutions while still projecting necessary stability. The challenge was to engineer a visual language that felt entirely modern and agile—reflecting the startup's innovative backend—while maintaining the gravitas and absolute clarity expected when users manage their personal wealth."

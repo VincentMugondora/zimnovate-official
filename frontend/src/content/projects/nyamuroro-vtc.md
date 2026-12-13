@@ -5,10 +5,10 @@ client: "Nyamuroro VTC"
 services: "Web Development, UI/UX Design, Content Architecture"
 year: "2025"
 category: "Education & Impact"
-heroImage: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/nyamuroro-vtc.png"
 liveUrl: "https://nyamurorovtc.co.zw/"
 featured: false
-order: 5
+order: 2
 challenge:
   intro: "Nyamuroro Vocational Training Centre in Nembudziya, Gokwe North needed a clear digital home to share its programs, admissions information, and community impact."
   detail: "Because students, families, and institutional partners visit from both rural mobile connections and international networks, the site had to stay lightweight, accessible, and easy to navigate on low-bandwidth devices."

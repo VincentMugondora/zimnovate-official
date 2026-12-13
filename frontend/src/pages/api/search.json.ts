@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { fetchPublishedPosts } from '../../lib/directus';
 
 export const GET: APIRoute = async () => {
@@ -47,9 +48,9 @@ export const GET: APIRoute = async () => {
       keywords: 'pricing cost plans design packages web development seo price cost structure'
     },
     {
-      title: 'Our Work',
-      description: 'See case studies and success stories of brands we\'ve transformed with custom designs and software.',
-      url: '/work/',
+      title: 'Portfolio & Case Studies',
+      description: 'See case studies and live products we have built for startups, institutions, and businesses across Zimbabwe.',
+      url: '/portfolio/',
       category: 'Pages',
       keywords: 'work portfolio case studies projects clients showcase'
     },
@@ -76,6 +77,23 @@ export const GET: APIRoute = async () => {
     }
   ];
 
+  // Index portfolio case studies from the content collection
+  const projects = await getCollection('projects');
+  const projectItems = projects
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((project) => {
+      const slug =
+        ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+        project.id.replace(/\.md$/, '');
+      return {
+        title: project.data.title,
+        description: project.data.subtitle,
+        url: `/portfolio/${slug}/`,
+        category: 'Portfolio',
+        keywords: `portfolio case study ${project.data.client} ${project.data.services} ${project.data.category} ${project.data.liveUrl || ''}`.toLowerCase(),
+      };
+    });
+
   // Try to fetch blog posts from Directus
   let blogPosts: any[] = [];
   try {
@@ -93,55 +111,41 @@ export const GET: APIRoute = async () => {
     console.warn('Could not fetch posts for search index, using fallback list', err);
   }
 
-  // Fallback posts if dynamic posts fetch fails
+  // Fallback posts aligned with blog/[slug].astro
   if (blogPosts.length === 0) {
     blogPosts = [
       {
-        title: '10 Ways to Speed Up Your Website in 2026',
-        description: 'Learn the latest techniques to improve your website performance and deliver faster experiences to your users.',
-        url: '/blog/10-ways-to-speed-up-your-website/',
+        title: 'Shaping the Future: African Insights on Global Tech Adoption',
+        description: 'An in-depth look at how emerging markets are leapfrogging legacy infrastructure in software engineering and digital product design.',
+        url: '/blog/shaping-future-african-insights/',
         category: 'Blog',
-        keywords: 'blog speed performance loading web optimization lighthouse page speed core web vitals'
+        keywords: 'blog strategy africa leapfrogging tech innovation product design'
       },
       {
-        title: 'The Complete Guide to Branding for African Startups',
-        description: 'Everything you need to know about building a strong brand identity that resonates with your target audience.',
-        url: '/blog/complete-guide-to-branding-for-african-startups/',
+        title: 'Scaling Microservices for High-Volume Transactional Platforms',
+        description: 'Architectural patterns for resilience and maintainability under high concurrency in fintech environments.',
+        url: '/blog/scaling-microservices-high-volume/',
         category: 'Blog',
-        keywords: 'blog branding startup identity logo design Africa visual system'
+        keywords: 'blog engineering microservices fintech payments scaling architecture'
       },
       {
-        title: 'UI/UX Best Practices for Mobile-First Design',
-        description: 'Discover the essential principles of creating intuitive, user-friendly interfaces optimized for mobile devices.',
-        url: '/blog/ui-ux-best-practices-for-mobile-first-design/',
+        title: 'The Ethical Imperative in Algorithmic UX Design',
+        description: 'Designing AI-powered interfaces with transparency, user control, and clear human override paths.',
+        url: '/blog/ethical-imperative-algorithmic-ux/',
         category: 'Blog',
-        keywords: 'blog ui ux mobile design user experience responsive layouts touch target'
+        keywords: 'blog design ux ai ethics interfaces transparency'
       },
       {
-        title: 'SEO Strategies That Actually Work in 2026',
-        description: 'Cut through the noise with proven SEO tactics that drive organic traffic and help your business rank higher.',
-        url: '/blog/seo-strategies-that-work-2026/',
+        title: 'Navigating Digital Transformation in Legacy Institutions',
+        description: 'A practical framework for migrating operations to modern web platforms without disrupting daily work.',
+        url: '/blog/digital-transformation-legacy-institutions/',
         category: 'Blog',
-        keywords: 'blog seo traffic search google ranking strategies search engines keywords link building'
-      },
-      {
-        title: 'How to Choose the Right CMS for Your Business',
-        description: 'A comprehensive comparison of popular content management systems to help you make the best choice.',
-        url: '/blog/how-to-choose-cms-for-business/',
-        category: 'Blog',
-        keywords: 'blog cms wordpress directus content management comparison website headless'
-      },
-      {
-        title: 'Building a Successful Digital Marketing Strategy',
-        description: 'Learn how to create and execute a digital marketing plan that drives real results and grows your business.',
-        url: '/blog/building-digital-marketing-strategy/',
-        category: 'Blog',
-        keywords: 'blog digital marketing strategy social ads leads growth marketing campaign email'
+        keywords: 'blog strategy digital transformation migration enterprise legacy systems'
       }
     ];
   }
 
-  const allItems = [...pages, ...blogPosts];
+  const allItems = [...pages, ...projectItems, ...blogPosts];
 
   return new Response(JSON.stringify(allItems), {
     headers: {

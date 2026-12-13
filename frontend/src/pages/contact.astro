@@ -31,7 +31,7 @@ import Footer from '../components/layout/Footer.astro';
           <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-8">
             Send us a Message
           </h2>
-          <form id="contact-form" class="space-y-6">
+          <form id="contact-form" data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''} class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="space-y-2">
                 <label for="fullname" class="text-sm leading-4 tracking-wider font-semibold text-[#424654]">
@@ -90,10 +90,11 @@ import Footer from '../components/layout/Footer.astro';
             </div>
             <button
               type="submit"
-              class="bg-[#0044ae] text-white w-full md:w-auto px-10 py-4 rounded-lg text-sm leading-4 tracking-wider font-semibold hover:shadow-xl transition-all hover:bg-[#003fa3] focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
+              class="bg-[#0044ae] text-white w-full md:w-auto px-10 py-4 rounded-lg text-sm leading-4 tracking-wider font-semibold hover:shadow-xl transition-all hover:bg-[#003fa3] focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2 cursor-pointer"
             >
               Send Inquiry
             </button>
+            <p id="contact-form-status" class="text-sm text-[#424654] hidden" role="status" aria-live="polite"></p>
           </form>
         </div>
 
@@ -262,25 +263,50 @@ import Footer from '../components/layout/Footer.astro';
 </style>
 
 <script>
-  // Form submission handler
-  const form = document.getElementById('contact-form') as HTMLFormElement;
+  // Form submission handler (uses PUBLIC_FORMSPREE_ENDPOINT when configured, falls back to mailto)
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-form-status');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-      if (btn) {
-        const originalText = btn.innerText;
-        btn.innerText = 'Message Sent!';
-        btn.classList.remove('bg-[#0044ae]', 'hover:bg-[#003fa3]');
-        btn.classList.add('bg-green-600');
-        btn.disabled = true;
-        form.reset();
-        setTimeout(() => {
-          btn.innerText = originalText;
-          btn.classList.add('bg-[#0044ae]', 'hover:bg-[#003fa3]');
-          btn.classList.remove('bg-green-600');
-          btn.disabled = false;
-        }, 3000);
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const formData = new FormData(form);
+      const fullname = String(formData.get('fullname') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const subjectVal = String(formData.get('subject') || 'Project Inquiry').trim();
+      const message = String(formData.get('message') || '').trim();
+      const endpoint = form.dataset.endpoint || '';
+
+      if (endpoint) {
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ fullname, email, subject: subjectVal, message, source: 'contact-page' }),
+          });
+          if (!res.ok) throw new Error('Request failed');
+          form.reset();
+          if (statusEl) {
+            statusEl.textContent = 'Inquiry sent! Our team will respond shortly.';
+            statusEl.classList.remove('hidden');
+          }
+        } catch {
+          if (statusEl) {
+            statusEl.textContent = 'Could not send right now. Please email hello@zimnovate.com directly.';
+            statusEl.classList.remove('hidden');
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      } else {
+        const subject = encodeURIComponent(`${subjectVal} (${fullname || 'Website Inquiry'})`);
+        const body = encodeURIComponent(`Name: ${fullname}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:hello@zimnovate.com?subject=${subject}&body=${body}`;
+        if (statusEl) {
+          statusEl.textContent = 'Opening your email app to send your inquiry.';
+          statusEl.classList.remove('hidden');
+        }
       }
     });
   }

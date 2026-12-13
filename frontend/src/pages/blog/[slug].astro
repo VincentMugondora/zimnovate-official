@@ -52,7 +52,24 @@ export async function getStaticPaths() {
       readTime: '12 min read',
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=500&fit=crop&auto=format&q=80',
       author: 'Zimnovate Team',
-      content: '<p>Detailed content about microservices architecture...</p>'
+      content: `
+        <p>Payment gateways and mobile money platforms rarely fail quietly. When traffic spikes at month-end or payday, a single slow database lock can stall an entire checkout pipeline.</p>
+
+        <h2>Separate the hot path from background work</h2>
+        <p>Keep synchronous request paths thin. Validate the payload, record an idempotency key, write the ledger intent, and push receipts, SMS alerts, and analytics onto a durable queue. Users get a fast confirmation, and workers can retry downstream calls without dropping money or double-charging.</p>
+
+        <div class="callout">
+          <h4>Core Patterns That Hold Up Under Load</h4>
+          <ul>
+            <li>Enforce idempotency keys on every write endpoint so retried mobile requests never duplicate a transaction.</li>
+            <li>Use circuit breakers and short timeouts around third-party bank or telco APIs.</li>
+            <li>Partition high-write ledger tables early and keep read replicas dedicated to reporting dashboards.</li>
+          </ul>
+        </div>
+
+        <h3>Observability before optimization</h3>
+        <p>Trace every request with a correlation ID from the edge gateway down to the database query. When latency climbs, you want exact p95 numbers per service instead of guesswork.</p>
+      `
     },
     {
       title: 'The Ethical Imperative in Algorithmic UX Design',
@@ -63,7 +80,52 @@ export async function getStaticPaths() {
       readTime: '10 min read',
       image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&h=500&fit=crop&auto=format&q=80',
       author: 'Zimnovate Team',
-      content: '<p>Detailed content about ethical UX design...</p>'
+      content: `
+        <p>AI features can save users hours, or they can quietly trap people inside opaque decisions they cannot question or undo. Good interface design decides which outcome happens.</p>
+
+        <h2>Make machine decisions legible</h2>
+        <p>Whenever a product ranks candidates, scores credit, or recommends a service provider, tell the user what inputs shaped that output. Clear labels and plain-language explanations build far more trust than a black-box magic button.</p>
+
+        <div class="callout">
+          <h4>Design Principles for Honest AI Interfaces</h4>
+          <ul>
+            <li>Show clearly when content or a recommendation comes from an automated model.</li>
+            <li>Give users a fast override, undo, or human escalation path when automation gets it wrong.</li>
+            <li>Test flows on low-end phones and real regional languages so accuracy does not drop for local users.</li>
+          </ul>
+        </div>
+
+        <h3>Agency over frictionless automation</h3>
+        <p>Speed matters, but control matters more on high-stakes actions like payments, bookings, and applications. Put a clear confirmation step right before anything irreversible.</p>
+      `
+    },
+    {
+      title: 'Navigating Digital Transformation in Legacy Institutions',
+      slug: 'digital-transformation-legacy-institutions',
+      excerpt: 'A strategic framework for migrating enterprise operations to cloud-native solutions without disrupting core business continuity.',
+      category: 'Strategy',
+      date: 'September 28, 2024',
+      readTime: '15 min read',
+      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=500&fit=crop&auto=format&q=80',
+      author: 'Zimnovate Team',
+      content: `
+        <p>Big-bang rewrites almost always run late and stall operations. Established schools, councils, clinics, and enterprises cannot pause daily work while a brand-new system is built from scratch.</p>
+
+        <h2>Replace one workflow at a time</h2>
+        <p>Start with the single bottleneck that costs staff the most manual hours, such as paper registration, Excel-based dispatching, or slow client reporting. Ship a focused web tool for that workflow, run it alongside the old process for two weeks, and train the team before touching the next module.</p>
+
+        <div class="callout">
+          <h4>How to Keep Risk Low During Migration</h4>
+          <ul>
+            <li>Map how staff actually handle exceptions on paper before writing a single database table.</li>
+            <li>Build clean import and export bridges so legacy spreadsheets and new apps stay in sync during rollout.</li>
+            <li>Design for intermittent connectivity and modest office hardware from day one.</li>
+          </ul>
+        </div>
+
+        <h3>Adoption is the real milestone</h3>
+        <p>Software only counts once the front-desk team prefers it over the old clipboard. Keep forms short, error messages plain, and support channels close during the first month live.</p>
+      `
     }
   ];
 
@@ -267,12 +329,22 @@ const relatedPosts = [
             A collective of strategists and engineers dedicated to mapping the technological landscape of the African continent. We bridge the gap between global standards and local expertise.
           </p>
           <div class="mt-4 flex justify-center md:justify-start gap-4">
-            <a href="#" class="text-[#737686] hover:text-[#0044ae] transition-colors" aria-label="Share article">
+            <button
+              type="button"
+              id="share-article-btn"
+              data-title={post.title}
+              class="text-[#737686] hover:text-[#0044ae] transition-colors cursor-pointer"
+              aria-label="Share article"
+            >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
               </svg>
-            </a>
-            <a href="#" class="text-[#737686] hover:text-[#0044ae] transition-colors" aria-label="Email author">
+            </button>
+            <a
+              href={`mailto:hello@zimnovate.com?subject=${encodeURIComponent(`Regarding: ${post.title}`)}`}
+              class="text-[#737686] hover:text-[#0044ae] transition-colors"
+              aria-label="Email author"
+            >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
@@ -289,10 +361,11 @@ const relatedPosts = [
         <p class="text-base leading-6 text-[#424654] mb-8 max-w-md mx-auto">
           Get monthly insights on tech strategy and innovation delivered directly to your inbox.
         </p>
-        <form class="flex flex-col md:flex-row gap-3 max-w-lg mx-auto">
+        <form id="blog-newsletter-form" data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''} class="flex flex-col md:flex-row gap-3 max-w-lg mx-auto">
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input
             id="newsletter-email"
+            name="email"
             type="email"
             required
             class="flex-grow bg-white border border-[#E5E7EB] px-5 py-3 rounded-lg focus:outline-none focus:border-[#0044ae] focus:ring-1 focus:ring-[#0044ae] text-base placeholder:text-[#737686]"
@@ -301,11 +374,12 @@ const relatedPosts = [
           />
           <button
             type="submit"
-            class="bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-8 py-3 rounded-lg hover:bg-[#003fa3] active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
+            class="bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-8 py-3 rounded-lg hover:bg-[#003fa3] active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2 cursor-pointer"
           >
             Subscribe
           </button>
         </form>
+        <p id="blog-newsletter-status" class="text-sm text-[#424654] mt-3 hidden" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -460,3 +534,68 @@ const relatedPosts = [
     font-style: normal;
   }
 </style>
+
+<script>
+  const shareBtn = document.getElementById('share-article-btn');
+  shareBtn?.addEventListener('click', async () => {
+    const title = shareBtn.getAttribute('data-title') || document.title;
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch {
+        // Fall back to clipboard copy if share is cancelled or unsupported
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      shareBtn.setAttribute('title', 'Link copied!');
+    } catch {
+      // Ignore clipboard errors in restricted contexts
+    }
+  });
+
+  const newsletterForm = document.getElementById('blog-newsletter-form') as HTMLFormElement | null;
+  const newsletterStatus = document.getElementById('blog-newsletter-status');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = newsletterForm.querySelector('input[name="email"]') as HTMLInputElement | null;
+      const btn = newsletterForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const email = emailInput?.value.trim() || '';
+      const endpoint = newsletterForm.dataset.endpoint || '';
+      if (!email) return;
+
+      if (endpoint) {
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email, source: 'blog-newsletter' }),
+          });
+          if (!res.ok) throw new Error('Request failed');
+          newsletterForm.reset();
+          if (newsletterStatus) {
+            newsletterStatus.textContent = 'Thanks for subscribing! You are on the list.';
+            newsletterStatus.classList.remove('hidden');
+          }
+        } catch {
+          if (newsletterStatus) {
+            newsletterStatus.textContent = 'Could not submit right now. Email hello@zimnovate.com to subscribe.';
+            newsletterStatus.classList.remove('hidden');
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      } else {
+        window.location.href = `mailto:hello@zimnovate.com?subject=${encodeURIComponent('Newsletter Subscription')}&body=${encodeURIComponent(`Please add ${email} to the Zimnovate Insights newsletter.`)}`;
+        if (newsletterStatus) {
+          newsletterStatus.textContent = 'Opening your email app to confirm subscription.';
+          newsletterStatus.classList.remove('hidden');
+        }
+      }
+    });
+  }
+</script>

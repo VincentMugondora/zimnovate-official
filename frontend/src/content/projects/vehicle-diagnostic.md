@@ -7,7 +7,7 @@ year: "2024"
 category: "Digital Product Design"
 heroImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&h=900&fit=crop&auto=format&q=80"
 featured: false
-order: 4
+order: 9
 challenge:
   intro: "Creating an intuitive interface for complex vehicle diagnostic data that mechanics could use efficiently."
   detail: "The system needed to present technical information clearly while enabling quick decision-making in a fast-paced workshop environment."

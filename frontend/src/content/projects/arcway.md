@@ -5,10 +5,10 @@ client: "Arcway"
 services: "Product Design, Full-Stack Web App, UX Design"
 year: "2026"
 category: "Web Apps & SaaS"
-heroImage: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1600&h=900&fit=crop&auto=format&q=80"
+heroImage: "/images/projects/arcway.png"
 liveUrl: "https://arcway-zeta.vercel.app/"
 featured: false
-order: 6
+order: 5
 challenge:
   intro: "Job seekers usually juggle a separate CV editor, scattered job boards, and a messy spreadsheet just to remember where they applied."
   detail: "Arcway needed one clean workspace where professionals can build strong profiles and CVs, match with relevant roles, tailor applications, and follow every stage of their career progress without switching tools."
