@@ -5,204 +5,346 @@ import Footer from '../components/layout/Footer.astro';
 ---
 
 <BaseLayout
-  title="About — Empowering African Innovation | Zimnovate"
-  description="Zimnovate bridges technical complexity and intuitive user experiences to help visionary African companies scale. Learn about our mission, values, and leadership team."
-  keywords="African digital agency, Zimbabwe web design, brand identity, UX design, web development, SEO, digital marketing, conversion optimization, African innovation"
+  title="About | Good Ideas Deserve a Good Build | Zimnovate"
+  description="Zimnovate is a Zimbabwean creative and digital studio helping startups turn early ideas into brands, websites, and products people can actually use."
+  keywords="African digital studio, Zimbabwe web design, brand identity, UX design, web development, startup studio Harare"
 >
   <Header />
-  <main id="main-content" class="bg-[#f8f9fa]">
+  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
     <!-- Hero Section -->
-    <header class="min-h-[60vh] flex items-center justify-center bg-[#f8f9fa]">
-      <div class="max-w-4xl mx-auto px-4 md:px-10 text-center py-12">
-        <h1 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold mb-2">
-          Empowering <span class="bg-[#fdc003] px-2 inline-block">African Innovation</span> through Design &amp; Engineering
-        </h1>
-        <p class="text-lg leading-7 text-[#424654] max-w-2xl mx-auto mt-8 opacity-90">
-          We bridge the gap between technical complexity and intuitive user experiences to help visionary companies scale across the continent.
-        </p>
-      </div>
-    </header>
-
-    <!-- Our Story Section -->
-    <section class="py-24 bg-white" aria-labelledby="story-heading">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-24">
-        <div class="md:col-span-5">
-          <h2 id="story-heading" class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] sticky top-24">
-            Building the Digital Backbone of a Rising Continent
-          </h2>
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-20 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
+            ZIMNOVATE / ABOUT
+          </p>
+          <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
+            Good ideas deserve<br />a good build.
+          </h1>
+          <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[490px] mb-8">
+            We're a Zimbabwean creative and digital studio helping startups turn early ideas into brands, websites, and products people can actually use.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-[#1D63ED] hover:bg-[#1552CC] text-white font-['Inter'] text-[14px] font-medium rounded-[8px] transition-colors"
+            >
+              Book a Discovery Call
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+            <a
+              href="/portfolio/"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] text-[#2563EB] font-['Inter'] text-[14px] font-medium rounded-[8px] transition-colors"
+            >
+              Explore Our Work
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="md:col-span-6 md:col-start-7 space-y-8">
-          <p class="text-lg leading-7 text-[#424654]">
-            Zimnovate was founded with a singular purpose: to solve real problems with world-class engineering. In a landscape rapidly evolving through digitization, we recognized that African businesses needed more than just code—they needed strategic partners who understand the nuance of the local market.
-          </p>
-          <p class="text-lg leading-7 text-[#424654]">
-            Our mission is to build high-converting digital products that feel native to their users while maintaining the robustness required for global scalability. By blending rigorous research with agile engineering, we create the digital infrastructure that empowers growth.
-          </p>
-          <div class="pt-2">
-            <div class="h-px w-12 bg-[#0044ae] mb-2" aria-hidden="true"></div>
-            <span class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] uppercase">Our Mission</span>
+
+        <!-- Right Studio Diagram Card -->
+        <div class="lg:col-span-6">
+          <div class="relative w-full aspect-[16/11] rounded-[16px] bg-[#1D3EE6] overflow-hidden p-6 md:p-7 flex items-center justify-center shadow-sm">
+            <svg
+              class="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 560 385"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id="about-hero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="560" height="385" fill="url(#about-hero-grid)" />
+
+              <!-- Concentric Orbits -->
+              <circle cx="280" cy="192" r="70" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+              <circle cx="280" cy="192" r="118" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+              <circle cx="280" cy="192" r="158" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+              <!-- Center Backdrop Ring -->
+              <circle cx="280" cy="192" r="46" fill="rgba(255,255,255,0.15)" />
+
+              <!-- 01 / STRATEGY -->
+              <circle cx="196" cy="126" r="5" fill="#FDE047" />
+              <text x="96" y="130" fill="rgba(255,255,255,0.88)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2">01 / STRATEGY</text>
+
+              <!-- 02 / DESIGN -->
+              <circle cx="372" cy="124" r="5" fill="#FFFFFF" />
+              <text x="386" y="128" fill="rgba(255,255,255,0.88)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2">02 / DESIGN</text>
+
+              <!-- 03 / BUILD -->
+              <circle cx="354" cy="270" r="5" fill="#FDE047" />
+              <text x="368" y="274" fill="rgba(255,255,255,0.88)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="1.2">03 / BUILD</text>
+            </svg>
+
+            <!-- Center Brand Badge -->
+            <div class="relative z-10 w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center p-4">
+              <img src="/logo.png" alt="Zimnovate Studio Mark" class="w-11 h-11 object-contain" />
+            </div>
+
+            <!-- Corner Technical Captions -->
+            <span class="absolute top-5 left-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              ZIMNOVATE STUDIO
+            </span>
+            <span class="absolute top-5 right-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              FIG. 02
+            </span>
+            <span class="absolute bottom-5 left-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              INDEPENDENT DIGITAL STUDIO
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Our Values Section -->
-    <section class="py-24 bg-[#f8f9fa]" aria-labelledby="values-heading">
+    <!-- 01 / OUR STORY -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-20 border-t border-[#E2E8F0]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+            01 / OUR STORY
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[32px] md:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0F172A]">
+            One studio, from first sketch to launch.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5 font-['Inter'] text-[15px] md:text-[16px] leading-[1.7] text-[#475569]">
+          <p>
+            Getting a new idea off the ground is hard enough without handing it from one team to the next. We bring strategy, branding, design, and development together so the thinking behind your idea carries through to what you launch.
+          </p>
+          <p>
+            Based in Zimbabwe, we work alongside founders and teams to make the next decision clearer, whether that's shaping a first identity or getting a digital product ready for real users.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / WHAT WE BELIEVE -->
+    <section class="bg-[#EFF6FF] border-y border-[#DBEAFE] py-20 lg:py-24">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <header class="mb-16">
-          <span class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] uppercase mb-2 block">The Philosophy</span>
-          <h2 id="values-heading" class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#191c1d]">Foundational Values</h2>
-        </header>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Value Card 1 -->
-          <article class="group p-8 bg-white border border-[#E5E7EB] rounded-xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div class="mb-6" aria-hidden="true">
-              <svg class="w-10 h-10 text-[#424654] group-hover:text-[#0044ae] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-              </svg>
+        <div class="max-w-[640px] mb-12">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+            02 / WHAT WE BELIEVE
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[34px] md:text-[44px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+            What you can expect from us.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- 01 -->
+          <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+            <div class="w-8 h-8 rounded-[8px] bg-[#1D3EE6] text-white font-mono text-[11px] font-bold flex items-center justify-center mb-5">
+              01
             </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d] mb-4">Human-Centered Design</h3>
-            <p class="text-sm leading-5 text-[#424654]">
-              We prioritize the end-user in every decision, ensuring technology serves people, not the other way around.
+            <h3 class="font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] mb-2.5">
+              Make it useful.
+            </h3>
+            <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+              Good design makes something easier to understand or use. We start with the problem, not the look.
             </p>
           </article>
-          <!-- Value Card 2 -->
-          <article class="group p-8 bg-white border border-[#E5E7EB] rounded-xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div class="mb-6" aria-hidden="true">
-              <svg class="w-10 h-10 text-[#424654] group-hover:text-[#0044ae] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-              </svg>
+
+          <!-- 02 -->
+          <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+            <div class="w-8 h-8 rounded-[8px] bg-[#1D3EE6] text-white font-mono text-[11px] font-bold flex items-center justify-center mb-5">
+              02
             </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d] mb-4">Engineering Excellence</h3>
-            <p class="text-sm leading-5 text-[#424654]">
-              Our codebases are built for longevity, security, and performance. We don't just ship; we engineer.
+            <h3 class="font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] mb-2.5">
+              Work in the open.
+            </h3>
+            <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+              You'll see the work as it takes shape, know what's next, and have room to give feedback before we build.
             </p>
           </article>
-          <!-- Value Card 3 -->
-          <article class="group p-8 bg-white border border-[#E5E7EB] rounded-xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div class="mb-6" aria-hidden="true">
-              <svg class="w-10 h-10 text-[#424654] group-hover:text-[#0044ae] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-              </svg>
+
+          <!-- 03 -->
+          <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+            <div class="w-8 h-8 rounded-[8px] bg-[#FDE047] text-[#0F172A] font-mono text-[11px] font-bold flex items-center justify-center mb-5">
+              03
             </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d] mb-4">Strategic Growth</h3>
-            <p class="text-sm leading-5 text-[#424654]">
-              Every feature we build is mapped to a business outcome. We build for impact and measurable ROI.
-            </p>
-          </article>
-          <!-- Value Card 4 -->
-          <article class="group p-8 bg-white border border-[#E5E7EB] rounded-xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div class="mb-6" aria-hidden="true">
-              <svg class="w-10 h-10 text-[#424654] group-hover:text-[#0044ae] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-              </svg>
-            </div>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d] mb-4">Radical Transparency</h3>
-            <p class="text-sm leading-5 text-[#424654]">
-              Honest communication and clear processes are the bedrock of our long-term client partnerships.
+            <h3 class="font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] mb-2.5">
+              Build for launch.
+            </h3>
+            <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+              We make choices with real devices, real users, and the people who'll maintain the work in mind.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Leadership/Team Section -->
-    <section class="py-24 bg-white overflow-hidden" aria-labelledby="leadership-heading">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <header class="text-center mb-16">
-          <h2 id="leadership-heading" class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#191c1d]">Leadership at Zimnovate</h2>
-          <p class="text-base leading-6 text-[#424654] mt-4">The minds behind the innovation.</p>
-        </header>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <!-- Team Member 1 -->
-          <article class="text-center group">
-            <figure class="relative aspect-square mb-6 overflow-hidden rounded-xl bg-[#e7e8e9] border border-[#E5E7EB]">
-              <img
-                class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&auto=format&q=80"
-                alt="Vincent Mugondora - Chief Executive Officer, professional headshot"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </figure>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d]">Vincent Mugondora</h3>
-            <p class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] mt-1">Chief Executive Officer</p>
-          </article>
-          <!-- Team Member 2 -->
-          <article class="text-center group">
-            <figure class="relative aspect-square mb-6 overflow-hidden rounded-xl bg-[#e7e8e9] border border-[#E5E7EB]">
-              <img
-                class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format&q=80"
-                alt="Sarah Okechi - Head of Product Design, professional headshot"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </figure>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d]">Sarah Okechi</h3>
-            <p class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] mt-1">Head of Product Design</p>
-          </article>
-          <!-- Team Member 3 -->
-          <article class="text-center group">
-            <figure class="relative aspect-square mb-6 overflow-hidden rounded-xl bg-[#e7e8e9] border border-[#E5E7EB]">
-              <img
-                class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
-                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&auto=format&q=80"
-                alt="Kwame Mensah - Chief Technology Officer, professional headshot"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </figure>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d]">Kwame Mensah</h3>
-            <p class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] mt-1">Chief Technology Officer</p>
-          </article>
-          <!-- Team Member 4 -->
-          <article class="text-center group">
-            <figure class="relative aspect-square mb-6 overflow-hidden rounded-xl bg-[#e7e8e9] border border-[#E5E7EB]">
-              <img
-                class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100"
-                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&auto=format&q=80"
-                alt="Lindiwe Dube - Director of Strategy, professional headshot"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="400"
-              />
-            </figure>
-            <h3 class="text-2xl leading-8 font-semibold text-[#191c1d]">Lindiwe Dube</h3>
-            <p class="text-sm leading-4 tracking-wider font-semibold text-[#0044ae] mt-1">Director of Strategy</p>
-          </article>
+    <!-- 03 / WHO WE WORK WITH -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-24 space-y-8">
+      <div>
+        <div class="max-w-[640px] mb-12">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+            03 / WHO WE WORK WITH
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[34px] md:text-[44px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+            For teams building something new.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card A -->
+          <a
+            href="/portfolio/hustlr/"
+            class="group bg-white border border-[#E2E8F0] rounded-[16px] p-7 md:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-3">
+                <h3 class="font-['Space_Grotesk'] text-[20px] md:text-[22px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                  Startups &amp; founders
+                </h3>
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">A</span>
+              </div>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                Going from an idea to a brand or a first product? We help you decide what to build first and get it in front of the people it's for.
+              </p>
+            </div>
+            <div class="mt-7 pt-4 border-t border-[#F1F5F9] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+              IN PRACTICE / HUSTLR
+            </div>
+          </a>
+
+          <!-- Card B -->
+          <a
+            href="/portfolio/nyamuroro-vtc/"
+            class="group bg-white border border-[#E2E8F0] rounded-[16px] p-7 md:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-3">
+                <h3 class="font-['Space_Grotesk'] text-[20px] md:text-[22px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                  Education &amp; community teams
+                </h3>
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">B</span>
+              </div>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                We build clear, accessible sites that help people find opportunities, understand what's on offer, and take the next step.
+              </p>
+            </div>
+            <div class="mt-7 pt-4 border-t border-[#F1F5F9] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+              IN PRACTICE / NYAMURORO VOCATIONAL TRAINING CENTRE
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Four Disciplines Card -->
+      <div class="bg-white border border-[#E2E8F0] rounded-[16px] p-7 md:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+              WHAT WE DO
+            </p>
+            <h3 class="font-['Space_Grotesk'] text-[26px] md:text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-[#0F172A] mb-3">
+              Four disciplines in one studio.
+            </h3>
+            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B] mb-5">
+              Start with the skill you need now and bring in the rest as the project grows.
+            </p>
+            <a
+              href="/services/"
+              class="inline-flex items-center gap-1.5 font-['Inter'] text-[14px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+            >
+              Explore our services
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-[#E2E8F0]">
+            <a href="/services/" class="flex items-center justify-between gap-4 py-3.5 group">
+              <div class="flex items-center gap-3.5">
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">01</span>
+                <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Graphic Design</span>
+              </div>
+              <span class="font-['Inter'] text-[13px] text-[#64748B]">Campaigns &amp; creative</span>
+            </a>
+
+            <a href="/services/branding/" class="flex items-center justify-between gap-4 py-3.5 group">
+              <div class="flex items-center gap-3.5">
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">02</span>
+                <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Branding Design</span>
+              </div>
+              <span class="font-['Inter'] text-[13px] text-[#64748B]">Strategy &amp; identity</span>
+            </a>
+
+            <a href="/services/web-development/" class="flex items-center justify-between gap-4 py-3.5 group">
+              <div class="flex items-center gap-3.5">
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">03</span>
+                <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Web Development</span>
+              </div>
+              <span class="font-['Inter'] text-[13px] text-[#64748B]">Websites &amp; web apps</span>
+            </a>
+
+            <a href="/services/ui-ux-design/" class="flex items-center justify-between gap-4 py-3.5 group">
+              <div class="flex items-center gap-3.5">
+                <span class="font-mono text-[11px] font-semibold text-[#2563EB]">04</span>
+                <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">UI/UX Design</span>
+              </div>
+              <span class="font-['Inter'] text-[13px] text-[#64748B]">Interfaces &amp; prototypes</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA Section -->
-    <section class="py-24 bg-[#002B5B]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] text-center">
-        <h2 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold text-white mb-8">
-          Ready to build the future?
-        </h2>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
+    <!-- 04 / START A PROJECT -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-24">
+      <div class="relative rounded-[16px] bg-[#1D3EE6] px-8 py-12 md:px-14 md:py-14 text-white overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="relative z-10 max-w-[520px]">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
+            04 / START A PROJECT
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[30px] md:text-[40px] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-3">
+            Let's talk about your project.
+          </h2>
+          <p class="font-['Inter'] text-[15px] leading-relaxed text-white/85">
+            Tell us what you're building and where you need help. We'll suggest a good place to start.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-start md:items-center shrink-0">
           <a
             href="/contact/"
-            class="inline-flex justify-center items-center bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-10 py-4 rounded-lg hover:bg-[#003fa3] transition-all duration-300 active:scale-95 shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]"
+            class="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[14px] font-semibold rounded-[8px] shadow-sm transition-colors"
           >
-            Book a Consultation
+            Book a Discovery Call
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
           </a>
           <a
-            href="/work/"
-            class="inline-flex justify-center items-center border border-white/20 text-white text-sm leading-4 tracking-wider font-semibold px-10 py-4 rounded-lg hover:bg-white/10 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#002B5B]"
+            href="mailto:hello@zimnovate.com"
+            class="mt-3 font-mono text-[12px] text-white/80 hover:text-white transition-colors"
           >
-            View Our Work
+            hello@zimnovate.com
           </a>
         </div>
+
+        <!-- Decorative Rings -->
+        <svg
+          class="absolute -bottom-16 -right-12 w-[260px] h-[260px] pointer-events-none"
+          viewBox="0 0 260 260"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="150" cy="150" r="55" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+          <circle cx="150" cy="150" r="85" stroke="rgba(255,255,255,0.13)" stroke-width="1.2" />
+          <circle cx="150" cy="150" r="115" stroke="rgba(255,255,255,0.1)" stroke-width="1.2" />
+        </svg>
       </div>
     </section>
   </main>
