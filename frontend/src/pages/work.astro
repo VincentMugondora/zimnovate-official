@@ -3,6 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const getProjectSlug = (project: (typeof allProjects)[number]) =>
+  ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+  project.id.replace(/\.md$/, '');
 ---
 
 <BaseLayout
@@ -26,10 +33,42 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
     <!-- Case Studies Grid -->
     <section class="section-padding bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center py-20">
-          <p class="text-xl text-neutral-600">
-            Case studies coming soon. In the meantime, <a href="/contact/" class="text-brand-500 hover:text-brand-600 font-semibold">get in touch</a> to discuss your web design, UX, or digital marketing project.
-          </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {sortedProjects.map((project) => (
+            <a
+              href={`/portfolio/${getProjectSlug(project)}/`}
+              class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full"
+            >
+              <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
+                <img
+                  src={project.data.heroImage}
+                  alt={`${project.data.title} Project`}
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="600"
+                />
+              </div>
+              <div class="p-8 flex flex-col flex-grow">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
+                  {project.data.category}
+                </div>
+                <h2 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
+                  {project.data.title}
+                </h2>
+                <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
+                  {project.data.subtitle}
+                </p>
+                <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
+                  View Case Study
+                  <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>
