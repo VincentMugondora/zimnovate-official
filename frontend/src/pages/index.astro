@@ -2,6 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const getProjectSlug = (project: (typeof allProjects)[number]) =>
+  ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+  project.id.replace(/\.md$/, '');
 ---
 
 <BaseLayout
@@ -27,8 +37,8 @@ import Footer from '../components/layout/Footer.astro';
       </p>
       
       <div class="relative z-10 flex flex-col sm:flex-row gap-4 self-start lg:self-center w-full sm:w-auto">
-        <a href="#" class="w-full sm:w-auto px-6 py-3 bg-[#007bff] text-white rounded-[6px] font-medium text-[14px] hover:bg-blue-600 transition-colors text-center">Book a Discovery Call</a>
-        <a href="#" class="w-full sm:w-auto px-6 py-3 bg-white text-[#007bff] border border-[#007bff] rounded-[6px] font-medium text-[14px] hover:bg-blue-50 transition-colors text-center">View our Work</a>
+        <a href="/contact/" class="w-full sm:w-auto px-6 py-3 bg-[#007bff] text-white rounded-[6px] font-medium text-[14px] hover:bg-blue-600 transition-colors text-center">Book a Discovery Call</a>
+        <a href="/portfolio/" class="w-full sm:w-auto px-6 py-3 bg-white text-[#007bff] border border-[#007bff] rounded-[6px] font-medium text-[14px] hover:bg-blue-50 transition-colors text-center">View our Work</a>
       </div>
     </section>
 
@@ -59,7 +69,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#dbeafe] text-[11px] font-medium text-[#1f2937] rounded-full">Dashboard Design</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/ui-ux-design/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -78,7 +88,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#ffedd5] text-[11px] font-medium text-[#1f2937] rounded-full">Motion Graphics</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -97,7 +107,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#dbeafe] text-[11px] font-medium text-[#1f2937] rounded-full">Visual Identity</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/branding/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -116,7 +126,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#ffedd5] text-[11px] font-medium text-[#1f2937] rounded-full">Responsive Design</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/web-development/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -138,7 +148,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#dbeafe] text-[11px] font-medium text-[#1f2937] rounded-full">Dashboard Design</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/ui-ux-design/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -157,7 +167,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#ffedd5] text-[11px] font-medium text-[#1f2937] rounded-full">Motion Graphics</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -176,7 +186,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#dbeafe] text-[11px] font-medium text-[#1f2937] rounded-full">Visual Identity</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/branding/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -195,7 +205,7 @@ import Footer from '../components/layout/Footer.astro';
                   <span class="px-3 py-1.5 bg-[#ffedd5] text-[11px] font-medium text-[#1f2937] rounded-full">Responsive Design</span>
                 </div>
               </div>
-              <a href="#" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
+              <a href="/services/web-development/" class="px-4 py-2 text-[14px] font-medium flex justify-between items-center text-[#1f2937] hover:opacity-80 transition-opacity">
                 Explore 
                 <span class="w-7 h-7 bg-white flex items-center justify-center rounded-full shadow-sm">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
@@ -215,35 +225,31 @@ import Footer from '../components/layout/Footer.astro';
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Card 1 -->
-        <div class="w-full h-full min-h-[500px] bg-white border-[2px] border-[#FDD99A] rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1">
-          <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8"></div>
-          <div class="px-2 pb-2 flex-1 flex flex-col">
-            <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
-            <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
-            <div>
-              <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
-                Explore 
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
+        {featuredProjects.map((project, idx) => (
+          <div class={`w-full h-full min-h-[500px] bg-white border-[2px] ${idx === 0 ? 'border-[#FDD99A]' : 'border-[#0080FF]'} rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1`}>
+            <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8 overflow-hidden">
+              <img
+                src={project.data.heroImage}
+                alt={`${project.data.title} case study preview`}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="600"
+              />
+            </div>
+            <div class="px-2 pb-2 flex-1 flex flex-col">
+              <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">{project.data.title}</h3>
+              <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">{project.data.subtitle}</p>
+              <div>
+                <a href={`/portfolio/${getProjectSlug(project)}/`} class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
+                  Explore
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        
-        <!-- Card 2 -->
-        <div class="w-full h-full min-h-[500px] bg-white border-[2px] border-[#0080FF] rounded-[24px] p-4 flex flex-col transition-transform hover:-translate-y-1">
-          <div class="w-full h-[320px] bg-[#F8F9FA] rounded-[16px] mb-8"></div>
-          <div class="px-2 pb-2 flex-1 flex flex-col">
-            <h3 class="text-[24px] font-['Space_Grotesk'] font-semibold text-[#000000] mb-3">Heading 3</h3>
-            <p class="text-[14px] text-[#374151] mb-8 leading-relaxed font-['Inter'] flex-1">Welcome to our carefully curated collection of enriching educational experiences. Browse our offerings designed specifically for discerning learners who value quality, depth, and the joy of lifelong learning. Each course is taught by distinguished experts in their fields and crafted to inspire, challenge, and reward your curiosity.</p>
-            <div>
-              <a href="#" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0080FF] text-white rounded-[6px] text-[14px] font-medium hover:bg-[#0070e0] transition-colors">
-                Explore 
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 
@@ -364,17 +370,17 @@ import Footer from '../components/layout/Footer.astro';
             <div class="flex flex-col gap-6 mb-10">
               <div>
                 <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Email:</span>
-                <span class="block text-[16px] text-[#111827] font-semibold font-['Inter']">techservices-agency.org</span>
+                <a href="mailto:hello@zimnovate.com" class="block text-[16px] text-[#111827] font-semibold font-['Inter'] hover:text-[#0080FF] transition-colors">hello@zimnovate.com</a>
               </div>
               <div>
-                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Email:</span>
-                <span class="block text-[16px] text-[#111827] font-semibold font-['Inter'] mb-1">+263 77 560 2738</span>
+                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Phone:</span>
+                <a href="tel:+263775602738" class="block text-[16px] text-[#111827] font-semibold font-['Inter'] mb-1 hover:text-[#0080FF] transition-colors">+263 77 560 2738</a>
                 <span class="block text-[14px] text-[#6B7280] font-['Inter']">Available Mon-Fri 09:00 - 16:00</span>
               </div>
             </div>
 
             <div>
-              <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors w-max">
+              <a href="https://wa.me/263775602738" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors w-max">
                 Live Chat 
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
               </a>
@@ -383,24 +389,24 @@ import Footer from '../components/layout/Footer.astro';
 
           <!-- Right Column (Form) -->
           <div class="bg-[#EDF5FF] border border-[#D1E8FF] rounded-[16px] p-8 lg:p-10 flex flex-col justify-center">
-            <form class="flex flex-col gap-5">
+            <form id="home-contact-form" class="flex flex-col gap-5">
               <div>
-                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Full name</label>
-                <input type="text" placeholder="john doe" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
+                <label for="home-fullname" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Full name</label>
+                <input id="home-fullname" name="fullname" type="text" required autocomplete="name" placeholder="John Doe" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
               </div>
               
               <div>
-                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Email address</label>
-                <input type="email" placeholder="example@email.com/org..." class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
+                <label for="home-email" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Email address</label>
+                <input id="home-email" name="email" type="email" required autocomplete="email" placeholder="example@email.com" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
               </div>
 
               <div>
-                <label class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">How can we assist you?</label>
-                <textarea placeholder="Enter your message" class="w-full h-[120px] p-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]"></textarea>
+                <label for="home-message" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">How can we assist you?</label>
+                <textarea id="home-message" name="message" required placeholder="Enter your message" class="w-full h-[120px] p-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]"></textarea>
               </div>
 
               <div class="flex justify-end mt-2">
-                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors">
+                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors cursor-pointer">
                   Send Message 
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </button>
@@ -493,6 +499,27 @@ import Footer from '../components/layout/Footer.astro';
           imgEl.style.transform = 'perspective(600px) rotateY(0deg)';
         }, 400); // Wait for fade out to complete
       }, 3500); // Change every 3.5 seconds
+    }
+
+    const homeForm = document.getElementById('home-contact-form') as HTMLFormElement | null;
+    if (homeForm) {
+      homeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = homeForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+        if (!btn) return;
+        const originalHtml = btn.innerHTML;
+        btn.textContent = 'Message Sent!';
+        btn.classList.remove('bg-[#0080FF]', 'hover:bg-[#0070e0]');
+        btn.classList.add('bg-green-600');
+        btn.disabled = true;
+        homeForm.reset();
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.classList.add('bg-[#0080FF]', 'hover:bg-[#0070e0]');
+          btn.classList.remove('bg-green-600');
+          btn.disabled = false;
+        }, 3000);
+      });
     }
   });
 </script>
