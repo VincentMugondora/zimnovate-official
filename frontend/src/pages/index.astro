@@ -208,45 +208,96 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
 
     <!-- Our Process -->
     <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="mb-12 max-w-[800px]">
-        <h2 class="text-[32px] md:text-[36px] font-['Space_Grotesk'] font-bold text-[#000000] mb-4 tracking-tight">Our Process</h2>
-        <p class="text-[15px] md:text-[16px] text-[#374151] font-['Inter'] leading-relaxed max-w-[650px]">Our process keeps you in the loop, every step of the way, because great results come from great collaboration.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[10px]">
-        <!-- Card 1 -->
-        <div class="flex flex-col bg-white border-[1.5px] border-[#99CAFF] rounded-[16px] p-6 lg:p-8 min-h-[400px] transition-transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center px-4 py-2 w-max bg-[#E5F2FF] text-[#0080FF] text-[28px] font-bold rounded-[8px] font-['Space_Grotesk'] mb-8 leading-none">01</div>
-          <div class="mt-auto">
-            <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#0080FF] mb-4">Discover & Define</h3>
-            <p class="text-[14px] text-[#374151] font-['Inter'] leading-relaxed">We start by understanding your goals, audience, and challenges, turning your ideas into a clear project roadmap.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <!-- Left Blue Feature Card -->
+        <div class="lg:col-span-4 bg-[#1D3EE6] rounded-[16px] p-8 md:p-10 text-white relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+          <div class="relative z-10">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-5">
+              03 / PROCESS
+            </p>
+            <h2 class="font-['Space_Grotesk'] text-[38px] md:text-[44px] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-6">
+              How we get<br />to launch.
+            </h2>
+            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-white/85 max-w-[290px]">
+              Our process keeps you in the loop at every step, from the first conversation to launch and beyond.
+            </p>
           </div>
+
+          <!-- Concentric Rings Decoration -->
+          <svg
+            class="absolute -bottom-10 -right-10 w-[230px] h-[230px] pointer-events-none"
+            viewBox="0 0 240 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="140" cy="140" r="46" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <circle cx="140" cy="140" r="68" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+            <circle cx="140" cy="140" r="90" stroke="rgba(255,255,255,0.17)" stroke-width="1.2" />
+            <circle cx="140" cy="140" r="112" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+            <circle cx="140" cy="72" r="7" fill="#FDE047" />
+          </svg>
         </div>
 
-        <!-- Card 2 -->
-        <div class="flex flex-col bg-white border-[1.5px] border-[#FFCC80] rounded-[16px] p-6 lg:p-8 min-h-[400px] transition-transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center px-4 py-2 w-max bg-[#FFF5E5] text-[#F59E0B] text-[28px] font-bold rounded-[8px] font-['Space_Grotesk'] mb-8 leading-none">02</div>
-          <div class="mt-auto">
-            <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#F59E0B] mb-4">Design & Refine</h3>
-            <p class="text-[14px] text-[#374151] font-['Inter'] leading-relaxed">We craft intuitive, user-focused designs that capture your brand and engage your audience.</p>
+        <!-- Right 4-Step List -->
+        <div class="lg:col-span-8 flex flex-col justify-between border-t border-[#2563EB] divide-y divide-[#E2E8F0] border-b border-b-[#E2E8F0]">
+          <!-- Step 01 -->
+          <div class="py-7 flex items-start gap-6">
+            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              01
+            </div>
+            <div>
+              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+                Discover &amp; Define
+              </h3>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                We learn about your goals, audience, and challenges, then turn your ideas into a clear project roadmap.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <!-- Card 3 -->
-        <div class="flex flex-col bg-white border-[1.5px] border-[#99CAFF] rounded-[16px] p-6 lg:p-8 min-h-[400px] transition-transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center px-4 py-2 w-max bg-[#E5F2FF] text-[#0080FF] text-[28px] font-bold rounded-[8px] font-['Space_Grotesk'] mb-8 leading-none">03</div>
-          <div class="mt-auto">
-            <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#0080FF] mb-4">Develop & Test</h3>
-            <p class="text-[14px] text-[#374151] font-['Inter'] leading-relaxed">Our developers bring the vision to life with clean, responsive code and thorough testing across devices.</p>
+          <!-- Step 02 -->
+          <div class="py-7 flex items-start gap-6">
+            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              02
+            </div>
+            <div>
+              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+                Design &amp; Refine
+              </h3>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                We design around your users, refine the work with your feedback, and make sure it feels like your brand.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <!-- Card 4 -->
-        <div class="flex flex-col bg-white border-[1.5px] border-[#FFCC80] rounded-[16px] p-6 lg:p-8 min-h-[400px] transition-transform hover:-translate-y-1">
-          <div class="inline-flex items-center justify-center px-4 py-2 w-max bg-[#FFF5E5] text-[#F59E0B] text-[28px] font-bold rounded-[8px] font-['Space_Grotesk'] mb-8 leading-none">04</div>
-          <div class="mt-auto">
-            <h3 class="text-[22px] md:text-[24px] font-['Space_Grotesk'] font-semibold text-[#F59E0B] mb-4">Launch & Support</h3>
-            <p class="text-[14px] text-[#374151] font-['Inter'] leading-relaxed">We handle deployment, monitor performance, and stay available for updates or improvements post-launch.</p>
+          <!-- Step 03 -->
+          <div class="py-7 flex items-start gap-6">
+            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              03
+            </div>
+            <div>
+              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+                Develop &amp; Test
+              </h3>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                We bring the vision to life with responsive development and thorough testing across devices.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="py-7 flex items-start gap-6">
+            <div class="w-10 h-10 rounded-[10px] bg-[#FDE047] text-[#0F172A] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              04
+            </div>
+            <div>
+              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+                Launch &amp; Support
+              </h3>
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+                We handle deployment, monitor performance, and stay available for updates after launch.
+              </p>
+            </div>
           </div>
         </div>
       </div>
