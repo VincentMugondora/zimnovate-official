@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
@@ -13,63 +12,61 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
 ---
 
 <BaseLayout
-  title="Work — African Digital Case Studies & Web Projects | Zimnovate"
-  description="Explore our African digital agency work, including fast web apps, branding, UX and SEO-driven projects that help businesses grow online."
+  title="Our Work | African Digital Case Studies & Web Projects | Zimnovate"
+  description="See what we can build. Live web apps, branding, UX, and SEO-driven products crafted for businesses across Zimbabwe and Africa."
   keywords="African case studies, web project examples, web app portfolio, branding work, UX design portfolio, SEO case studies"
 >
   <Header />
-  <main>
-    <!-- Page Header -->
-    <section class="min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-neutral-50 to-white">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-12">
-        <SectionHeading
-          label="Our Work"
-          heading="Results That Speak for Themselves"
-          body="Real projects. Real results. Real African businesses we've helped grow."
-        />
+  <main id="main-content" class="bg-white">
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-20 pb-28">
+      <div class="max-w-[640px] mb-14">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+          02 / OUR WORK
+        </p>
+        <h1 class="font-['Space_Grotesk'] text-[38px] md:text-[52px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-4">
+          See what we can build.
+        </h1>
+        <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B]">
+          Live products and web platforms showing how we approach visual identity, UX, and full-stack digital engineering.
+        </p>
       </div>
-    </section>
 
-    <!-- Case Studies Grid -->
-    <section class="section-padding bg-white">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {sortedProjects.map((project) => (
-            <a
-              href={`/portfolio/${getProjectSlug(project)}/`}
-              class="group block bg-white rounded-xl border border-[#E5E7EB] overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full"
-            >
-              <div class="h-64 bg-[#e1e3e4] relative overflow-hidden">
-                <img
-                  src={project.data.heroImage}
-                  alt={`${project.data.title} Project`}
-                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                  width="800"
-                  height="600"
-                />
-              </div>
-              <div class="p-8 flex flex-col flex-grow">
-                <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#e7e8e9] text-[#002B5B] font-semibold text-sm leading-4 tracking-wider mb-4 self-start">
-                  {project.data.category}
-                </div>
-                <h2 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3 group-hover:text-[#0044ae] transition-colors">
-                  {project.data.title}
-                </h2>
-                <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-                  {project.data.subtitle}
-                </p>
-                <div class="flex items-center text-[#0044ae] font-semibold text-sm leading-4 tracking-wider mt-auto">
-                  View Case Study
-                  <svg class="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                  </svg>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+        {sortedProjects.map((project, idx) => (
+          <a
+            href={`/portfolio/${getProjectSlug(project)}/`}
+            class="group block focus:outline-none"
+          >
+            <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] transition-shadow duration-300 group-hover:shadow-md">
+              <img
+                src={project.data.heroImage}
+                alt={`${project.data.title} preview`}
+                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                loading={idx < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                width="1440"
+                height="900"
+              />
+            </div>
+
+            <div class="mt-4 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
+              <span class="font-semibold text-[#2563EB]">
+                PROJECT {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span class="font-medium text-[#64748B] text-right">
+                {project.data.category}
+              </span>
+            </div>
+
+            <h2 class="mt-2 font-['Space_Grotesk'] text-[22px] md:text-[24px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              {project.data.title}
+            </h2>
+
+            <p class="mt-1.5 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              {project.data.subtitle}
+            </p>
+          </a>
+        ))}
       </div>
     </section>
   </main>
