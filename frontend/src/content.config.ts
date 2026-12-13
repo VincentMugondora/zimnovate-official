@@ -11,6 +11,7 @@ const projectsCollection = defineCollection({
     year: z.string(),
     category: z.string(),
     heroImage: z.string(),
+    liveUrl: z.string().url().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(999),
     challenge: z.object({
