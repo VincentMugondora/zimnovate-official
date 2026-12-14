@@ -7,7 +7,12 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: 'https://zimnovate.co.zw',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes('/admin/') && !page.endsWith('/work/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
     build: {
