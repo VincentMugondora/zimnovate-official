@@ -2,87 +2,207 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => ['hustlr', 'arcway', 'complyzim'].includes(p.id.replace(/\.md$/, '')))
+  .slice(0, 2);
+
+const getProjectSlug = (project: (typeof allProjects)[number]) =>
+  ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+  project.id.replace(/\.md$/, '');
+
+const faqs = [
+  {
+    q: 'What does your UI/UX design process include?',
+    a: 'We start with user flows and wireframes, move into interactive Figma prototypes you can tap through on your phone, and hand off a clean component system ready for developers.',
+  },
+  {
+    q: 'Can you redesign an existing web app or dashboard?',
+    a: 'Yes. We audit where users drop off or get confused, simplify navigation and forms, and redesign key screens without forcing a ground-up backend rewrite.',
+  },
+  {
+    q: 'Do you design specifically for Zimbabwean mobile users?',
+    a: 'Yes. We test layouts on real Android screen sizes, keep tap targets generous, cut heavy assets, and design clear flows for low-bandwidth and WhatsApp-first journeys.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Harare UI/UX design | Zimbabwe mobile-first experience design"
-  description="Zimnovate delivers Harare UI/UX design and Zimbabwe mobile-first interfaces that delight users, improve conversions, and perform on local networks."
-  keywords="Harare UI UX design, Zimbabwe UX agency, mobile-first UX Zimbabwe, Zimbabwe interface design, Harare product design"
-  canonical="https://zimnovate.co.zw/harare-ui-ux/"
+  title="Harare UI/UX Design Studio | Product & App Interfaces | Zimnovate"
+  description="Mobile-first UI/UX design in Harare, Zimbabwe. Zimnovate designs clear interfaces, Figma prototypes, and design systems for African startups, web apps, and dashboards."
+  keywords="Harare UI UX design, UX designer Zimbabwe, product design Harare, mobile app UI design Zimbabwe, Figma prototypes Harare, Zimnovate"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
   <Header />
-  <main id="main-content">
-    <section class="min-h-[60vh] flex items-center justify-center bg-[#ffffff]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] text-center py-12">
-        <div class="inline-flex items-center justify-center rounded-full bg-[#e8f0fe] px-4 py-1 text-xs font-semibold text-[#1a73e8] mb-4">Harare UI/UX</div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-[#202124] mb-6 leading-tight">
-          Harare UI/UX design for Zimbabwe businesses and mobile-first customers
-        </h1>
-        <p class="mx-auto max-w-3xl text-lg sm:text-xl text-[#5f6368]">
-          We design simple, high-converting interfaces for Harare and Zimbabwe customers with UX that works on slower networks, mobile screens, and real-world user journeys.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#f8fafc]">
-      <div class="max-w-6xl mx-auto grid gap-12 lg:grid-cols-2 items-start">
-        <div class="space-y-6">
-          <h2 class="text-3xl font-bold text-[#202124]">Design that converts Zimbabwe audiences</h2>
-          <p class="text-[#5f6368] text-base leading-relaxed">
-            Our Harare UX design process is built around local user habits, mobile-first behavior, and the needs of Zimbabwe businesses. We create products that are easy to use, trustworthy, and aligned with local search expectations.
+  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
+    <!-- Hero -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-20 lg:pt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
+            ZIMNOVATE / HARARE UI/UX DESIGN
           </p>
-          <ul class="list-disc list-inside space-y-3 text-[#5f6368]">
-            <li>User journeys designed for Zimbabwe customer behavior</li>
-            <li>Mobile-first interfaces that load quickly on local networks</li>
-            <li>Clear conversion paths for leads, sales, and inquiries</li>
-            <li>Accessible design that works across devices and audiences</li>
-            <li>UX optimization for higher engagement and lower bounce</li>
+          <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
+            UI/UX design in Harare for products people actually finish using.
+          </h1>
+          <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[540px] mb-8">
+            Great engineering falls flat if users cannot figure out the next tap. We design clear mobile apps, SaaS dashboards, and conversion-focused web flows tested for real Zimbabwean users.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0F172A] hover:bg-[#1E293B] text-white font-['Inter'] text-[14px] font-semibold rounded-[10px] transition-colors"
+            >
+              Book a UX Audit
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+            <a
+              href="/services/ui-ux-design/"
+              class="inline-flex items-center justify-center px-6 py-3.5 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] text-[#0F172A] font-['Inter'] text-[14px] font-medium rounded-[10px] transition-colors"
+            >
+              Full UI/UX Service Details
+            </a>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 bg-[#1D3EE6] rounded-[16px] p-8 md:p-9 text-white">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
+            DELIVERABLES
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[24px] font-bold leading-snug mb-5">
+            From messy flow to dev-ready system
+          </h2>
+          <ul class="space-y-3 font-['Inter'] text-[14px] text-white/90">
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">01</span>
+              <span>User journeys, onboarding flows, and wireframes</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">02</span>
+              <span>Clickable Figma prototypes for stakeholder testing</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">03</span>
+              <span>Reusable component libraries and spacing tokens</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">04</span>
+              <span>Accessibility and mobile-first QA before handoff</span>
+            </li>
           </ul>
-        </div>
+        </aside>
+      </div>
+    </section>
 
-        <div class="rounded-3xl overflow-hidden shadow-2xl bg-white">
-          <img
-            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=800&fit=crop"
-            alt="Harare UI UX design"
-            class="w-full h-full object-cover"
-            width="1200"
-            height="800"
-            loading="lazy"
-          />
+    <!-- Live Product Work -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-24">
+      <div class="mb-10">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+          01 / PRODUCT DESIGN IN PRACTICE
+        </p>
+        <h2 class="font-['Space_Grotesk'] text-[32px] md:text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+          Interfaces built for clarity.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {featuredProjects.map((project, idx) => (
+          <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block">
+            <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] group-hover:shadow-md transition-shadow">
+              <img
+                src={project.data.heroImage}
+                alt={`${project.data.title} interface preview`}
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="900"
+              />
+            </div>
+            <div class="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em]">
+              <span class="font-semibold text-[#2563EB]">PROJECT {String(idx + 1).padStart(2, '0')}</span>
+              <span class="text-[#64748B]">{project.data.category}</span>
+            </div>
+            <h3 class="mt-2 font-['Space_Grotesk'] text-[22px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              {project.data.title}
+            </h3>
+            <p class="mt-1 font-['Inter'] text-[14px] text-[#64748B]">
+              {project.data.subtitle}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-[#EFF6FF] border-y border-[#DBEAFE] py-20 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+              02 / FAQ
+            </p>
+            <h2 class="font-['Space_Grotesk'] text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0F172A]">
+              Common UI/UX questions.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            {faqs.map((item, i) => (
+              <details class="bg-white border border-[#E2E8F0] rounded-[14px]" open={i === 0}>
+                <summary class="flex justify-between items-center gap-4 p-6 cursor-pointer list-none font-['Space_Grotesk'] text-[17px] font-bold text-[#0F172A]">
+                  <span>{item.q}</span>
+                  <span class="font-mono text-[#2563EB] text-sm">+</span>
+                </summary>
+                <div class="px-6 pb-6 font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+                  {item.a}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto rounded-3xl bg-white p-10 shadow-xl">
-        <h2 class="text-3xl font-bold text-[#202124] mb-6">How Harare UX design improves local conversions</h2>
-        <div class="grid gap-8 md:grid-cols-2">
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold text-[#1a73e8]">Mobile optimization</h3>
-            <p class="text-[#5f6368]">We prioritize mobile-first design so your site feels fast and intuitive for Zimbabwe users.</p>
-          </div>
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold text-[#34a853]">Conversion clarity</h3>
-            <p class="text-[#5f6368]">We design clear actions and contact paths that reduce friction and increase leads.</p>
-          </div>
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold text-[#FBBC05]">Local user experience</h3>
-            <p class="text-[#5f6368]">Our designs account for local trust signals, navigation habits, and Zimbabwe market expectations.</p>
-          </div>
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold text-[#EA4335]">Rapid testing</h3>
-            <p class="text-[#5f6368]">We refine interfaces quickly using testing and user feedback to improve usability and performance.</p>
-          </div>
+    <!-- CTA -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-24">
+      <div class="rounded-[16px] bg-[#1D3EE6] px-8 py-12 md:px-14 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-[520px]">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
+            START A UX SPRINT
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[30px] md:text-[38px] font-bold leading-tight mb-3">
+            Need a clearer product experience?
+          </h2>
+          <p class="font-['Inter'] text-[15px] text-white/85">
+            Share your current screens or idea and we will map out a fast design sprint.
+          </p>
         </div>
-      </div>
-    </section>
-
-    <section class="py-16 px-4 sm:px-6 lg:px-8 text-center">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-[#202124] mb-5">Ready to improve your Zimbabwe UX?</h2>
-        <p class="text-[#5f6368] text-base sm:text-lg mb-8">Work with Zimnovate to create user experiences that appeal to Harare customers and drive stronger local results.</p>
-        <a href="/contact/" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#1a73e8] text-white text-sm font-semibold hover:bg-[#1765cc] transition-colors">
-          Start your UX project
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[14px] font-semibold rounded-[8px] shrink-0 transition-colors"
+        >
+          Book a Discovery Call &nearr;
         </a>
       </div>
     </section>
