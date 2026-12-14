@@ -19,11 +19,11 @@
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.60.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "terser": "^5.36.0",
-    "typescript": "^7.0.2"
+    "typescript": "~6.0.3"
   }
 }
