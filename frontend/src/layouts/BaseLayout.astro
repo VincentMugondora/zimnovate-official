@@ -12,7 +12,7 @@ interface Props {
 
 const { title, description, image, canonical, keywords, noindex } = Astro.props;
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ?? new URL('/og-default.svg', Astro.site);
+const ogImage = image ?? new URL('/og-default.png', Astro.site);
 const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
 ---
 
@@ -37,7 +37,7 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Zimnovate" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="en_ZW" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -134,13 +134,20 @@ const analyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
         "https://linkedin.com/company/zimnovate",
         "https://twitter.com/zimnovate"
       ],
+      "founder": {
+        "@type": "Person",
+        "name": "Vincent Mugondora",
+        "url": "https://vincentmugondora.com"
+      },
+      "knowsAbout": [
+        "Web Design",
+        "Web Development",
+        "UI/UX Design",
+        "Brand Identity",
+        "Search Engine Optimization"
+      ],
       "serviceType": ["Branding", "UI/UX Design", "Web Development", "Digital Marketing"],
-      "priceRange": "$$",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "50"
-      }
+      "priceRange": "$$"
     })} />
 
     <slot name="head" />
