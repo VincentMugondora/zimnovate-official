@@ -2,93 +2,267 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const getProjectSlug = (project: (typeof allProjects)[number]) =>
+  ('slug' in project && typeof project.slug === 'string' && project.slug) ||
+  project.id.replace(/\.md$/, '');
+
+const faqs = [
+  {
+    q: 'How much does web design cost in Harare, Zimbabwe?',
+    a: 'A fast 3 to 5 page starter business website typically ranges from $350 to $800 USD. Custom brand websites with local SEO landing pages and a CMS usually run from $900 to $2,500 USD, while custom web applications start at $2,500 USD.',
+  },
+  {
+    q: 'How long does it take to design and launch a website?',
+    a: 'Most company and startup websites launch in 2 to 4 weeks. We share live preview links every week so you can review layouts on your phone before launch.',
+  },
+  {
+    q: 'Do you handle .co.zw domain registration, hosting, and WhatsApp integration?',
+    a: 'Yes. We help configure .co.zw or .com domains, fast SSL hosting, business email, and direct WhatsApp quote buttons so customers in Harare and across Zimbabwe can reach you in one tap.',
+  },
+  {
+    q: 'Will my website load fast on Econet, NetOne, and TelOne mobile data?',
+    a: 'Yes. We build lightweight, static-first sites with compressed images and clean code so pages load quickly even on 3G and congested mobile connections.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title="Harare web design agency | Zimbabwe website design & SEO"
-  description="Zimnovate builds responsive websites, UX design, and SEO-optimized digital experiences for Harare businesses and Zimbabwe brands. Get a site designed to rank locally and convert more customers."
-  keywords="Harare web design, Zimbabwe website design, Harare SEO agency, Zimbabwe digital agency, African UX design, Zimbabwe web development"
-  canonical="https://zimnovate.co.zw/harare-web-design/"
+  title="Harare Web Design & Development | Fast Business Websites | Zimnovate"
+  description="Custom web design and development in Harare, Zimbabwe. Zimnovate builds fast, mobile-first, SEO-ready websites with WhatsApp booking for local businesses and startups."
+  keywords="Harare web design, web design Zimbabwe, website developers Harare, Zimbabwe web development agency, .co.zw website design, Zimnovate"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
   <Header />
-  <main id="main-content">
-    <section class="min-h-[60vh] flex items-center justify-center bg-[#f8fafc]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] text-center py-12">
-        <div class="inline-flex items-center justify-center rounded-full bg-[#e8f0fe] px-4 py-1 text-xs font-semibold text-[#1a73e8] mb-4">Harare web design</div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-[#202124] mb-6 leading-tight">
-          Harare web design and Zimbabwe digital strategy built for local search growth
-        </h1>
-        <p class="mx-auto max-w-3xl text-lg sm:text-xl text-[#5f6368]">
-          We build high-performance websites, user experiences, and marketing systems for Harare businesses that need to rank in Zimbabwe search results and convert local customers.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto grid gap-12 lg:grid-cols-2">
-        <div class="space-y-6">
-          <h2 class="text-3xl font-bold text-[#202124]">Why Harare businesses choose Zimnovate</h2>
-          <p class="text-[#5f6368] text-base leading-relaxed">
-            As a Zimbabwe-based digital agency, we understand the local market, customer behavior, and the technical requirements for ranking in Harare and beyond. We combine modern design, fast development, and SEO strategy to make your website visible, trusted, and easy to use.
+  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
+    <!-- Hero -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-20 lg:pt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
+            ZIMNOVATE / HARARE WEB DESIGN
           </p>
-          <ul class="list-disc list-inside space-y-3 text-[#5f6368]">
-            <li>Local search optimization for Harare and Zimbabwe customers</li>
-            <li>Mobile-first design built to perform on 3G and 4G networks</li>
-            <li>Conversion-focused UX that reduces friction and boosts leads</li>
-            <li>SEO-friendly website architecture and page speed best practices</li>
-            <li>Content structure designed to capture Zimbabwe and African search traffic</li>
-          </ul>
+          <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
+            Web design in Harare built to win local customers.
+          </h1>
+          <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[540px] mb-8">
+            Most business websites in Zimbabwe are slow templates that never show up on Google. We design and build fast, mobile-first websites tuned for Harare buyers, local search, and direct WhatsApp inquiries.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact/"
+              class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0F172A] hover:bg-[#1E293B] text-white font-['Inter'] text-[14px] font-semibold rounded-[10px] transition-colors"
+            >
+              Get a Website Quote
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+            <a
+              href="/portfolio/"
+              class="inline-flex items-center justify-center px-6 py-3.5 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] text-[#0F172A] font-['Inter'] text-[14px] font-medium rounded-[10px] transition-colors"
+            >
+              See Live Zimbabwe Sites
+            </a>
+          </div>
         </div>
 
-        <div class="rounded-3xl overflow-hidden shadow-2xl bg-white">
-          <img
-            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=800&fit=crop"
-            alt="Harare web design agency"
-            class="w-full h-full object-cover"
-            width="1200"
-            height="800"
-            loading="lazy"
-          />
-        </div>
+        <aside class="lg:col-span-5 bg-[#1D3EE6] rounded-[16px] p-8 md:p-9 text-white relative overflow-hidden">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
+            BUILT FOR ZIMBABWE
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[24px] font-bold leading-snug mb-5">
+            What comes standard on every build
+          </h2>
+          <ul class="space-y-3 font-['Inter'] text-[14px] text-white/90">
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">01</span>
+              <span>Sub-2-second load times on mobile data</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">02</span>
+              <span>Google Search Console, sitemap, and local SEO setup</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">03</span>
+              <span>One-tap WhatsApp quote and call buttons</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="font-mono text-[#FDE047] font-bold">04</span>
+              <span>Clean .co.zw or .com domain and SSL deployment</span>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#f1f5f9]">
-      <div class="max-w-6xl mx-auto">
-        <div class="rounded-3xl bg-white p-10 shadow-xl">
-          <h2 class="text-3xl font-bold text-[#202124] mb-6">What we deliver for Harare brands</h2>
-          <div class="grid gap-8 md:grid-cols-2">
-            <div class="space-y-6">
-              <div>
-                <h3 class="text-xl font-semibold text-[#1a73e8] mb-2">Website design</h3>
-                <p class="text-[#5f6368]">Modern, accessible and brand-led design that creates trust and helps Harare customers convert.</p>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold text-[#34a853] mb-2">SEO-ready development</h3>
-                <p class="text-[#5f6368]">Fast technical builds, optimized markup, and mobile performance that supports Zimbabwe search rankings.</p>
-              </div>
+    <!-- 01 / WHAT WE BUILD -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-20">
+      <div class="max-w-[640px] mb-10">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+          01 / CAPABILITIES
+        </p>
+        <h2 class="font-['Space_Grotesk'] text-[32px] md:text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+          Websites that work as hard as your team.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+          <span class="font-mono text-[11px] font-semibold text-[#2563EB]">01</span>
+          <h3 class="mt-3 font-['Space_Grotesk'] text-[20px] font-bold text-[#0F172A] mb-2">
+            Company &amp; Service Sites
+          </h3>
+          <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+            Clear service pages, real proof of work, and instant WhatsApp booking for plumbers, clinics, logistics firms, schools, and consultancies across Harare.
+          </p>
+        </article>
+
+        <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+          <span class="font-mono text-[11px] font-semibold text-[#2563EB]">02</span>
+          <h3 class="mt-3 font-['Space_Grotesk'] text-[20px] font-bold text-[#0F172A] mb-2">
+            Startup Landing Pages &amp; Web Apps
+          </h3>
+          <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+            Custom product sites, attendee registration portals, and full-stack web apps engineered with modern frameworks like Astro, React, and Next.js.
+          </p>
+        </article>
+
+        <article class="bg-white border border-[#E2E8F0] rounded-[16px] p-7">
+          <span class="font-mono text-[11px] font-semibold text-[#2563EB]">03</span>
+          <h3 class="mt-3 font-['Space_Grotesk'] text-[20px] font-bold text-[#0F172A] mb-2">
+            Redesigns &amp; Speed Fixes
+          </h3>
+          <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+            Replace heavy, outdated WordPress sites with crisp, modern interfaces that rank better on Google Zimbabwe and convert more mobile visitors.
+          </p>
+        </article>
+      </div>
+
+      <p class="mt-8 font-['Inter'] text-[14px] text-[#64748B]">
+        Comparing budgets? Read our <a href="/blog/website-design-prices-zimbabwe-2026/" class="text-[#2563EB] font-semibold hover:underline">2026 Zimbabwe website pricing guide</a> or view <a href="/pricing/" class="text-[#2563EB] font-semibold hover:underline">our packages</a>.
+      </p>
+    </section>
+
+    <!-- 02 / LIVE WORK -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-24">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+            02 / LIVE ZIMBABWE BUILDS
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[32px] md:text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+            Recent websites we launched.
+          </h2>
+        </div>
+        <a href="/portfolio/" class="font-['Inter'] text-[14px] font-semibold text-[#2563EB] hover:underline">
+          View all case studies &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {featuredProjects.map((project, idx) => (
+          <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block">
+            <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] group-hover:shadow-md transition-shadow">
+              <img
+                src={project.data.heroImage}
+                alt={`${project.data.title} website preview`}
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="900"
+              />
             </div>
-            <div class="space-y-6">
-              <div>
-                <h3 class="text-xl font-semibold text-[#FBBC05] mb-2">Local digital strategy</h3>
-                <p class="text-[#5f6368]">Content and campaigns that speak to Zimbabwe audiences and strengthen your position in local search results.</p>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold text-[#EA4335] mb-2">Lead generation</h3>
-                <p class="text-[#5f6368]">Conversion-focused funnels, contact paths, and landing pages built to turn website visits into qualified leads.</p>
-              </div>
+            <div class="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em]">
+              <span class="font-semibold text-[#2563EB]">PROJECT {String(idx + 1).padStart(2, '0')}</span>
+              <span class="text-[#64748B]">{project.data.category}</span>
             </div>
+            <h3 class="mt-2 font-['Space_Grotesk'] text-[22px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              {project.data.title}
+            </h3>
+            <p class="mt-1 font-['Inter'] text-[14px] text-[#64748B]">
+              {project.data.subtitle}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 03 / FAQ -->
+    <section class="bg-[#EFF6FF] border-y border-[#DBEAFE] py-20 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+              03 / FAQ
+            </p>
+            <h2 class="font-['Space_Grotesk'] text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0F172A] mb-3">
+              Harare web design questions.
+            </h2>
+            <p class="font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+              Straight answers on pricing, timelines, domains, and mobile speed.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            {faqs.map((item, i) => (
+              <details class="bg-white border border-[#E2E8F0] rounded-[14px]" open={i === 0}>
+                <summary class="flex justify-between items-center gap-4 p-6 cursor-pointer list-none font-['Space_Grotesk'] text-[17px] font-bold text-[#0F172A]">
+                  <span>{item.q}</span>
+                  <span class="font-mono text-[#2563EB] text-sm">+</span>
+                </summary>
+                <div class="px-6 pb-6 font-['Inter'] text-[14px] leading-relaxed text-[#64748B]">
+                  {item.a}
+                </div>
+              </details>
+            ))}
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-16 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl font-bold text-[#202124] mb-5">Start ranking for Zimbabwe search traffic</h2>
-        <p class="text-[#5f6368] text-base sm:text-lg mb-8">Get a website designed for Harare customers, optimized for Zimbabwe SEO, and engineered to perform even on slower mobile connections.</p>
-        <a href="/contact/" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#1a73e8] text-white text-sm font-semibold hover:bg-[#1765cc] transition-colors">
-          Contact our Harare team
+    <!-- CTA Banner -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-24">
+      <div class="rounded-[16px] bg-[#1D3EE6] px-8 py-12 md:px-14 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-[520px]">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
+            START YOUR WEBSITE
+          </p>
+          <h2 class="font-['Space_Grotesk'] text-[30px] md:text-[38px] font-bold leading-tight mb-3">
+            Ready to launch a faster website in Harare?
+          </h2>
+          <p class="font-['Inter'] text-[15px] text-white/85">
+            Share what your business does and we will send a clear scope, timeline, and fixed quote.
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[14px] font-semibold rounded-[8px] shrink-0 transition-colors"
+        >
+          Book a Discovery Call &nearr;
         </a>
       </div>
     </section>
