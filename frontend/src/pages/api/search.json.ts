@@ -115,6 +115,20 @@ export const GET: APIRoute = async () => {
   if (blogPosts.length === 0) {
     blogPosts = [
       {
+        title: 'How Much Does a Website Cost in Zimbabwe in 2026?',
+        description: 'A plain-English breakdown of website design and web app pricing in Harare and Zimbabwe.',
+        url: '/blog/website-design-prices-zimbabwe-2026/',
+        category: 'Blog',
+        keywords: 'blog website cost prices zimbabwe harare web design quote pricing 2026'
+      },
+      {
+        title: 'Why Zimbabwean Businesses Win With WhatsApp-First Websites',
+        description: 'How pairing a fast, search-friendly website with direct WhatsApp booking converts more local customers.',
+        url: '/blog/whatsapp-first-websites-zimbabwe/',
+        category: 'Blog',
+        keywords: 'blog whatsapp website zimbabwe leads conversion harare seo'
+      },
+      {
         title: 'Shaping the Future: African Insights on Global Tech Adoption',
         description: 'An in-depth look at how emerging markets are leapfrogging legacy infrastructure in software engineering and digital product design.',
         url: '/blog/shaping-future-african-insights/',
