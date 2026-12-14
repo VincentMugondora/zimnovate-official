@@ -5,102 +5,143 @@ import Footer from '../components/layout/Footer.astro';
 ---
 
 <BaseLayout
-  title="404 - Page Not Found | Zimnovate"
-  description="The page you're looking for doesn't exist. Let's get you back on track."
+  title="404 | Page Not Found | Zimnovate"
+  description="The page you're looking for doesn't exist or has moved. Continue exploring Zimnovate's services, case studies, or get in touch."
   noindex={true}
 >
   <Header />
-  <main class="min-h-screen bg-gradient-to-br from-white via-[#f8fbff] to-[#fffbf5] flex items-center justify-center px-4 py-16">
-    <div class="max-w-4xl mx-auto text-center">
-      <!-- 404 Number -->
-      <div class="mb-8">
-        <h1 class="text-[180px] sm:text-[220px] md:text-[280px] font-bold leading-none">
-          <span class="text-[#1a73e8]">4</span>
-          <span class="text-[#f9ab00]">0</span>
-          <span class="text-[#1a73e8]">4</span>
-        </h1>
-      </div>
+  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
+    <!-- 404 Hero -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-20 lg:pt-24 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
+            ZIMNOVATE / ERROR 404
+          </p>
+          <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
+            This page doesn't<br />exist anymore.
+          </h1>
+          <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[490px] mb-8">
+            The link may be outdated or the address might have a typo. Pick one of the routes below to get back on track.
+          </p>
 
-      <!-- Message -->
-      <div class="mb-12">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#202124] mb-4">
-          Oops! Page Not Found
-        </h2>
-        <p class="text-base sm:text-lg text-[#5f6368] max-w-2xl mx-auto mb-2">
-          Looks like this page took a wrong turn. Don't worry, even the best websites have dead ends.
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="/"
+              class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#0F172A] hover:bg-[#1E293B] text-white font-['Inter'] text-[14px] font-semibold rounded-[10px] transition-colors"
+            >
+              Back to Home
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+            <a
+              href="/portfolio/"
+              class="inline-flex items-center justify-center px-6 py-3.5 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] text-[#0F172A] font-['Inter'] text-[14px] font-medium rounded-[10px] transition-colors"
+            >
+              View Case Studies
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Royal Blue 404 Studio Card -->
+        <div class="lg:col-span-6">
+          <div class="relative w-full aspect-[16/11] rounded-[16px] bg-[#1D3EE6] overflow-hidden p-6 md:p-8 flex items-center justify-center shadow-sm">
+            <svg
+              class="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 560 385"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id="notfound-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="560" height="385" fill="url(#notfound-grid)" />
+
+              <circle cx="280" cy="192" r="76" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+              <circle cx="280" cy="192" r="126" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+              <circle cx="280" cy="192" r="168" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
+              <circle cx="378" cy="116" r="6" fill="#FDE047" />
+              <circle cx="176" cy="264" r="5" fill="#FFFFFF" />
+            </svg>
+
+            <div class="relative z-10 text-center">
+              <div class="font-['Space_Grotesk'] text-[96px] md:text-[128px] font-bold leading-none tracking-[-0.04em] text-white">
+                404
+              </div>
+              <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FDE047]">
+                ROUTE NOT FOUND
+              </p>
+            </div>
+
+            <span class="absolute top-5 left-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              ZIMNOVATE STUDIO
+            </span>
+            <span class="absolute top-5 right-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              STATUS 404
+            </span>
+            <span class="absolute bottom-5 left-6 font-mono text-[10px] uppercase tracking-[0.14em] text-white/75">
+              HARARE, ZIMBABWE
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Helpful Destinations -->
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-24">
+      <div class="border-t border-[#E2E8F0] pt-12">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-6">
+          WHERE TO GO NEXT
         </p>
-        <p class="text-sm sm:text-base text-[#5f6368] max-w-xl mx-auto">
-          Let's get you back on track to building something great.
-        </p>
-      </div>
 
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 px-8 py-4 bg-[#1a73e8] text-white font-medium rounded-lg hover:bg-[#1765cc] transition-colors group"
-        >
-          <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to Home
-        </a>
-        <a
-          href="/contact/"
-          class="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#1a73e8] font-medium rounded-lg border-2 border-[#1a73e8] hover:bg-[#f8fbff] transition-colors"
-        >
-          Contact Us
-        </a>
-      </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="/services/" class="group bg-white border border-[#E2E8F0] rounded-[14px] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+            <span class="font-mono text-[11px] font-semibold text-[#2563EB]">01</span>
+            <h2 class="mt-3 font-['Space_Grotesk'] text-[18px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              Services
+            </h2>
+            <p class="mt-1 font-['Inter'] text-[13.5px] text-[#64748B]">
+              Branding, UI/UX design, and web development.
+            </p>
+          </a>
 
-      <!-- Quick Links -->
-      <div class="border-t border-gray-200 pt-12">
-        <h3 class="text-lg font-semibold text-[#202124] mb-6">
-          Or try one of these pages:
-        </h3>
-        <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
-          <a
-            href="/services/"
-            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
-          >
-            Services
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+          <a href="/portfolio/" class="group bg-white border border-[#E2E8F0] rounded-[14px] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+            <span class="font-mono text-[11px] font-semibold text-[#2563EB]">02</span>
+            <h2 class="mt-3 font-['Space_Grotesk'] text-[18px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              Case Studies
+            </h2>
+            <p class="mt-1 font-['Inter'] text-[13.5px] text-[#64748B]">
+              Live products and websites built in Zimbabwe.
+            </p>
           </a>
-          <span class="text-gray-300">•</span>
-          <a
-            href="/work/"
-            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
-          >
-            Our Work
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+
+          <a href="/about/" class="group bg-white border border-[#E2E8F0] rounded-[14px] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+            <span class="font-mono text-[11px] font-semibold text-[#2563EB]">03</span>
+            <h2 class="mt-3 font-['Space_Grotesk'] text-[18px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              About
+            </h2>
+            <p class="mt-1 font-['Inter'] text-[13.5px] text-[#64748B]">
+              How our studio works from sketch to launch.
+            </p>
           </a>
-          <span class="text-gray-300">•</span>
-          <a
-            href="/about/"
-            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
-          >
-            About Us
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-          <span class="text-gray-300">•</span>
-          <a
-            href="/pricing/"
-            class="inline-flex items-center gap-2 px-6 py-3 text-[#1a73e8] font-medium hover:text-[#1765cc] transition-colors group"
-          >
-            Pricing
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+
+          <a href="/contact/" class="group bg-white border border-[#E2E8F0] rounded-[14px] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+            <span class="font-mono text-[11px] font-semibold text-[#2563EB]">04</span>
+            <h2 class="mt-3 font-['Space_Grotesk'] text-[18px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+              Contact
+            </h2>
+            <p class="mt-1 font-['Inter'] text-[13.5px] text-[#64748B]">
+              Start a project or chat with us on WhatsApp.
+            </p>
           </a>
         </div>
       </div>
-    </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
