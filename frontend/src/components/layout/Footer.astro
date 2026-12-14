@@ -5,21 +5,37 @@ const currentYear = new Date().getFullYear();
 <footer class="w-full">
   <!-- Top Section (Beige) -->
   <div class="bg-[#F5F0E6] border-t border-[#E5E7EB]">
-    <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-16 flex flex-col md:flex-row justify-between items-center gap-8">
-      <nav aria-label="Footer Navigation">
-        <ul class="flex flex-wrap items-center justify-center md:justify-start gap-8 md:gap-12 text-[14px] md:text-[15px] font-medium text-[#374151] font-['Inter']">
-          <li><a href="/" class="hover:text-black transition-colors">Home</a></li>
-          <li><a href="/services/" class="hover:text-black transition-colors">Services</a></li>
-          <li><a href="/portfolio/" class="hover:text-black transition-colors">Our work</a></li>
-          <li><a href="/about/" class="hover:text-black transition-colors">About</a></li>
-          <li><a href="/contact/" class="hover:text-black transition-colors">Contact</a></li>
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-14 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <nav aria-label="Footer Navigation">
+          <ul class="flex flex-wrap items-center justify-center md:justify-start gap-8 md:gap-12 text-[14px] md:text-[15px] font-medium text-[#374151] font-['Inter']">
+            <li><a href="/" class="hover:text-black transition-colors">Home</a></li>
+            <li><a href="/services/" class="hover:text-black transition-colors">Services</a></li>
+            <li><a href="/portfolio/" class="hover:text-black transition-colors">Our work</a></li>
+            <li><a href="/about/" class="hover:text-black transition-colors">About</a></li>
+            <li><a href="/pricing/" class="hover:text-black transition-colors">Pricing</a></li>
+            <li><a href="/insights/" class="hover:text-black transition-colors">Insights</a></li>
+            <li><a href="/contact/" class="hover:text-black transition-colors">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="flex-shrink-0">
+          <a href="/">
+            <img src="/logo.png" alt="Zimnovate Logo" class="w-14 h-14 object-contain" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Local SEO & Specialty Links -->
+      <nav aria-label="Zimbabwe Specialties" class="pt-6 border-t border-[#E5DEC9]">
+        <ul class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-[12.5px] text-[#6B7280] font-['Inter']">
+          <li class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#374151] font-semibold">Zimbabwe Focus:</li>
+          <li><a href="/harare-web-design/" class="hover:text-[#0F172A] transition-colors">Harare Web Design</a></li>
+          <li><a href="/harare-ui-ux/" class="hover:text-[#0F172A] transition-colors">Harare UI/UX Design</a></li>
+          <li><a href="/seo-zimbabwe/" class="hover:text-[#0F172A] transition-colors">SEO Zimbabwe</a></li>
+          <li><a href="/services/branding/" class="hover:text-[#0F172A] transition-colors">Branding Design</a></li>
+          <li><a href="/services/web-development/" class="hover:text-[#0F172A] transition-colors">Web Development</a></li>
         </ul>
       </nav>
-      <div class="flex-shrink-0">
-        <a href="/">
-          <img src="/logo.png" alt="Zimnovate Logo" class="w-14 h-14 object-contain" />
-        </a>
-      </div>
     </div>
   </div>
 
