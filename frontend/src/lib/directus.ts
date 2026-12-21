@@ -2,7 +2,7 @@
 const DIRECTUS_URL = import.meta.env.PUBLIC_DIRECTUS_URL || '';
 const DIRECTUS_TOKEN = import.meta.env.PUBLIC_DIRECTUS_TOKEN || '';
 
-function headers() {
+function headers(): Record<string, string> {
   return DIRECTUS_TOKEN ? { Authorization: `Bearer ${DIRECTUS_TOKEN}` } : {};
 }
 
