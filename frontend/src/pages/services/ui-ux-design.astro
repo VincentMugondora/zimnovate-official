@@ -1,425 +1,92 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/layout/Header.astro';
-import Footer from '../../components/layout/Footer.astro';
+import ServiceDetailPage from '../../components/sections/ServiceDetailPage.astro';
 ---
 
-<BaseLayout
-  title="UI/UX Design — Zimnovate"
-  description="Crafting intuitive, human-centered digital experiences that balance strategic business objectives with user needs. We build interfaces that are as attractive as they are impactful."
-  keywords="UI/UX design, user experience design, user interface design, wireframing, prototyping, user research, interaction design, design systems, Zimbabwe UX design, Figma, Adobe XD"
->
-  <Header />
-  <main class="pt-20">
-    <!-- Hero Section -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] h-[60vh] flex flex-col items-center justify-center text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edeeef] border border-[#E5E7EB] mb-8">
-        <svg class="w-4 h-4 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-        </svg>
-        <span class="text-sm leading-4 tracking-wider font-semibold text-[#424654] uppercase">Our Services</span>
-      </div>
-      <h1 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold text-[#002B5B] mb-6 max-w-4xl">
-        Crafting <span class="text-[#fdc003]">Intuitive</span><br class="hidden md:block"/>
-        UI/UX Design
-      </h1>
-      <p class="text-lg leading-7 text-[#424654] max-w-2xl mb-12">
-        We design human-centered digital experiences that balance strategic business objectives with user needs. Our interfaces are as attractive as they are impactful, driving engagement and conversion.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a
-          href="#capabilities"
-          class="bg-[#0044ae] hover:bg-[#002B5B] text-white text-sm leading-4 tracking-wider font-semibold px-8 py-4 rounded-xl transition-colors shadow-lg flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
-        >
-          Explore Capabilities
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </a>
-        <a
-          href="/contact/"
-          class="bg-transparent hover:bg-[#dae2ff] text-[#0044ae] text-sm leading-4 tracking-wider font-semibold px-8 py-4 border-2 border-[#0044ae] rounded-xl transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
-        >
-          Book a Discovery Call
-        </a>
-      </div>
-    </section>
-
-    <!-- Our Capabilities Section -->
-    <section class="py-24 max-w-[1440px] mx-auto px-4 lg:px-[120px]" id="capabilities">
-      <header class="text-center mb-16">
-        <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4">
-          Our Capabilities
-        </h2>
-        <p class="text-base leading-6 text-[#424654] max-w-xl mx-auto">
-          Comprehensive design services from research to final implementation.
-        </p>
-      </header>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Capability 1: User Research -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">User Research</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            Deep qualitative and quantitative analysis to uncover actionable insights, defining the true needs of your target audience before a single pixel is drawn.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>User Interviews &amp; Surveys</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Usability Testing</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Behavioral Analytics</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Capability 2: Wireframing -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">Wireframing</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            Structural blueprints that establish hierarchy, flow, and functional requirements, ensuring a solid foundation before visual design begins.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Low &amp; High Fidelity Wireframes</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Information Architecture</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>User Flow Mapping</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Capability 3: Prototyping -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">Prototyping</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            Interactive, high-fidelity mockups that demonstrate real user flows and establish validation prior to development handoff.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Clickable Prototypes</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Responsive Design Mockups</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Micro-interactions</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Design Tools & Stack -->
-    <section class="bg-[#f3f4f5] py-24 border-y border-[#E5E7EB]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <header class="text-center mb-16">
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4">
-            Professional Design Stack
-          </h2>
-          <p class="text-base leading-6 text-[#424654] max-w-xl mx-auto">
-            Industry-leading tools for collaboration, precision, and scalable design systems.
-          </p>
-        </header>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <!-- Tool 1: Figma -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15.5 11.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M8.5 15.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M8.5 7.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M8.5 19.5A3.5 3.5 0 0 1 5 16v3.5a3.5 3.5 0 0 0 3.5 3.5z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">Figma</h3>
-          </article>
-
-          <!-- Tool 2: Adobe XD -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4.25,2A2.25,2.25 0 0,0 2,4.25V19.75A2.25,2.25 0 0,0 4.25,22H19.75A2.25,2.25 0 0,0 22,19.75V4.25A2.25,2.25 0 0,0 19.75,2H4.25M6.8,6.2H9.5L11.76,10.24L14,6.2H16.7L13.13,12L17,17.8H14.3L11.76,13.43L9.24,17.8H6.5L10.37,12L6.8,6.2Z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">Adobe XD</h3>
-          </article>
-
-          <!-- Tool 3: Sketch -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.5 2L2 7.5L7.5 13L13 7.5L7.5 2M12 7.5L7.5 12L12 16.5L16.5 12L12 7.5M16.5 12L12 16.5L16.5 21L21 16.5L16.5 12Z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">Sketch</h3>
-          </article>
-
-          <!-- Tool 4: Adobe Creative Cloud -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6Z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">Adobe CC</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Case Study Highlight -->
-    <section class="py-24 max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-      <div class="bg-gradient-to-br from-[#f8f9fa] to-[#edeeef] border border-[#E5E7EB] rounded-2xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <div class="inline-block px-3 py-1 rounded-full bg-[#0044ae]/10 border border-[#0044ae]/20 text-xs leading-4 tracking-wider font-semibold text-[#0044ae] uppercase mb-6">
-            Case Study Spotlight
-          </div>
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4">
-            Fintech Dashboard Overhaul
-          </h2>
-          <p class="text-base leading-6 text-[#424654] mb-6">
-            Redesigning complex financial dashboards to display high-fidelity data while maintaining accessibility, improving user task completion rates by 48%.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] mb-8">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>User-centric information hierarchy</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Data visualization best practices</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Responsive across devices</span>
-            </li>
-          </ul>
-          <a
-            href="/contact/"
-            class="inline-flex items-center gap-2 text-[#0044ae] font-semibold text-sm leading-4 tracking-wider hover:underline focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2 rounded"
-          >
-            Read Case Study
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-        <figure class="relative h-80 md:h-96 rounded-xl overflow-hidden border border-[#E5E7EB] shadow-lg">
-          <img
-            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&auto=format&q=80"
-            srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=450&fit=crop&auto=format&q=80 600w,
-                    https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&auto=format&q=80 800w"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            alt="Modern fintech dashboard displaying financial analytics and data visualizations with clean UI design"
-            class="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-            width="800"
-            height="600"
-          />
-        </figure>
-      </div>
-    </section>
-
-    <!-- Design Process -->
-    <section class="bg-[#002B5B] text-white py-24">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <header class="text-center mb-16">
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold mb-4">
-            Our Design Process
-          </h2>
-          <p class="text-lg leading-7 text-white/90 max-w-2xl mx-auto">
-            A structured, iterative approach that ensures every design decision is backed by research and validated through testing.
-          </p>
-        </header>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <!-- Step 1 -->
-          <article class="bg-white/5 border border-white/10 rounded-xl p-6 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-full bg-[#fdc003] flex items-center justify-center text-[#002B5B] font-bold text-lg mb-4">
-              1
-            </div>
-            <h3 class="text-xl leading-7 font-semibold mb-3">Discover</h3>
-            <p class="text-sm leading-5 text-white/80">
-              Stakeholder interviews, competitive analysis, and user research to define project scope and success metrics.
-            </p>
-          </article>
-
-          <!-- Step 2 -->
-          <article class="bg-white/5 border border-white/10 rounded-xl p-6 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-full bg-[#fdc003] flex items-center justify-center text-[#002B5B] font-bold text-lg mb-4">
-              2
-            </div>
-            <h3 class="text-xl leading-7 font-semibold mb-3">Define</h3>
-            <p class="text-sm leading-5 text-white/80">
-              Synthesize insights into user personas, journey maps, and clearly articulated design requirements.
-            </p>
-          </article>
-
-          <!-- Step 3 -->
-          <article class="bg-white/5 border border-white/10 rounded-xl p-6 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-full bg-[#fdc003] flex items-center justify-center text-[#002B5B] font-bold text-lg mb-4">
-              3
-            </div>
-            <h3 class="text-xl leading-7 font-semibold mb-3">Design</h3>
-            <p class="text-sm leading-5 text-white/80">
-              Iterative wireframing, visual design, and prototyping with continuous stakeholder feedback loops.
-            </p>
-          </article>
-
-          <!-- Step 4 -->
-          <article class="bg-white/5 border border-white/10 rounded-xl p-6 backdrop-blur-sm">
-            <div class="w-10 h-10 rounded-full bg-[#fdc003] flex items-center justify-center text-[#002B5B] font-bold text-lg mb-4">
-              4
-            </div>
-            <h3 class="text-xl leading-7 font-semibold mb-3">Deliver</h3>
-            <p class="text-sm leading-5 text-white/80">
-              Developer handoff with design specifications, style guides, and ongoing support during implementation.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Design System Benefits -->
-    <section class="py-24 max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <figure class="relative h-96 rounded-xl overflow-hidden border border-[#E5E7EB] order-2 md:order-1">
-          <img
-            src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop&auto=format&q=80"
-            srcset="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=450&fit=crop&auto=format&q=80 600w,
-                    https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop&auto=format&q=80 800w"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            alt="Design system components and UI kit showing consistent typography, colors, and interface elements"
-            class="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-            width="800"
-            height="600"
-          />
-        </figure>
-        <div class="order-1 md:order-2">
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-6">
-            Scalable Design Systems
-          </h2>
-          <p class="text-lg leading-7 text-[#424654] mb-8">
-            We build comprehensive design systems that ensure consistency, accelerate development, and maintain brand integrity across all digital touchpoints.
-          </p>
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-full bg-[#0044ae]/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-[#002B5B] mb-1">Component Libraries</h3>
-                <p class="text-sm leading-5 text-[#424654]">Reusable UI components with comprehensive documentation.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-full bg-[#0044ae]/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-[#002B5B] mb-1">Style Guidelines</h3>
-                <p class="text-sm leading-5 text-[#424654]">Brand-aligned typography, color systems, and spacing rules.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-full bg-[#0044ae]/10 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-semibold text-[#002B5B] mb-1">Accessibility Standards</h3>
-                <p class="text-sm leading-5 text-[#424654]">WCAG 2.1 AA compliance built into every component.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="py-32 bg-[#f8f9fa] flex flex-col items-center text-center px-4">
-      <div class="w-16 h-16 rounded-full bg-[#fdc003]/20 flex items-center justify-center mb-8">
-        <svg class="w-8 h-8 text-[#fdc003]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-        </svg>
-      </div>
-      <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-6">
-        Ready to Elevate Your Product?
-      </h2>
-      <p class="text-lg leading-7 text-[#424654] max-w-2xl mb-10">
-        Let's discuss how our strategic design approach can solve your complex challenges.
-      </p>
-      <a
-        href="/contact/"
-        class="bg-[#002B5B] hover:bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-10 py-5 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#002B5B] focus:ring-offset-2"
-      >
-        Book a Discovery Call
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </section>
-  </main>
-  <Footer />
-</BaseLayout>
-
-<style>
-  .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-  }
-</style>
+<ServiceDetailPage
+  title="UI/UX Design | Mobile-First Interfaces & Prototypes | Zimnovate"
+  description="Human-centered UI/UX design in Harare, Zimbabwe. We design clear mobile apps, web interfaces, Figma prototypes, and design systems built for real users."
+  keywords="UI/UX design Zimbabwe, UX design Harare, Figma prototypes Zimbabwe, mobile app design Harare, design systems Africa, Zimnovate"
+  eyebrow="ZIMNOVATE / UI/UX DESIGN"
+  headline="Interfaces that make complex products easy to use."
+  intro="From a first mobile app to a multi-screen dashboard, we design clear flows and responsive interfaces tested for real devices and everyday users."
+  primaryCtaLabel="Start a UI/UX Sprint"
+  cardEyebrow="PRODUCT DESIGN"
+  cardTitle="Built for clarity, speed, and developer handoff"
+  cardHighlights={[
+    'User flows and low-friction wireframes before visual polish',
+    'Interactive Figma prototypes you can test on your phone',
+    'Reusable component libraries and spacing tokens',
+    'Accessibility and mobile-first checks baked into every screen',
+  ]}
+  deliverablesHeading="What we deliver in a UI/UX sprint."
+  deliverablesIntro="Every screen is designed around a concrete user goal, with clean specs so engineers can build without guessing."
+  deliverables={[
+    {
+      num: '01',
+      title: 'User Flows & Wireframes',
+      description: 'Map out onboarding, key tasks, and edge cases early so we fix confusion before writing a line of code.',
+      bullets: [
+        'Information architecture and site maps',
+        'End-to-end task and checkout flows',
+        'Rapid wireframes for stakeholder review',
+      ],
+    },
+    {
+      num: '02',
+      title: 'Interface Design & Prototypes',
+      description: 'High-contrast, mobile-first visual interfaces turned into clickable Figma prototypes ready for user feedback.',
+      bullets: [
+        'Desktop and mobile responsive screens',
+        'Clickable Figma prototypes',
+        'Empty, loading, and error states included',
+      ],
+    },
+    {
+      num: '03',
+      title: 'Design Systems',
+      description: 'Consistent buttons, forms, typography, and color tokens so your product stays coherent as new features ship.',
+      bullets: [
+        'Component library with interactive states',
+        'Typography, color, and spacing variables',
+        'Clean handoff notes for developers',
+      ],
+    },
+    {
+      num: '04',
+      title: 'UX Audits & Redesigns',
+      description: 'Spot where users drop off on your current website or app and redesign the highest-impact screens first.',
+      bullets: [
+        'Screen-by-screen friction review',
+        'Mobile usability and tap-target fixes',
+        'Before-and-after conversion improvements',
+      ],
+    },
+  ]}
+  processHeading="How we design digital products."
+  processIntro="Fast feedback loops so your team stays close to every decision from wireframe to developer handoff."
+  processSteps={[
+    {
+      num: '01',
+      title: 'Map the Flow',
+      description: 'Define the core user jobs, remove unnecessary steps, and sketch clean wireframes.',
+    },
+    {
+      num: '02',
+      title: 'Prototype',
+      description: 'Build interactive screens in Figma so you can test the experience on real devices.',
+    },
+    {
+      num: '03',
+      title: 'Systemize',
+      description: 'Turn approved screens into reusable components, states, and responsive breakpoints.',
+    },
+    {
+      num: '04',
+      title: 'Hand Off',
+      description: 'Deliver organized Figma specs and collaborate with developers through launch.',
+    },
+  ]}
+  projectSlugs={['arcway', 'hustlr']}
+  ctaHeadline="Need a cleaner product experience?"
+  ctaCopy="Share your idea or current screens and we will map out the quickest path to a better interface."
+/>
