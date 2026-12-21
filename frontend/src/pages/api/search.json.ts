@@ -74,6 +74,41 @@ export const GET: APIRoute = async () => {
       url: '/seo-zimbabwe/',
       category: 'Services',
       keywords: 'seo search engine optimization google local rank Harare Zimbabwe marketing ranking optimization'
+    },
+    {
+      title: 'Graphic Design',
+      description: 'Campaign creative, social media graphics, pitch decks, and print-ready layouts for startups and brands.',
+      url: '/services/graphic-design/',
+      category: 'Services',
+      keywords: 'graphic design social media campaigns print brochures pitch decks Harare Zimbabwe'
+    },
+    {
+      title: 'Branding Design',
+      description: 'Brand positioning, logos, visual identity systems, and practical brand guidelines.',
+      url: '/services/branding/',
+      category: 'Services',
+      keywords: 'branding logo design visual identity brand guidelines Harare Zimbabwe'
+    },
+    {
+      title: 'Web Development',
+      description: 'Fast, responsive websites and custom web applications engineered for Zimbabwean mobile networks.',
+      url: '/services/web-development/',
+      category: 'Services',
+      keywords: 'web development website developers astro react nextjs Harare Zimbabwe'
+    },
+    {
+      title: 'UI/UX Design',
+      description: 'Mobile-first interfaces, user flows, Figma prototypes, and reusable design systems.',
+      url: '/services/ui-ux-design/',
+      category: 'Services',
+      keywords: 'ui ux design product design figma prototypes dashboards mobile apps'
+    },
+    {
+      title: 'Digital Marketing & SEO',
+      description: 'Technical SEO, local Harare and Zimbabwe search strategy, and conversion optimization.',
+      url: '/services/digital-marketing/',
+      category: 'Services',
+      keywords: 'digital marketing seo local search google business profile leads Zimbabwe'
     }
   ];
 
