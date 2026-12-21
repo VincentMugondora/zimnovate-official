@@ -1,273 +1,92 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/layout/Header.astro';
-import Footer from '../../components/layout/Footer.astro';
+import ServiceDetailPage from '../../components/sections/ServiceDetailPage.astro';
 ---
 
-<BaseLayout
-  title="Web Development — Zimnovate"
-  description="We build robust, scalable, and lightning-fast digital platforms. From custom web applications to high-conversion e-commerce ecosystems, our corporate minimalism approach ensures clarity and technical precision."
-  keywords="web development, custom web apps, e-commerce solutions, API integration, progressive web apps, Zimbabwe web development, React, Next.js, AWS, Azure"
->
-  <Header />
-  <main class="pt-20">
-    <!-- Hero Section -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] h-[60vh] flex flex-col items-center justify-center text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edeeef] border border-[#E5E7EB] mb-8">
-        <svg class="w-4 h-4 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
-        </svg>
-        <span class="text-sm leading-4 tracking-wider font-semibold text-[#424654] uppercase">Our Services</span>
-      </div>
-      <h1 class="text-[28px] md:text-[48px] leading-9 md:leading-14 tracking-[-0.02em] font-bold text-[#002B5B] mb-6 max-w-4xl">
-        Engineering <span class="text-[#fdc003]">High-Performance</span><br class="hidden md:block"/>
-        Web Development
-      </h1>
-      <p class="text-lg leading-7 text-[#424654] max-w-2xl mb-12">
-        We build robust, scalable, and lightning-fast digital platforms. From complex custom web applications to high-conversion e-commerce ecosystems, our corporate minimalism approach ensures clarity and technical precision.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a
-          href="#services"
-          class="bg-[#0044ae] hover:bg-[#002B5B] text-white text-sm leading-4 tracking-wider font-semibold px-8 py-4 rounded-xl transition-colors shadow-lg flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
-        >
-          Explore Capabilities
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </a>
-        <a
-          href="/contact/"
-          class="bg-transparent hover:bg-[#dae2ff] text-[#0044ae] text-sm leading-4 tracking-wider font-semibold px-8 py-4 border-2 border-[#0044ae] rounded-xl transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#0044ae] focus:ring-offset-2"
-        >
-          Get a Free Audit
-        </a>
-      </div>
-    </section>
-
-    <!-- Tech Stack Bento Grid -->
-    <section class="bg-[#f3f4f5] py-24 border-y border-[#E5E7EB]">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <header class="text-center mb-16">
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-4">
-            Enterprise Tech Stack
-          </h2>
-          <p class="text-base leading-6 text-[#424654] max-w-xl mx-auto">
-            Modern architectures designed for security, scalability, and seamless integration.
-          </p>
-        </header>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <!-- Tech Item -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">RESTful &amp; GraphQL</h3>
-          </article>
-
-          <!-- Tech Item -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4zM4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4zm0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">PostgreSQL &amp; NoSQL</h3>
-          </article>
-
-          <!-- Tech Item -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3s-1.34 3-3 3H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71C7.37 7.69 9.48 6 12 6v2c-1.82 0-3.41 1.03-4.19 2.54l-.29.63h-.52c-1.1 0-2 .9-2 2s.9 2 2 2h13c.55 0 1-.45 1-1s-.45-1-1-1h-2.5v-.5c0-2.37-1.64-4.35-3.85-4.88z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">AWS &amp; Azure</h3>
-          </article>
-
-          <!-- Tech Item -->
-          <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col items-center justify-center text-center hover-lift">
-            <svg class="w-10 h-10 text-[#0044ae] mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
-            </svg>
-            <h3 class="text-sm leading-4 tracking-wider font-semibold text-[#002B5B] uppercase">React &amp; Next.js</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Breakdown -->
-    <section class="py-24 max-w-[1440px] mx-auto px-4 lg:px-[120px]" id="services">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Service 1: Custom Web Apps -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">Custom Web Apps</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            Bespoke application development tailored to your specific operational workflows. We build internal tools and customer-facing portals that drive efficiency.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Single Page Applications</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Progressive Web Apps</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Legacy System Modernization</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Service 2: E-Commerce Solutions -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">E-Commerce Solutions</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            High-conversion, scalable storefronts engineered for performance. We handle complex product catalogs, secure payment gateways, and inventory integrations.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Headless Commerce</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Custom Checkout Flows</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>ERP/CRM Integration</span>
-            </li>
-          </ul>
-        </article>
-
-        <!-- Service 3: API Integration -->
-        <article class="bg-white border border-[#E5E7EB] rounded-xl p-8 hover-lift flex flex-col">
-          <div class="w-12 h-12 rounded-full bg-[#0044ae]/10 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-[#0044ae]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-            </svg>
-          </div>
-          <h3 class="text-2xl leading-8 font-semibold text-[#002B5B] mb-3">API Integration</h3>
-          <p class="text-base leading-6 text-[#424654] mb-6 flex-grow">
-            Seamlessly connect your digital ecosystem. We design secure, scalable APIs and integrate third-party services to ensure data flows flawlessly across your organization.
-          </p>
-          <ul class="space-y-3 text-sm leading-5 text-[#424654] border-t border-[#E5E7EB] pt-6">
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Custom API Development</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Microservices Architecture</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#0044ae] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
-              <span>Secure Data Pipelines</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Performance First Block -->
-    <section class="bg-[#002B5B] text-white py-24">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold mb-6">
-            Performance First Approach
-          </h2>
-          <p class="text-lg leading-7 text-white/90 mb-8">
-            In the enterprise sector, milliseconds matter. Our development process prioritizes speed, accessibility, and SEO from day one. We employ rigorous testing and optimization techniques to ensure your platform performs flawlessly under heavy load.
-          </p>
-          <div class="grid grid-cols-2 gap-6 border-t border-white/20 pt-8">
-            <div>
-              <div class="text-[32px] md:text-[40px] leading-tight font-bold text-[#fdc003] mb-2">99.9%</div>
-              <div class="text-sm leading-5 text-white/80">Uptime SLA Guaranteed</div>
-            </div>
-            <div>
-              <div class="text-[32px] md:text-[40px] leading-tight font-bold text-[#fdc003] mb-2">&lt;1s</div>
-              <div class="text-sm leading-5 text-white/80">Core Web Vitals Load Time</div>
-            </div>
-          </div>
-        </div>
-        <figure class="relative h-96 rounded-xl overflow-hidden border border-white/20">
-          <img
-            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop&auto=format&q=80"
-            srcset="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=450&fit=crop&auto=format&q=80 600w,
-                    https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop&auto=format&q=80 800w"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            alt="Developer workspace with code editor displaying high-performance web application architecture"
-            class="w-full h-full object-cover opacity-80"
-            loading="lazy"
-            decoding="async"
-            width="800"
-            height="600"
-          />
-        </figure>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="py-32 bg-[#f8f9fa] flex flex-col items-center text-center px-4">
-      <div class="w-16 h-16 rounded-full bg-[#fdc003]/20 flex items-center justify-center mb-8">
-        <svg class="w-8 h-8 text-[#fdc003]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
-        </svg>
-      </div>
-      <h2 class="text-[28px] md:text-[32px] leading-9 md:leading-10 font-bold text-[#002B5B] mb-6">
-        Ready to Optimize Your Digital Core?
-      </h2>
-      <p class="text-lg leading-7 text-[#424654] max-w-2xl mb-10">
-        Let our technical experts evaluate your current architecture and propose a high-performance roadmap.
-      </p>
-      <a
-        href="/contact/"
-        class="bg-[#002B5B] hover:bg-[#0044ae] text-white text-sm leading-4 tracking-wider font-semibold px-10 py-5 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#002B5B] focus:ring-offset-2"
-      >
-        Get a Free Audit
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </section>
-  </main>
-  <Footer />
-</BaseLayout>
-
-<style>
-  .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
-  }
-</style>
+<ServiceDetailPage
+  title="Web Development | Fast Websites & Web Apps in Zimbabwe | Zimnovate"
+  description="Custom web development in Harare, Zimbabwe. Zimnovate builds fast, SEO-ready websites, web applications, and WhatsApp-first booking platforms."
+  keywords="web development Zimbabwe, website developers Harare, Astro web development, Next.js React Zimbabwe, custom web apps Harare, Zimnovate"
+  eyebrow="ZIMNOVATE / WEB DEVELOPMENT"
+  headline="Fast, reliable websites and web apps built to launch."
+  intro="We engineer lightweight websites and custom web applications tuned for real mobile networks, clean SEO, and smooth day-to-day updates."
+  primaryCtaLabel="Start a Web Project"
+  cardEyebrow="ENGINEERING"
+  cardTitle="Modern web builds without template bloat"
+  cardHighlights={[
+    'Fast static and full-stack builds with Astro, React, and Next.js',
+    'Mobile-first layouts tuned for Zimbabwe 3G and 4G networks',
+    'Clean technical SEO, sitemaps, and structured JSON-LD data',
+    'WhatsApp lead capture, forms, CMS, and API integrations',
+  ]}
+  deliverablesHeading="What we build and ship."
+  deliverablesIntro="Clean, maintainable codebases deployed to fast global edge networks with full ownership handed over to your team."
+  deliverables={[
+    {
+      num: '01',
+      title: 'Marketing & Company Websites',
+      description: 'Crisp, fast websites that explain your offer clearly, rank on Google Zimbabwe, and turn visitors into WhatsApp or email inquiries.',
+      bullets: [
+        'Sub-2-second mobile load performance',
+        'Local SEO and Google Search Console setup',
+        'Direct WhatsApp and contact form routing',
+      ],
+    },
+    {
+      num: '02',
+      title: 'Custom Web Applications',
+      description: 'Portals, booking systems, event registration apps, and internal dashboards tailored to how your team actually operates.',
+      bullets: [
+        'TypeScript, React, Next.js, or Astro frontends',
+        'Database, auth, and REST API integration',
+        'Offline-resilient flows where needed',
+      ],
+    },
+    {
+      num: '03',
+      title: 'CMS & Content Workflows',
+      description: 'Easy-to-update blogs, case studies, and service pages so your team can publish updates without waiting on a developer.',
+      bullets: [
+        'Markdown collections or headless CMS (Directus)',
+        'Structured schemas and image optimization',
+        'Clear editor handoff and walkthrough',
+      ],
+    },
+    {
+      num: '04',
+      title: 'Deployment & Ongoing Support',
+      description: 'End-to-end launch on Vercel, Cloudflare, or Render with .co.zw domain setup, SSL, analytics, and post-launch maintenance.',
+      bullets: [
+        'Custom .co.zw / .com DNS and HTTPS setup',
+        'Automated Git preview and production deploys',
+        'Performance checks and iterative updates',
+      ],
+    },
+  ]}
+  processHeading="How we take code to production."
+  processIntro="Transparent milestones, live preview URLs, and thorough cross-device testing before anything goes public."
+  processSteps={[
+    {
+      num: '01',
+      title: 'Scope & Stack',
+      description: 'Pick the simplest, fastest architecture for your goals, budget, and maintenance needs.',
+    },
+    {
+      num: '02',
+      title: 'Build in Sprints',
+      description: 'Ship working pages to a live preview link every week so you can test on your own phone.',
+    },
+    {
+      num: '03',
+      title: 'QA & SEO Check',
+      description: 'Verify mobile responsiveness, page speed, forms, metadata, and clean sitemaps.',
+    },
+    {
+      num: '04',
+      title: 'Launch & Support',
+      description: 'Connect your domain, submit to Google and Bing, and stay on hand for updates.',
+    },
+  ]}
+  projectSlugs={['mugo-plumbing', 'complyzim']}
+  ctaHeadline="Ready to build something fast?"
+  ctaCopy="Tell us what you want to launch and we will put together a clear technical plan and quote."
+/>
