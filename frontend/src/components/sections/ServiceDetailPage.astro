@@ -97,52 +97,52 @@ const selectedProjects =
   <Header />
   <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
     <!-- Top Breadcrumb + Split Hero + Highlights Strip -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-[30px] pb-[65px]">
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-6 pb-12">
       <!-- Service Breadcrumb with bottom divider -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-[18px] border-b border-[#E2E8F0] mb-[24px]">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-3.5 border-b border-[#E2E8F0] mb-5">
         <a
           href="/services/"
-          class="inline-flex items-center gap-2 font-mono text-[13px] font-medium uppercase tracking-[1.5px] text-[#64748B] hover:text-[#1D3EE6] transition-colors"
+          class="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#64748B] hover:text-[#1D3EE6] transition-colors"
         >
           <span aria-hidden="true">&larr;</span>
           <span>All Services</span>
         </a>
-        <span class="font-mono text-[13px] font-medium uppercase tracking-[1.5px] text-[#1D3EE6]">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6]">
           {eyebrow}
         </span>
       </div>
 
       <!-- Campaign-led Split Hero Banner -->
-      <div class="rounded-[18px] overflow-hidden bg-[#162EAB] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div class="rounded-[16px] overflow-hidden bg-[#162EAB] grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <!-- Left Royal Blue Copy Panel -->
-        <div class="lg:col-span-6 px-7 py-10 md:pl-[41px] md:pr-[32px] md:py-[42px] flex flex-col justify-center gap-[18px] text-white">
-          <div class="inline-flex self-start border border-white/35 rounded-[5px] px-[12px] py-[6px]">
-            <span class="font-mono text-[13px] font-medium uppercase tracking-[1.5px] text-[#FDE047] leading-[19px]">
+        <div class="lg:col-span-6 px-7 py-8 md:px-9 md:py-10 flex flex-col justify-center gap-3.5 text-white">
+          <div class="inline-flex self-start border border-white/35 rounded-[4px] px-2.5 py-1">
+            <span class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#FDE047] leading-none">
               {cardEyebrow}
             </span>
           </div>
 
-          <h1 class="font-['Space_Grotesk'] text-[36px] md:text-[47px] font-bold leading-[1.06] tracking-[-2px] text-white">
+          <h1 class="font-['Space_Grotesk'] text-[30px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
             {headline}{' '}
             <span class="text-[#FDE047]">{headlineAccent}</span>
           </h1>
 
-          <div class="flex flex-col gap-[20px]">
-            <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[26px] text-[#E9EBFD] max-w-[495px]">
+          <div class="flex flex-col gap-4">
+            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#E9EBFD] max-w-[440px]">
               {intro}
             </p>
 
-            <div class="flex flex-wrap items-center gap-[12px]">
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href="/contact/"
-                class="inline-flex items-center gap-2 px-[20px] py-[15px] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[15px] font-semibold leading-[21px] rounded-[8px] transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[13px] font-semibold rounded-[6px] transition-colors"
               >
                 <span>{primaryCtaLabel}</span>
                 <span aria-hidden="true">&#8599;</span>
               </a>
               <a
                 href="#deliverables"
-                class="inline-flex items-center justify-center px-[20px] py-[15px] bg-transparent border border-white/65 hover:border-white text-white font-['Inter'] text-[15px] font-semibold leading-[21px] rounded-[8px] transition-colors"
+                class="inline-flex items-center justify-center px-4 py-2.5 bg-transparent border border-white/60 hover:border-white text-white font-['Inter'] text-[13px] font-semibold rounded-[6px] transition-colors"
               >
                 See Deliverables
               </a>
@@ -153,7 +153,7 @@ const selectedProjects =
         <!-- Right Campaign Artwork + Caption -->
         <div class="lg:col-span-6 flex flex-col bg-[#F5F0E6]">
           {heroImage ? (
-            <div class="relative flex-1 min-h-[320px] lg:min-h-[446px] overflow-hidden bg-[#F5F0E6]">
+            <div class="relative flex-1 min-h-[260px] lg:min-h-[340px] max-h-[370px] overflow-hidden bg-[#F5F0E6]">
               <img
                 src={heroImage}
                 alt={heroImageAlt || `${eyebrow} campaign artwork`}
@@ -163,7 +163,7 @@ const selectedProjects =
               />
             </div>
           ) : (
-            <div class="relative flex-1 min-h-[320px] lg:min-h-[446px] overflow-hidden bg-[#F5F0E6] flex items-center justify-center p-6 md:p-8">
+            <div class="relative flex-1 min-h-[260px] lg:min-h-[340px] max-h-[370px] overflow-hidden bg-[#F5F0E6] flex items-center justify-center p-5 md:p-6">
               <div
                 class="absolute inset-0 opacity-30 pointer-events-none"
                 style="background-image: radial-gradient(#94A3B8 0.75px, transparent 0.75px); background-size: 18px 18px;"
@@ -319,8 +319,8 @@ const selectedProjects =
             </div>
           )}
 
-          <div class="bg-[#F5F0E6] px-[17px] py-[9px]">
-            <p class="font-mono text-[11px] font-medium uppercase tracking-[1.1px] text-[#0F172A]">
+          <div class="bg-[#F5F0E6] px-4 py-2">
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[1.1px] text-[#0F172A]">
               {heroCaption}
             </p>
           </div>
@@ -328,21 +328,21 @@ const selectedProjects =
       </div>
 
       <!-- Campaign Coverage Index (Periwinkle Highlights Strip) -->
-      <div class="mt-[14px] rounded-[15px] bg-[#D7E3F3] px-[24px] py-[24px] md:px-[30px] md:py-[25px] grid grid-cols-1 lg:grid-cols-12 gap-[24px] lg:gap-[34px] items-start">
+      <div class="mt-3 rounded-[14px] bg-[#D7E3F3] px-6 py-5 md:px-7 md:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
         <div class="lg:col-span-4">
-          <h2 class="font-['Space_Grotesk'] text-[24px] md:text-[27px] font-bold leading-[29px] tracking-[-0.65px] text-[#0F172A]">
+          <h2 class="font-['Space_Grotesk'] text-[19px] md:text-[21px] font-bold leading-[1.22] tracking-[-0.02em] text-[#0F172A]">
             {cardTitle}
           </h2>
         </div>
-        <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-[24px] gap-y-[13px]">
+        <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
           {cardHighlights.map((item, idx) => (
-            <li class="flex flex-col gap-[7px] pb-[4px]">
+            <li class="flex flex-col gap-1.5 pb-0.5">
               <div class="h-px w-full bg-[#1D3EE629]" aria-hidden="true"></div>
-              <div class="flex items-start gap-[11px] leading-[22px]">
-                <span class="font-mono text-[12px] font-medium text-[#1D3EE6] shrink-0">
+              <div class="flex items-start gap-2.5 leading-[1.45]">
+                <span class="font-mono text-[11px] font-medium text-[#1D3EE6] shrink-0 mt-0.5">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span class="font-['Inter'] text-[15px] text-[#0F172A]">
+                <span class="font-['Inter'] text-[13px] text-[#0F172A]">
                   {item}
                 </span>
               </div>
@@ -353,52 +353,52 @@ const selectedProjects =
     </section>
 
     <!-- 01 / WHAT YOU GET (Warm Cream Band) -->
-    <section id="deliverables" class="bg-[#F5F0E6] pt-[65px] pb-[70px]">
+    <section id="deliverables" class="bg-[#F5F0E6] py-14 lg:py-16">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="mb-[28px]">
-          <p class="font-mono text-[13px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-[15px]">
+        <div class="mb-7">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-2.5">
             01 / WHAT YOU GET
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-[68px] items-end">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
             <div class="lg:col-span-7">
-              <h2 class="font-['Space_Grotesk'] text-[34px] md:text-[47px] font-bold leading-[1.04] tracking-[-2px] text-[#0F172A]">
+              <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
                 {deliverablesHeading}
               </h2>
             </div>
             <div class="lg:col-span-5">
-              <p class="font-['Inter'] text-[16px] md:text-[18px] leading-[28px] text-[#64748B]">
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#64748B]">
                 {deliverablesIntro}
               </p>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-[16px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {deliverables.map((item) => (
-            <article class="bg-white border border-[#E2E8F0] rounded-[12px] px-[24px] pt-[21px] pb-[23px] flex flex-col gap-[13px]">
+            <article class="bg-white border border-[#E2E8F0] rounded-[12px] p-6 flex flex-col gap-3">
               <div class="flex items-center justify-between font-mono">
-                <span class="text-[24px] font-medium leading-[28px] tracking-[1.4px] text-[#1D3EE6]">
+                <span class="text-[18px] font-medium leading-none tracking-[1.2px] text-[#1D3EE6]">
                   {item.num}
                 </span>
-                <span class="text-[10px] font-medium leading-[16px] tracking-[1px] uppercase text-[#64748B]">
+                <span class="text-[10px] font-medium leading-none tracking-[1px] uppercase text-[#64748B]">
                   DELIVERABLE
                 </span>
               </div>
 
-              <div class="flex flex-col gap-[7px]">
-                <h3 class="font-['Space_Grotesk'] text-[24px] md:text-[27px] font-bold leading-[32px] tracking-[-0.7px] text-[#0F172A]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p class="font-['Inter'] text-[15px] md:text-[16px] leading-[25px] text-[#64748B]">
+                <p class="font-['Inter'] text-[13.5px] md:text-[14px] leading-[1.55] text-[#64748B]">
                   {item.description}
                 </p>
               </div>
 
               <div class="h-px w-full bg-[#E2E8F0]" aria-hidden="true"></div>
 
-              <ul class="flex flex-col gap-[8px] font-['Inter'] text-[15px] leading-[22px] text-[#0F172A]">
+              <ul class="flex flex-col gap-1.5 font-['Inter'] text-[13.5px] leading-[1.5] text-[#0F172A]">
                 {item.bullets.map((b) => (
-                  <li class="flex items-start gap-[10px]">
+                  <li class="flex items-start gap-2">
                     <span class="text-[#1D3EE6] shrink-0" aria-hidden="true">&#10003;</span>
                     <span>{b}</span>
                   </li>
@@ -411,33 +411,33 @@ const selectedProjects =
     </section>
 
     <!-- 02 / PROCESS (Soft Periwinkle Band) -->
-    <section class="bg-[#D7E3F3] pt-[57px] pb-[63px]">
+    <section class="bg-[#D7E3F3] py-12 lg:py-14">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="mb-[25px]">
-          <p class="font-mono text-[13px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-[9px]">
+        <div class="mb-6">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-2">
             02 / PROCESS
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-end">
             <div class="lg:col-span-7">
-              <h2 class="font-['Space_Grotesk'] text-[34px] md:text-[46px] font-bold leading-[1.08] tracking-[-1.8px] text-[#0F172A]">
+              <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
                 {processHeading}
               </h2>
             </div>
             <div class="lg:col-span-5">
-              <p class="font-['Inter'] text-[16px] md:text-[18px] leading-[28px] text-[#374151]">
+              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#374151]">
                 {processIntro}
               </p>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[22px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {processSteps.map((step, idx) => (
-            <div class="flex flex-col gap-[12px] pt-[15px]">
+            <div class="flex flex-col gap-2.5 pt-3">
               <div class="h-px w-full bg-[#1D3EE629]" aria-hidden="true"></div>
-              <div class="flex items-center gap-[12px]">
+              <div class="flex items-center gap-2.5">
                 <span
-                  class={`px-[8px] py-[6px] rounded-[5px] font-mono text-[12px] font-medium leading-[18px] shrink-0 ${
+                  class={`px-2 py-1 rounded-[4px] font-mono text-[11px] font-medium leading-none shrink-0 ${
                     idx === processSteps.length - 1
                       ? 'bg-[#FDE047] text-[#0F172A]'
                       : 'bg-[#1D3EE6] text-white'
@@ -445,11 +445,11 @@ const selectedProjects =
                 >
                   {step.num}
                 </span>
-                <h3 class="font-['Space_Grotesk'] text-[21px] md:text-[23px] font-bold leading-[29px] tracking-[-0.4px] text-[#0F172A]">
+                <h3 class="font-['Space_Grotesk'] text-[17px] md:text-[18px] font-bold leading-snug tracking-[-0.01em] text-[#0F172A]">
                   {step.title}
                 </h3>
               </div>
-              <p class="font-['Inter'] text-[15px] leading-[24px] text-[#374151]">
+              <p class="font-['Inter'] text-[13.5px] leading-[1.55] text-[#374151]">
                 {step.description}
               </p>
             </div>
@@ -459,30 +459,30 @@ const selectedProjects =
     </section>
 
     <!-- 03 / RELATED WORK (Alternating Horizontal Case Study Cards) -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-[64px]">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-[26px] gap-4">
-        <div class="flex flex-col gap-[10px]">
-          <p class="font-mono text-[13px] font-medium uppercase tracking-[1.25px] text-[#1D3EE6]">
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-14 lg:py-16">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
+        <div class="flex flex-col gap-2">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.25px] text-[#1D3EE6]">
             03 / RELATED WORK
           </p>
-          <h2 class="font-['Space_Grotesk'] text-[36px] md:text-[52px] font-bold leading-[1.06] tracking-[-2px] text-[#0F172A]">
+          <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
             See it in practice.
           </h2>
         </div>
         <a
           href="/portfolio/"
-          class="inline-flex items-center gap-2 font-['Inter'] text-[16px] font-semibold leading-[25px] text-[#1D3EE6] hover:text-[#162EAB] transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 font-['Inter'] text-[14px] font-semibold text-[#1D3EE6] hover:text-[#162EAB] transition-colors shrink-0"
         >
           <span>View all case studies</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
 
-      <div class="flex flex-col gap-[18px]">
+      <div class="flex flex-col gap-4">
         {selectedProjects.map((project, idx) => (
           <a
             href={`/portfolio/${getProjectSlug(project)}/`}
-            class="group block bg-white border border-[#E2E8F0] rounded-[15px] overflow-hidden hover:border-[#CBD5E1] hover:shadow-md transition-all duration-300 focus:outline-none"
+            class="group block bg-white border border-[#E2E8F0] rounded-[14px] overflow-hidden hover:border-[#CBD5E1] hover:shadow-md transition-all duration-300 focus:outline-none"
           >
             <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div
@@ -493,7 +493,7 @@ const selectedProjects =
                 <img
                   src={project.data.heroImage}
                   alt={`${project.data.title} preview`}
-                  class="w-full h-[260px] md:h-[360px] lg:h-[405px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  class="w-full h-[220px] md:h-[280px] lg:h-[300px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   loading="lazy"
                   decoding="async"
                   width="1440"
@@ -502,11 +502,11 @@ const selectedProjects =
               </div>
 
               <div
-                class={`lg:col-span-5 px-[28px] py-[30px] md:px-[33px] md:py-[34px] flex flex-col justify-center gap-[15px] ${
+                class={`lg:col-span-5 p-6 md:p-8 flex flex-col justify-center gap-2.5 ${
                   idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2'
                 }`}
               >
-                <div class="flex flex-col gap-[6px] font-mono text-[13px] font-medium uppercase tracking-[1.25px] leading-[19px]">
+                <div class="flex flex-col gap-1 font-mono text-[11px] font-medium uppercase tracking-[1.2px] leading-snug">
                   <span class="text-[#1D3EE6]">
                     PROJECT {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -514,10 +514,10 @@ const selectedProjects =
                     {project.data.category}
                   </span>
                 </div>
-                <h3 class="font-['Space_Grotesk'] text-[28px] md:text-[37px] font-bold leading-[1.06] tracking-[-1.25px] text-[#0F172A] group-hover:text-[#1D3EE6] transition-colors">
+                <h3 class="font-['Space_Grotesk'] text-[22px] md:text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#1D3EE6] transition-colors">
                   {project.data.title}
                 </h3>
-                <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[26px] text-[#64748B]">
+                <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.55] text-[#64748B]">
                   {project.data.subtitle}
                 </p>
               </div>
@@ -528,31 +528,31 @@ const selectedProjects =
     </section>
 
     <!-- 04 / START A PROJECT (Royal Blue CTA Banner) -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-[68px]">
-      <div class="rounded-[15px] bg-[#162EAB] px-7 py-10 md:px-[43px] md:py-[48px] text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[36px] lg:gap-[58px]">
-        <div class="flex flex-col gap-[13px] max-w-[768px]">
-          <p class="font-mono text-[13px] font-medium uppercase tracking-[1.25px] text-[#FDE047]">
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-16">
+      <div class="rounded-[14px] bg-[#162EAB] px-7 py-8 md:px-10 md:py-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-10">
+        <div class="flex flex-col gap-2.5 max-w-[600px]">
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.25px] text-[#FDE047]">
             04 / START A PROJECT
           </p>
-          <h2 class="font-['Space_Grotesk'] text-[34px] md:text-[53px] font-bold leading-[1.04] tracking-[-1.6px] text-white">
+          <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
             {ctaHeadline}
           </h2>
-          <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[27px] text-[#E9EBFD]">
+          <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#E9EBFD]">
             {ctaCopy}
           </p>
         </div>
 
-        <div class="bg-[#F5F0E6] rounded-[10px] px-[18px] py-[17px] w-full sm:w-[288px] flex flex-col items-center gap-[11px] shrink-0">
+        <div class="bg-[#F5F0E6] rounded-[10px] p-3.5 w-full sm:w-[240px] flex flex-col items-center gap-2 shrink-0">
           <a
             href="/contact/"
-            class="w-full inline-flex items-center justify-center gap-2 px-[12px] py-[15px] bg-[#162EAB] hover:bg-[#1D3EE6] text-white font-['Inter'] text-[15px] font-semibold leading-[21px] rounded-[8px] transition-colors"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#162EAB] hover:bg-[#1D3EE6] text-white font-['Inter'] text-[13.5px] font-semibold rounded-[7px] transition-colors"
           >
             <span>Book a Discovery Call</span>
             <span aria-hidden="true">&#8599;</span>
           </a>
           <a
             href="mailto:hello@zimnovate.com"
-            class="font-mono text-[13px] font-medium leading-[20px] text-[#0F172A] hover:text-[#1D3EE6] transition-colors"
+            class="font-mono text-[11.5px] font-medium text-[#0F172A] hover:text-[#1D3EE6] transition-colors"
           >
             hello@zimnovate.com
           </a>
