@@ -59,33 +59,37 @@ const packages = [
   keywords="African website pricing, web design packages, UX design pricing, SEO packages, digital marketing pricing, conversion-focused websites"
 >
   <Header />
-  <main>
+  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
     <!-- Page Header -->
-    <section class="min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-neutral-50 to-white">
-      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-12">
-        <SectionHeading
-          label="Pricing"
-          heading="Transparent Pricing, No Surprises"
-          body="Choose a package that fits your needs and budget. All prices are starting points — we'll customize based on your specific requirements."
-        />
+    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-12 lg:pt-20">
+      <div class="max-w-[660px]">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
+          ZIMNOVATE / PRICING
+        </p>
+        <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
+          Transparent pricing, no surprises.
+        </h1>
+        <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[540px]">
+          Choose a package that fits your stage and budget. Every price below is a starting point tailored around your exact scope.
+        </p>
       </div>
     </section>
 
     <!-- Pricing Cards -->
-    <section class="section-padding bg-white">
+    <section class="pb-24">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {packages.map((pkg) => (
-            <div class={`relative rounded-2xl border-2 p-8 ${pkg.highlighted ? 'border-brand-500 shadow-xl scale-105' : 'border-neutral-200'}`}>
+            <div class={`relative rounded-[16px] border p-8 bg-white flex flex-col ${pkg.highlighted ? 'border-[#1D3EE6] ring-1 ring-[#1D3EE6] shadow-md' : 'border-[#E2E8F0]'}`}>
               {pkg.highlighted && (
-                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                <div class="absolute -top-3.5 left-6 bg-[#1D3EE6] text-white font-mono text-[10px] uppercase tracking-[0.14em] px-3 py-1 rounded-full font-semibold">
                   Most Popular
                 </div>
               )}
 
-              <h3 class="text-2xl font-bold text-neutral-900 mb-2">{pkg.name}</h3>
-              <div class="text-3xl font-bold text-brand-500 mb-4">{pkg.price}</div>
-              <p class="text-neutral-600 mb-6">{pkg.description}</p>
+              <h2 class="font-['Space_Grotesk'] text-[24px] font-bold text-[#0F172A] mb-2">{pkg.name}</h2>
+              <div class="font-['Space_Grotesk'] text-[32px] font-bold text-[#1D3EE6] mb-3">{pkg.price}</div>
+              <p class="font-['Inter'] text-[14px] text-[#64748B] mb-6">{pkg.description}</p>
 
               <ul class="space-y-3 mb-8">
                 {pkg.features.map((feature) => (
