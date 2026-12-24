@@ -20,19 +20,19 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
   keywords="web design Harare, web development Zimbabwe, digital agency Harare, UI/UX design Zimbabwe, branding studio Zimbabwe, software development Harare, Zimnovate"
 >
   <Header />
-  <main id="main-content" class="bg-[#F8F9FA] font-['Inter',sans-serif]">
+  <main id="main-content" class="bg-[#F8F9FA] font-['Inter',sans-serif] overflow-x-clip w-full">
     <!-- Hero Section -->
-    <section class="relative mx-auto w-full max-w-[800px] h-[470px] flex flex-col justify-center gap-5 overflow-visible px-4 md:px-8 xl:px-0 mt-[90px]">
-      <!-- Dynamic Ellipse with Image -->
-      <div id="hero-ellipse" class="absolute top-0 right-[-10%] md:right-0 lg:left-[480px] w-[200px] h-[200px] md:w-[250px] md:h-[250px] bg-[#F8E6FE] rounded-full pointer-events-none lg:z-auto transition-colors duration-700 ease-out flex items-center justify-center">
+    <section class="relative mx-auto w-full max-w-[800px] min-h-0 md:min-h-[470px] flex flex-col justify-center gap-4 md:gap-5 px-4 md:px-8 xl:px-0 pt-8 pb-10 md:py-0 md:mt-[72px]">
+      <!-- Dynamic Ellipse with Image (in-flow on mobile so it never overlaps text, floating on md+) -->
+      <div id="hero-ellipse" class="relative mx-auto mb-2 md:mb-0 md:mx-0 md:absolute md:top-0 md:right-4 lg:right-auto lg:left-[480px] w-[168px] h-[168px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] bg-[#F8E6FE] rounded-full pointer-events-none transition-colors duration-700 ease-out flex items-center justify-center shrink-0">
         <img id="hero-image" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" alt="Zimnovate digital studio team collaborating in Harare" class="w-[65%] h-[65%] object-cover rounded-[12px] shadow-xl transform opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: perspective(600px) rotateY(0deg);" />
       </div>
 
-      <p class="relative z-10 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+      <p class="relative z-10 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
         HARARE, ZIMBABWE &middot; WEB DESIGN &amp; SOFTWARE STUDIO
       </p>
       
-      <h1 class="relative z-10 w-full text-left text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-tight lg:leading-none tracking-tight capitalize">
+      <h1 class="relative z-10 w-full text-left text-[36px] sm:text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-[1.08] lg:leading-none tracking-tight capitalize break-words">
         <span id="hero-text" class="text-[#BB03F9] inline-block transform translate-y-0 opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);">Launch Fast</span><br />
         <span class="text-[#202124]">With Our Agency</span>
       </h1>
@@ -41,14 +41,14 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
         We help startups and businesses in Zimbabwe design brands, build fast websites and web apps, and grow online.
       </p>
       
-      <div class="relative z-10 flex flex-col sm:flex-row gap-4 self-start lg:self-center w-full sm:w-auto">
+      <div class="relative z-10 flex flex-col sm:flex-row gap-3 sm:gap-4 self-start lg:self-center w-full sm:w-auto pt-1">
         <a href="/contact/" class="w-full sm:w-auto px-6 py-3 bg-[#007bff] text-white rounded-[6px] font-medium text-[14px] hover:bg-blue-600 transition-colors text-center">Book a Discovery Call</a>
         <a href="/portfolio/" class="w-full sm:w-auto px-6 py-3 bg-white text-[#007bff] border border-[#007bff] rounded-[6px] font-medium text-[14px] hover:bg-blue-50 transition-colors text-center">View our Work</a>
       </div>
     </section>
 
     <!-- Services Section -->
-    <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
       <div class="max-w-[680px] mb-12">
         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
           01 / SERVICES
@@ -156,7 +156,7 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
     </section>
 
     <!-- Our Work -->
-    <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
         <div class="max-w-[620px]">
           <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
@@ -212,15 +212,15 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
     </section>
 
     <!-- Our Process -->
-    <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <!-- Left Blue Feature Card -->
-        <div class="lg:col-span-5 bg-[#1D3EE6] rounded-[16px] p-10 md:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[420px]">
+        <div class="lg:col-span-5 bg-[#1D3EE6] rounded-[16px] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[290px] md:min-h-[420px]">
           <div class="relative z-10">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-5">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-4 md:mb-5">
               03 / PROCESS
             </p>
-            <h2 class="font-['Space_Grotesk'] text-[38px] md:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-6">
+            <h2 class="font-['Space_Grotesk'] text-[32px] sm:text-[38px] md:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-5 md:mb-6">
               How we get<br />to launch.
             </h2>
             <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-white/85 max-w-[340px]">
@@ -363,13 +363,13 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
     </section>
 
     <!-- CTA / Contact Section -->
-    <section class="py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="bg-white border border-[#E5E7EB] rounded-[24px] p-8 lg:p-16 shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+      <div class="bg-white border border-[#E5E7EB] rounded-[20px] md:rounded-[24px] p-5 sm:p-8 lg:p-16 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24">
           
           <!-- Left Column -->
-          <div class="flex flex-col">
-            <h2 class="text-[36px] lg:text-[44px] font-bold font-['Space_Grotesk'] text-[#0080FF] leading-[1.2] mb-6">
+          <div class="flex flex-col min-w-0">
+            <h2 class="text-[28px] sm:text-[36px] lg:text-[44px] font-bold font-['Space_Grotesk'] text-[#0080FF] leading-[1.15] mb-5 md:mb-6">
               Let's Build Something<br/>Great Together
             </h2>
             <p class="text-[15px] text-[#6B7280] font-['Inter'] leading-relaxed mb-10 max-w-[450px]">
@@ -397,7 +397,7 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
           </div>
 
           <!-- Right Column (Form) -->
-          <div class="bg-[#EDF5FF] border border-[#D1E8FF] rounded-[16px] p-8 lg:p-10 flex flex-col justify-center">
+          <div class="bg-[#EDF5FF] border border-[#D1E8FF] rounded-[16px] p-5 sm:p-8 lg:p-10 flex flex-col justify-center min-w-0">
             <form id="home-contact-form" data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''} class="flex flex-col gap-5">
               <div>
                 <label for="home-fullname" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Full name</label>
@@ -414,9 +414,9 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
                 <textarea id="home-message" name="message" required placeholder="Enter your message" class="w-full h-[120px] p-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]"></textarea>
               </div>
 
-              <div class="flex items-center justify-between gap-4 mt-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mt-2">
                 <p id="home-contact-status" class="text-[13px] text-[#374151] font-['Inter'] hidden" role="status" aria-live="polite"></p>
-                <button type="submit" class="ml-auto inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors cursor-pointer">
+                <button type="submit" class="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors cursor-pointer">
                   Send Message 
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </button>
