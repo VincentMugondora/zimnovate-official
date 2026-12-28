@@ -20,217 +20,224 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
   keywords="web design Harare, web development Zimbabwe, digital agency Harare, UI/UX design Zimbabwe, branding studio Zimbabwe, software development Harare, Zimnovate"
 >
   <Header />
-  <main id="main-content" class="bg-[#F8F9FA] font-['Inter',sans-serif] overflow-x-clip w-full">
+  <main id="main-content" class="bg-[#FFFFFF] md:bg-[#F8F9FA] font-['Inter',sans-serif] overflow-x-clip w-full">
     <!-- Hero Section -->
-    <section class="relative mx-auto w-full max-w-[800px] min-h-0 md:min-h-[470px] flex flex-col justify-center gap-4 md:gap-5 px-4 md:px-8 xl:px-0 pt-8 pb-10 md:py-0 md:mt-[72px]">
-      <!-- Dynamic Ellipse with Image (in-flow on mobile so it never overlaps text, floating on md+) -->
-      <div id="hero-ellipse" class="relative mx-auto mb-2 md:mb-0 md:mx-0 md:absolute md:top-0 md:right-4 lg:right-auto lg:left-[480px] w-[168px] h-[168px] sm:w-[200px] sm:h-[200px] md:w-[240px] md:h-[240px] bg-[#F8E6FE] rounded-full pointer-events-none transition-colors duration-700 ease-out flex items-center justify-center shrink-0">
-        <img id="hero-image" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" alt="Zimnovate digital studio team collaborating in Harare" class="w-[65%] h-[65%] object-cover rounded-[12px] shadow-xl transform opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: perspective(600px) rotateY(0deg);" />
-      </div>
+    <section class="w-full bg-[#F5F8FD] border-b border-[#EEF2F7] md:bg-transparent md:border-b-0">
+      <div class="relative mx-auto w-full max-w-[800px] min-h-0 md:min-h-[470px] flex flex-col justify-center gap-3.5 md:gap-5 px-4 md:px-8 xl:px-0 pt-8 pb-10 md:py-0 md:mt-[72px]">
+        <!-- Top Row on Mobile (Eyebrow left + compact circular photo right); Desktop keeps floating ellipse -->
+        <div class="flex items-start justify-between gap-3 md:block">
+          <p class="relative z-10 font-mono text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#2563EB] leading-[1.45] max-w-[230px] sm:max-w-none">
+            HARARE, ZIMBABWE &middot; WEB DESIGN &amp; SOFTWARE STUDIO
+          </p>
 
-      <p class="relative z-10 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
-        HARARE, ZIMBABWE &middot; WEB DESIGN &amp; SOFTWARE STUDIO
-      </p>
+          <!-- Dynamic Ellipse with Image -->
+          <div id="hero-ellipse" class="relative md:absolute md:top-0 md:right-4 lg:right-auto lg:left-[480px] w-20 h-20 md:w-[240px] md:h-[240px] bg-[#F8E6FE] rounded-full p-2 md:p-0 pointer-events-none transition-colors duration-700 ease-out flex items-center justify-center shrink-0">
+            <img id="hero-image" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=500&q=80" alt="Zimnovate digital studio team collaborating in Harare" class="w-full h-full md:w-[65%] md:h-[65%] object-cover rounded-xl shadow-md md:shadow-xl transform opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: perspective(600px) rotateY(0deg);" />
+          </div>
+        </div>
       
-      <h1 class="relative z-10 w-full text-left text-[36px] sm:text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-[1.08] lg:leading-none tracking-tight capitalize break-words">
-        <span id="hero-text" class="text-[#BB03F9] inline-block transform translate-y-0 opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);">Launch Fast</span><br />
-        <span class="text-[#202124]">With Our Agency</span>
-      </h1>
+        <h1 class="relative z-10 w-full text-left text-[36px] sm:text-[48px] md:text-[64px] lg:text-[84px] font-['Space_Grotesk'] font-bold leading-[1.04] lg:leading-none tracking-[-0.03em] capitalize break-words">
+          <span id="hero-text" class="text-[#BB03F9] inline-block transform translate-y-0 opacity-100" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);">Launch Fast</span><br />
+          <span class="text-[#0F172A]">With Our Agency</span>
+        </h1>
       
-      <p class="relative z-10 w-full text-left font-['Inter'] text-[15px] md:text-[16px] font-normal leading-relaxed text-[#2A2A2A] max-w-[560px]">
-        We help startups and businesses in Zimbabwe design brands, build fast websites and web apps, and grow online.
-      </p>
+        <p class="relative z-10 w-full text-left font-['Inter'] text-[14px] md:text-[16px] font-normal leading-[1.55] md:leading-relaxed text-[#475569] md:text-[#2A2A2A] max-w-[560px]">
+          We help startups and businesses in Zimbabwe design brands, build fast websites and web apps, and grow online.
+        </p>
       
-      <div class="relative z-10 flex flex-col sm:flex-row gap-3 sm:gap-4 self-start lg:self-center w-full sm:w-auto pt-1">
-        <a href="/contact/" class="w-full sm:w-auto px-6 py-3 bg-[#007bff] text-white rounded-[6px] font-medium text-[14px] hover:bg-blue-600 transition-colors text-center">Book a Discovery Call</a>
-        <a href="/portfolio/" class="w-full sm:w-auto px-6 py-3 bg-white text-[#007bff] border border-[#007bff] rounded-[6px] font-medium text-[14px] hover:bg-blue-50 transition-colors text-center">View our Work</a>
+        <div class="relative z-10 flex flex-col sm:flex-row gap-2.5 sm:gap-4 self-start lg:self-center w-full sm:w-auto pt-2 md:pt-1">
+          <a href="/contact/" class="w-full sm:w-auto px-5 py-3 bg-[#0066FF] text-white rounded-lg font-semibold text-[13.5px] md:text-[14px] hover:bg-[#0052CC] transition-colors text-center">Book a Discovery Call</a>
+          <a href="/portfolio/" class="w-full sm:w-auto px-5 py-3 bg-white text-[#0066FF] border border-[#CBD5E1] md:border-[#0066FF] rounded-lg font-semibold text-[13.5px] md:text-[14px] hover:bg-blue-50 transition-colors text-center">View our Work</a>
+        </div>
       </div>
     </section>
 
     <!-- Services Section -->
-    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="max-w-[680px] mb-12">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+    <section class="py-12 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+      <div class="max-w-[680px] mb-6 md:mb-12">
+        <p class="font-mono text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0066FF] mb-1.5 md:mb-3">
           01 / SERVICES
         </p>
-        <h2 class="font-['Space_Grotesk'] text-[36px] md:text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-3">
+        <h2 class="font-['Space_Grotesk'] text-[26px] md:text-[48px] font-bold leading-[1.1] md:leading-[1.08] tracking-[-0.025em] md:tracking-[-0.03em] text-[#0F172A] mb-1.5 md:mb-3">
           What we do best.
         </h2>
-        <p class="font-['Inter'] text-[15px] md:text-[16px] leading-relaxed text-[#64748B]">
+        <p class="font-['Inter'] text-[13.5px] md:text-[16px] leading-[1.55] md:leading-relaxed text-[#64748B]">
           From the first sketch to launch day, we help startups bring bold ideas to life.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-5">
         <!-- Card 01: Graphic Design -->
-        <a href="/services/graphic-design/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-6 md:p-7 flex flex-col min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+        <a href="/services/graphic-design/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-5 md:p-7 flex flex-col md:min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-[10px] bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-[10px] bg-[#EFF6FF] md:bg-[#DBEAFE] text-[#0066FF] md:text-[#2563EB] flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
               </svg>
             </div>
-            <span class="font-mono text-[12px] font-semibold text-[#2563EB]">01</span>
+            <span class="font-mono text-[11px] md:text-[12px] font-semibold text-[#0066FF] md:text-[#2563EB]">01</span>
           </div>
-          <h3 class="mt-6 font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+          <h3 class="mt-4 md:mt-6 font-['Space_Grotesk'] text-[16px] md:text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
             Graphic Design
           </h3>
-          <p class="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[#64748B] flex-1">
+          <p class="mt-1.5 md:mt-2.5 font-['Inter'] text-[13px] md:text-[14px] leading-[1.55] md:leading-relaxed text-[#64748B] flex-1">
             Create visuals for campaigns, social media, print, and beyond.
           </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Campaigns</span>
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Digital</span>
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Print</span>
+          <div class="mt-4 md:mt-8 flex flex-wrap gap-1.5 md:gap-2">
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Campaigns</span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Digital</span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Print</span>
           </div>
         </a>
 
         <!-- Card 02: Branding Design -->
-        <a href="/services/branding/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-6 md:p-7 flex flex-col min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+        <a href="/services/branding/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-5 md:p-7 flex flex-col md:min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-[10px] bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-[10px] bg-[#EFF6FF] md:bg-[#DBEAFE] text-[#0066FF] md:text-[#2563EB] flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.5 8.5L12 20 3.5 11.5 12 3z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5l4 4-4 4-4-4 4-4z" />
               </svg>
             </div>
-            <span class="font-mono text-[12px] font-semibold text-[#2563EB]">02</span>
+            <span class="font-mono text-[11px] md:text-[12px] font-semibold text-[#0066FF] md:text-[#2563EB]">02</span>
           </div>
-          <h3 class="mt-6 font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+          <h3 class="mt-4 md:mt-6 font-['Space_Grotesk'] text-[16px] md:text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
             Branding Design
           </h3>
-          <p class="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[#64748B] flex-1">
+          <p class="mt-1.5 md:mt-2.5 font-['Inter'] text-[13px] md:text-[14px] leading-[1.55] md:leading-relaxed text-[#64748B] flex-1">
             Build a visual identity that tells your story and connects with your audience.
           </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Logo Design</span>
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Brand Strategy</span>
+          <div class="mt-4 md:mt-8 flex flex-wrap gap-1.5 md:gap-2">
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Logo Design</span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Brand Strategy</span>
           </div>
         </a>
 
         <!-- Card 03: Web Development -->
-        <a href="/services/web-development/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-6 md:p-7 flex flex-col min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+        <a href="/services/web-development/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-5 md:p-7 flex flex-col md:min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-[10px] bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-[10px] bg-[#EFF6FF] md:bg-[#DBEAFE] text-[#0066FF] md:text-[#2563EB] flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
               </svg>
             </div>
-            <span class="font-mono text-[12px] font-semibold text-[#2563EB]">03</span>
+            <span class="font-mono text-[11px] md:text-[12px] font-semibold text-[#0066FF] md:text-[#2563EB]">03</span>
           </div>
-          <h3 class="mt-6 font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+          <h3 class="mt-4 md:mt-6 font-['Space_Grotesk'] text-[16px] md:text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
             Web Development
           </h3>
-          <p class="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[#64748B] flex-1">
+          <p class="mt-1.5 md:mt-2.5 font-['Inter'] text-[13px] md:text-[14px] leading-[1.55] md:leading-relaxed text-[#64748B] flex-1">
             Launch a fast, responsive website that works smoothly on any device.
           </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Front End</span>
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Back End</span>
+          <div class="mt-4 md:mt-8 flex flex-wrap gap-1.5 md:gap-2">
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Front End</span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Back End</span>
           </div>
         </a>
 
         <!-- Card 04: UI/UX Design -->
-        <a href="/services/ui-ux-design/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-6 md:p-7 flex flex-col min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
+        <a href="/services/ui-ux-design/" class="group bg-white border border-[#E2E8F0] rounded-[16px] p-5 md:p-7 flex flex-col md:min-h-[290px] transition-all duration-200 hover:-translate-y-1 hover:border-[#BFDBFE] hover:shadow-sm">
           <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-[10px] bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-[10px] bg-[#EFF6FF] md:bg-[#DBEAFE] text-[#0066FF] md:text-[#2563EB] flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9h18M9 9v11" />
               </svg>
             </div>
-            <span class="font-mono text-[12px] font-semibold text-[#2563EB]">04</span>
+            <span class="font-mono text-[11px] md:text-[12px] font-semibold text-[#0066FF] md:text-[#2563EB]">04</span>
           </div>
-          <h3 class="mt-6 font-['Space_Grotesk'] text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+          <h3 class="mt-4 md:mt-6 font-['Space_Grotesk'] text-[16px] md:text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
             UI/UX Design
           </h3>
-          <p class="mt-2.5 font-['Inter'] text-[14px] leading-relaxed text-[#64748B] flex-1">
+          <p class="mt-1.5 md:mt-2.5 font-['Inter'] text-[13px] md:text-[14px] leading-[1.55] md:leading-relaxed text-[#64748B] flex-1">
             Make products easier to use, from mobile apps to complex dashboards.
           </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Mobile Design</span>
-            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[11px] font-medium text-[#475569]">Dashboards</span>
+          <div class="mt-4 md:mt-8 flex flex-wrap gap-1.5 md:gap-2">
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Mobile Design</span>
+            <span class="px-2.5 py-1 rounded-[6px] bg-[#F1F5F9] text-[10.5px] md:text-[11px] font-medium text-[#475569]">Dashboards</span>
           </div>
         </a>
       </div>
     </section>
 
     <!-- Our Work -->
-    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-        <div class="max-w-[620px]">
-          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
-            02 / OUR WORK
-          </p>
-          <h2 class="font-['Space_Grotesk'] text-[36px] md:text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] mb-3">
-            See what we can build.
-          </h2>
-          <p class="font-['Inter'] text-[15px] md:text-[16px] leading-relaxed text-[#64748B]">
-            Two recent live projects showing how we approach visual identity, UX, and digital product engineering.
-          </p>
-        </div>
-        <a href="/portfolio/" class="inline-flex items-center gap-2 font-['Inter'] text-[14px] font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0">
-          View all work
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-        {featuredProjects.map((project, idx) => (
-          <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block focus:outline-none">
-            <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] transition-shadow duration-300 group-hover:shadow-md">
-              <img
-                src={project.data.heroImage}
-                alt={`${project.data.title} case study preview`}
-                class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="900"
-              />
-            </div>
-
-            <div class="mt-4 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
-              <span class="font-semibold text-[#2563EB]">
-                PROJECT {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span class="font-medium text-[#64748B] text-right">
-                {project.data.category}
-              </span>
-            </div>
-
-            <h3 class="mt-2 font-['Space_Grotesk'] text-[22px] md:text-[24px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-              {project.data.title}
-            </h3>
-
-            <p class="mt-1.5 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
-              {project.data.subtitle}
+    <section class="w-full bg-[#F8FAFC] border-y border-[#EEF2F7] md:bg-transparent md:border-y-0">
+      <div class="py-12 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-3 md:gap-6">
+          <div class="max-w-[620px]">
+            <p class="font-mono text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0066FF] mb-1.5 md:mb-3">
+              02 / OUR WORK
             </p>
+            <h2 class="font-['Space_Grotesk'] text-[26px] md:text-[48px] font-bold leading-[1.1] md:leading-[1.08] tracking-[-0.025em] md:tracking-[-0.03em] text-[#0F172A] mb-1.5 md:mb-3">
+              See what we can build.
+            </h2>
+            <p class="font-['Inter'] text-[13.5px] md:text-[16px] leading-[1.55] md:leading-relaxed text-[#64748B]">
+              Two recent live projects showing how we approach visual identity, UX, and digital product engineering.
+            </p>
+          </div>
+          <a href="/portfolio/" class="inline-flex items-center gap-1.5 md:gap-2 font-['Inter'] text-[12.5px] md:text-[14px] font-semibold md:font-medium text-[#0066FF] md:text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0">
+            View all work
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
-        ))}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-8 md:gap-y-12">
+          {featuredProjects.map((project, idx) => (
+            <a href={`/portfolio/${getProjectSlug(project)}/`} class="group block focus:outline-none">
+              <div class="w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-white md:bg-[#F1F5F9] border border-[#E2E8F0] transition-shadow duration-300 group-hover:shadow-md">
+                <img
+                  src={project.data.heroImage}
+                  alt={`${project.data.title} case study preview`}
+                  class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="900"
+                />
+              </div>
+
+              <div class="mt-3 md:mt-4 flex items-center justify-between gap-4 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.12em]">
+                <span class="font-semibold text-[#0066FF] md:text-[#2563EB]">
+                  PROJECT {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span class="font-medium text-[#64748B] text-right">
+                  {project.data.category}
+                </span>
+              </div>
+
+              <h3 class="mt-1 md:mt-2 font-['Space_Grotesk'] text-[17px] md:text-[24px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] group-hover:text-[#0066FF] transition-colors">
+                {project.data.title}
+              </h3>
+
+              <p class="mt-1 md:mt-1.5 font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-[#64748B]">
+                {project.data.subtitle}
+              </p>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
 
     <!-- Our Process -->
-    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+    <section class="py-12 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch">
         <!-- Left Blue Feature Card -->
-        <div class="lg:col-span-5 bg-[#1D3EE6] rounded-[16px] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[290px] md:min-h-[420px]">
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#0052FF] to-[#1D4ED8] md:bg-none md:bg-[#1D3EE6] rounded-[16px] p-6 sm:p-10 md:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[200px] md:min-h-[420px]">
           <div class="relative z-10">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-4 md:mb-5">
+            <p class="font-mono text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EFF6FF] md:text-[#FDE047] mb-2 md:mb-5">
               03 / PROCESS
             </p>
-            <h2 class="font-['Space_Grotesk'] text-[32px] sm:text-[38px] md:text-[46px] font-bold leading-[1.08] tracking-[-0.03em] text-white mb-5 md:mb-6">
-              How we get<br />to launch.
+            <h2 class="font-['Space_Grotesk'] text-[26px] sm:text-[38px] md:text-[46px] font-bold leading-[1.1] md:leading-[1.08] tracking-[-0.025em] md:tracking-[-0.03em] text-white mb-2.5 md:mb-6">
+              How we get<br class="hidden md:inline" /> to launch.
             </h2>
-            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-white/85 max-w-[340px]">
+            <p class="font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-white/90 md:text-white/85 max-w-[260px] md:max-w-[340px]">
               Our process keeps you in the loop at every step, from the first conversation to launch and beyond.
             </p>
           </div>
 
           <!-- Concentric Rings Decoration -->
           <svg
-            class="absolute -bottom-10 -right-10 w-[230px] h-[230px] pointer-events-none"
+            class="absolute -bottom-8 -right-8 md:-bottom-10 md:-right-10 w-36 h-36 md:w-[230px] md:h-[230px] pointer-events-none"
             viewBox="0 0 240 240"
             fill="none"
             aria-hidden="true"
@@ -244,62 +251,62 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
         </div>
 
         <!-- Right 4-Step List -->
-        <div class="lg:col-span-7 flex flex-col justify-between border-t border-[#2563EB] divide-y divide-[#E2E8F0] border-b border-b-[#E2E8F0]">
+        <div class="lg:col-span-7 flex flex-col justify-between md:border-t md:border-[#2563EB] divide-y divide-[#E2E8F0] md:border-b md:border-b-[#E2E8F0]">
           <!-- Step 01 -->
-          <div class="py-7 flex items-start gap-6">
-            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <div class="py-4 first:pt-0 md:first:pt-7 md:py-7 flex items-start gap-3.5 md:gap-6">
+            <div class="w-7 h-7 md:w-10 md:h-10 rounded-lg md:rounded-[10px] bg-[#EFF6FF] md:bg-[#E0E7FF] text-[#0052CC] md:text-[#1D3EE6] font-mono text-[10.5px] md:text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
               01
             </div>
             <div>
-              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+              <h3 class="font-['Space_Grotesk'] text-[15px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1 md:mb-1.5">
                 Discover &amp; Define
               </h3>
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              <p class="font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-[#64748B]">
                 We learn about your goals, audience, and challenges, then turn your ideas into a clear project roadmap.
               </p>
             </div>
           </div>
 
           <!-- Step 02 -->
-          <div class="py-7 flex items-start gap-6">
-            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <div class="py-4 md:py-7 flex items-start gap-3.5 md:gap-6">
+            <div class="w-7 h-7 md:w-10 md:h-10 rounded-lg md:rounded-[10px] bg-[#EFF6FF] md:bg-[#E0E7FF] text-[#0052CC] md:text-[#1D3EE6] font-mono text-[10.5px] md:text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
               02
             </div>
             <div>
-              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+              <h3 class="font-['Space_Grotesk'] text-[15px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1 md:mb-1.5">
                 Design &amp; Refine
               </h3>
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              <p class="font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-[#64748B]">
                 We design around your users, refine the work with your feedback, and make sure it feels like your brand.
               </p>
             </div>
           </div>
 
           <!-- Step 03 -->
-          <div class="py-7 flex items-start gap-6">
-            <div class="w-10 h-10 rounded-[10px] bg-[#E0E7FF] text-[#1D3EE6] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <div class="py-4 md:py-7 flex items-start gap-3.5 md:gap-6">
+            <div class="w-7 h-7 md:w-10 md:h-10 rounded-lg md:rounded-[10px] bg-[#EFF6FF] md:bg-[#E0E7FF] text-[#0052CC] md:text-[#1D3EE6] font-mono text-[10.5px] md:text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
               03
             </div>
             <div>
-              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+              <h3 class="font-['Space_Grotesk'] text-[15px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1 md:mb-1.5">
                 Develop &amp; Test
               </h3>
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              <p class="font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-[#64748B]">
                 We bring the vision to life with responsive development and thorough testing across devices.
               </p>
             </div>
           </div>
 
           <!-- Step 04 -->
-          <div class="py-7 flex items-start gap-6">
-            <div class="w-10 h-10 rounded-[10px] bg-[#FDE047] text-[#0F172A] font-mono text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+          <div class="py-4 last:pb-0 md:last:pb-7 md:py-7 flex items-start gap-3.5 md:gap-6">
+            <div class="w-7 h-7 md:w-10 md:h-10 rounded-lg md:rounded-[10px] bg-[#FDE047] text-[#0F172A] font-mono text-[10.5px] md:text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
               04
             </div>
             <div>
-              <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1.5">
+              <h3 class="font-['Space_Grotesk'] text-[15px] md:text-[20px] font-bold tracking-[-0.01em] text-[#0F172A] mb-1 md:mb-1.5">
                 Launch &amp; Support
               </h3>
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
+              <p class="font-['Inter'] text-[13px] md:text-[15px] leading-[1.55] md:leading-relaxed text-[#64748B]">
                 We handle deployment, monitor performance, and stay available for updates after launch.
               </p>
             </div>
@@ -309,121 +316,125 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
     </section>
 
     <!-- Why Startups Love Working With Us -->
-    <section class="py-20 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="mb-10 max-w-[600px]">
-        <h2 class="text-[26px] font-bold text-[#202124] mb-3 tracking-tight">Why Startups Love Working With Us</h2>
-        <p class="text-[13px] text-gray-500">Startups choose us because we speak their language: strategy, speed, and design that actually works in the real world.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Card 1: Startup-Focused -->
-        <div class="border border-orange-200 rounded-[12px] p-6 bg-white flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 border border-orange-300 rounded flex items-center justify-center mb-6 text-[#ff9800]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 10.5L21 3m-7.5 7.5L9 21m4.5-10.5V3l-9 7.5h7.5zM21 3v7.5l-7.5 9v-7.5" /></svg>
-            </div>
-            <h3 class="text-[17px] font-bold text-[#ff9800] mb-3">Startup-Focused</h3>
-            <p class="text-[12px] text-gray-600 leading-relaxed">We get what it means to build from zero. That's why our process is lean, fast, and designed for early-stage founders. We help you shape ideas that not only look great but also attract investors, users, and momentum.</p>
-          </div>
+    <section class="w-full bg-[#F8FAFC] border-t border-[#EEF2F7] md:bg-transparent md:border-t-0">
+      <div class="pt-12 pb-10 md:py-20 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+        <div class="mb-6 md:mb-10 max-w-[600px]">
+          <h2 class="font-['Space_Grotesk'] text-[24px] md:text-[26px] font-bold text-[#0F172A] mb-1.5 md:mb-3 tracking-tight">Why Startups Love Working With Us</h2>
+          <p class="text-[13.5px] md:text-[13px] text-[#64748B] leading-[1.55]">Startups choose us because we speak their language: strategy, speed, and design that actually works in the real world.</p>
         </div>
 
-        <!-- Card 2: Design That Solves -->
-        <div class="rounded-[12px] p-6 bg-[#eef5fc] flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 border border-blue-200 rounded flex items-center justify-center mb-6 text-[#007bff]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
+          <!-- Card 1: Startup-Focused -->
+          <div class="border border-[#F5EFE6] md:border-orange-200 rounded-2xl md:rounded-[12px] p-5 md:p-6 bg-[#FFFDF9] md:bg-white flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded bg-[#FEF3C7] md:bg-transparent md:border md:border-orange-300 flex items-center justify-center mb-3.5 md:mb-6 text-[#B45309] md:text-[#ff9800]">
+                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 10.5L21 3m-7.5 7.5L9 21m4.5-10.5V3l-9 7.5h7.5zM21 3v7.5l-7.5 9v-7.5" /></svg>
+              </div>
+              <h3 class="text-[15px] md:text-[17px] font-bold text-[#B45309] md:text-[#ff9800] mb-1.5 md:mb-3">Startup-Focused</h3>
+              <p class="text-[13px] md:text-[12px] text-[#475569] md:text-gray-600 leading-[1.55] md:leading-relaxed">We get what it means to build from zero. That's why our process is lean, fast, and designed for early-stage founders. We help you shape ideas that not only look great but also attract investors, users, and momentum.</p>
             </div>
-            <h3 class="text-[17px] font-bold text-[#007bff] mb-3">Design That Solves</h3>
-            <p class="text-[12px] text-gray-600 leading-relaxed">We don't design for aesthetics alone. Every pixel has a purpose. Our work blends beauty with strategy, ensuring your brand and product actually drive growth and user trust.</p>
           </div>
-        </div>
 
-        <!-- Card 3: Collaborative To The Core (Tall) -->
-        <div class="rounded-[12px] p-8 bg-[#fdf8f0] md:row-span-2 flex flex-col">
-          <div class="w-10 h-10 border border-orange-200 rounded flex items-center justify-center mb-auto text-[#ff9800]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-          </div>
-          <div class="mt-8">
-            <h3 class="text-[17px] font-bold text-[#ff9800] mb-3">Collaborative To The Core</h3>
-            <p class="text-[12px] text-gray-600 leading-relaxed">We work with you, not just for you. Expect open communication, shared brainstorming, and a transparent design journey that feels like teamwork, not outsourcing.</p>
-          </div>
-        </div>
-
-        <!-- Card 4: All-In-One Creative Powerhouse (Wide) -->
-        <div class="border border-blue-200 rounded-[12px] p-6 bg-white md:col-span-2 flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 border border-blue-200 rounded flex items-center justify-center mb-6 text-[#007bff]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          <!-- Card 2: Design That Solves -->
+          <div class="border border-[#DBEAFE] md:border-transparent rounded-2xl md:rounded-[12px] p-5 md:p-6 bg-[#EFF6FF] md:bg-[#eef5fc] flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded bg-[#DBEAFE] md:bg-transparent md:border md:border-blue-200 flex items-center justify-center mb-3.5 md:mb-6 text-[#0052CC] md:text-[#007bff]">
+                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+              </div>
+              <h3 class="text-[15px] md:text-[17px] font-bold text-[#0052CC] md:text-[#007bff] mb-1.5 md:mb-3">Design That Solves</h3>
+              <p class="text-[13px] md:text-[12px] text-[#475569] md:text-gray-600 leading-[1.55] md:leading-relaxed">We don't design for aesthetics alone. Every pixel has a purpose. Our work blends beauty with strategy, ensuring your brand and product actually drive growth and user trust.</p>
             </div>
-            <h3 class="text-[17px] font-bold text-[#007bff] mb-3">All-In-One Creative Powerhouse</h3>
-            <p class="text-[12px] text-gray-600 leading-relaxed max-w-[90%]">From branding to UI/UX to development, we've got the skills to take your idea from concept to launch. One team, one vision, and a whole lot of creative energy behind your success. We bring strategy and storytelling together so your brand feels cohesive, purposeful, and built to last.</p>
+          </div>
+
+          <!-- Card 3: Collaborative To The Core (Tall) -->
+          <div class="border border-[#FDE68A]/60 md:border-transparent rounded-2xl md:rounded-[12px] p-5 md:p-8 bg-[#FFF9EB] md:bg-[#fdf8f0] md:row-span-2 flex flex-col">
+            <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded bg-[#FEF3C7] md:bg-transparent md:border md:border-orange-200 flex items-center justify-center mb-3.5 md:mb-auto text-[#B45309] md:text-[#ff9800]">
+              <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            </div>
+            <div class="md:mt-8">
+              <h3 class="text-[15px] md:text-[17px] font-bold text-[#B45309] md:text-[#ff9800] mb-1.5 md:mb-3">Collaborative To The Core</h3>
+              <p class="text-[13px] md:text-[12px] text-[#475569] md:text-gray-600 leading-[1.55] md:leading-relaxed">We work with you, not just for you. Expect open communication, shared brainstorming, and a transparent design journey that feels like teamwork, not outsourcing.</p>
+            </div>
+          </div>
+
+          <!-- Card 4: All-In-One Creative Powerhouse (Wide) -->
+          <div class="border border-[#E2E8F0] md:border-blue-200 rounded-2xl md:rounded-[12px] p-5 md:p-6 bg-white md:col-span-2 flex flex-col justify-between">
+            <div>
+              <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded bg-[#EFF6FF] md:bg-transparent md:border md:border-blue-200 flex items-center justify-center mb-3.5 md:mb-6 text-[#0052CC] md:text-[#007bff]">
+                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              </div>
+              <h3 class="text-[15px] md:text-[17px] font-bold text-[#0052CC] md:text-[#007bff] mb-1.5 md:mb-3">All-In-One Creative Powerhouse</h3>
+              <p class="text-[13px] md:text-[12px] text-[#475569] md:text-gray-600 leading-[1.55] md:leading-relaxed md:max-w-[90%]">From branding to UI/UX to development, we've got the skills to take your idea from concept to launch. One team, one vision, and a whole lot of creative energy behind your success. We bring strategy and storytelling together so your brand feels cohesive, purposeful, and built to last.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CTA / Contact Section -->
-    <section class="py-14 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
-      <div class="bg-white border border-[#E5E7EB] rounded-[20px] md:rounded-[24px] p-5 sm:p-8 lg:p-16 shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24">
-          
-          <!-- Left Column -->
-          <div class="flex flex-col min-w-0">
-            <h2 class="text-[28px] sm:text-[36px] lg:text-[44px] font-bold font-['Space_Grotesk'] text-[#0080FF] leading-[1.15] mb-5 md:mb-6">
-              Let's Build Something<br/>Great Together
-            </h2>
-            <p class="text-[15px] text-[#6B7280] font-['Inter'] leading-relaxed mb-10 max-w-[450px]">
-              We'd love to hear from you. Whether you're ready to start a project, need a quote, or just want to chat about your idea, our team is here to help.
-            </p>
+    <section class="w-full bg-[#F8FAFC] md:bg-transparent">
+      <div class="pb-12 md:py-24 px-4 lg:px-[120px] max-w-[1440px] mx-auto">
+        <div class="bg-white border border-[#E2E8F0] md:border-[#E5E7EB] rounded-2xl md:rounded-[24px] p-5 sm:p-8 lg:p-16 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-24">
+            
+            <!-- Left Column -->
+            <div class="flex flex-col min-w-0">
+              <h2 class="text-[26px] sm:text-[36px] lg:text-[44px] font-bold font-['Space_Grotesk'] text-[#0066FF] md:text-[#0080FF] leading-[1.12] md:leading-[1.15] mb-3 md:mb-6">
+                Let's Build Something<br/>Great Together
+              </h2>
+              <p class="text-[13px] md:text-[15px] text-[#64748B] md:text-[#6B7280] font-['Inter'] leading-[1.55] md:leading-relaxed mb-5 md:mb-10 max-w-[450px]">
+                We'd love to hear from you. Whether you're ready to start a project, need a quote, or just want to chat about your idea, our team is here to help.
+              </p>
 
-            <div class="flex flex-col gap-6 mb-10">
-              <div>
-                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Email:</span>
-                <a href="mailto:hello@zimnovate.com" class="block text-[16px] text-[#111827] font-semibold font-['Inter'] hover:text-[#0080FF] transition-colors">hello@zimnovate.com</a>
-              </div>
-              <div>
-                <span class="block text-[14px] text-[#6B7280] font-['Inter'] mb-1">Phone:</span>
-                <a href="tel:+263775602738" class="block text-[16px] text-[#111827] font-semibold font-['Inter'] mb-1 hover:text-[#0080FF] transition-colors">+263 77 560 2738</a>
-                <span class="block text-[14px] text-[#6B7280] font-['Inter']">Available Mon-Fri 09:00 - 16:00</span>
-              </div>
-            </div>
-
-            <div>
-              <a href="https://wa.me/263775602738" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors w-max">
-                Live Chat 
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column (Form) -->
-          <div class="bg-[#EDF5FF] border border-[#D1E8FF] rounded-[16px] p-5 sm:p-8 lg:p-10 flex flex-col justify-center min-w-0">
-            <form id="home-contact-form" data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''} class="flex flex-col gap-5">
-              <div>
-                <label for="home-fullname" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Full name</label>
-                <input id="home-fullname" name="fullname" type="text" required autocomplete="name" placeholder="John Doe" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
-              </div>
-              
-              <div>
-                <label for="home-email" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">Email address</label>
-                <input id="home-email" name="email" type="email" required autocomplete="email" placeholder="example@email.com" class="w-full h-[48px] px-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]" />
+              <div class="flex flex-col gap-3 md:gap-6 mb-5 md:mb-10">
+                <div>
+                  <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter'] mb-0.5 md:mb-1">Email:</span>
+                  <a href="mailto:hello@zimnovate.com" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] hover:text-[#0066FF] transition-colors">hello@zimnovate.com</a>
+                </div>
+                <div>
+                  <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter'] mb-0.5 md:mb-1">Phone:</span>
+                  <a href="tel:+263775602738" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] mb-0.5 md:mb-1 hover:text-[#0066FF] transition-colors">+263 77 560 2738</a>
+                  <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter']">Available Mon-Fri 09:00 - 16:00</span>
+                </div>
               </div>
 
               <div>
-                <label for="home-message" class="block text-[14px] font-medium text-[#111827] font-['Inter'] mb-2">How can we assist you?</label>
-                <textarea id="home-message" name="message" required placeholder="Enter your message" class="w-full h-[120px] p-4 bg-white border border-[#D1D5DB] rounded-[8px] text-[14px] font-['Inter'] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#0080FF] focus:ring-1 focus:ring-[#0080FF]"></textarea>
-              </div>
-
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mt-2">
-                <p id="home-contact-status" class="text-[13px] text-[#374151] font-['Inter'] hidden" role="status" aria-live="polite"></p>
-                <button type="submit" class="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0080FF] text-white font-medium text-[14px] rounded-[6px] hover:bg-[#0070e0] transition-colors cursor-pointer">
-                  Send Message 
+                <a href="https://wa.me/263775602738" target="_blank" rel="noopener noreferrer" class="w-full sm:w-max inline-flex items-center justify-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#0066FF] md:bg-[#0080FF] text-white font-semibold md:font-medium text-[13px] md:text-[14px] rounded-lg md:rounded-[6px] hover:bg-[#0052CC] transition-colors">
+                  Live Chat 
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                </button>
+                </a>
               </div>
-            </form>
-          </div>
+            </div>
 
+            <!-- Right Column (Form) -->
+            <div class="bg-[#EAF2FF] md:bg-[#EDF5FF] border border-[#DBEAFE] md:border-[#D1E8FF] rounded-xl md:rounded-[16px] p-4 sm:p-8 lg:p-10 flex flex-col justify-center min-w-0">
+              <form id="home-contact-form" data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''} class="flex flex-col gap-3.5 md:gap-5">
+                <div>
+                  <label for="home-fullname" class="block text-[12px] md:text-[14px] font-medium text-[#334155] md:text-[#111827] font-['Inter'] mb-1 md:mb-2">Full name</label>
+                  <input id="home-fullname" name="fullname" type="text" required autocomplete="name" placeholder="Tendai Moyo" class="w-full h-[40px] md:h-[48px] px-3 md:px-4 bg-white border border-[#DBEAFE] md:border-[#D1D5DB] rounded-lg text-[13px] md:text-[14px] font-['Inter'] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF]" />
+                </div>
+                
+                <div>
+                  <label for="home-email" class="block text-[12px] md:text-[14px] font-medium text-[#334155] md:text-[#111827] font-['Inter'] mb-1 md:mb-2">Email address</label>
+                  <input id="home-email" name="email" type="email" required autocomplete="email" placeholder="tendai@company.co.zw" class="w-full h-[40px] md:h-[48px] px-3 md:px-4 bg-white border border-[#DBEAFE] md:border-[#D1D5DB] rounded-lg text-[13px] md:text-[14px] font-['Inter'] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF]" />
+                </div>
+
+                <div>
+                  <label for="home-message" class="block text-[12px] md:text-[14px] font-medium text-[#334155] md:text-[#111827] font-['Inter'] mb-1 md:mb-2">How can we assist you?</label>
+                  <textarea id="home-message" name="message" required placeholder="Enter your message" class="w-full h-[96px] md:h-[120px] p-3 md:p-4 bg-white border border-[#DBEAFE] md:border-[#D1D5DB] rounded-lg text-[13px] md:text-[14px] font-['Inter'] placeholder:text-[#94A3B8] resize-none focus:outline-none focus:border-[#0066FF] focus:ring-1 focus:ring-[#0066FF]"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mt-1 md:mt-2">
+                  <p id="home-contact-status" class="text-[13px] text-[#374151] font-['Inter'] hidden" role="status" aria-live="polite"></p>
+                  <button type="submit" class="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#0066FF] md:bg-[#0080FF] text-white font-semibold md:font-medium text-[13px] md:text-[14px] rounded-lg md:rounded-[6px] hover:bg-[#0052CC] transition-colors cursor-pointer">
+                    Send Message 
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
