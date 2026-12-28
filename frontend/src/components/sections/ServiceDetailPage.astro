@@ -28,6 +28,7 @@ export interface Props {
   title: string;
   description: string;
   keywords: string;
+  serviceName?: string;
   eyebrow: string;
   headline: string;
   headlineAccent: string;
@@ -55,6 +56,7 @@ const {
   title,
   description,
   keywords,
+  serviceName,
   eyebrow,
   headline,
   headlineAccent,
@@ -64,8 +66,6 @@ const {
   cardTitle,
   cardHighlights,
   heroVisual,
-  heroImage,
-  heroImageAlt,
   heroCaption,
   deliverablesHeading,
   deliverablesIntro,
@@ -77,6 +77,26 @@ const {
   ctaHeadline,
   ctaCopy,
 } = Astro.props;
+
+const displayServiceName =
+  serviceName ||
+  eyebrow
+    .replace(/^ZIMNOVATE\s*\/\s*/i, '')
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+function splitLastWord(text: string): { lead: string; tail: string } {
+  const trimmed = text.trim();
+  const lastSpace = trimmed.lastIndexOf(' ');
+  if (lastSpace === -1) return { lead: '', tail: trimmed };
+  return {
+    lead: trimmed.slice(0, lastSpace),
+    tail: trimmed.slice(lastSpace + 1),
+  };
+}
+
+const deliverablesTitle = splitLastWord(deliverablesHeading);
+const processTitle = splitLastWord(processHeading);
 
 const allProjects = await getCollection('projects');
 const getProjectSlug = (project: (typeof allProjects)[number]) =>
@@ -91,471 +111,555 @@ const selectedProjects =
   matchedProjects.length >= 2
     ? matchedProjects.slice(0, 2)
     : allProjects.sort((a, b) => a.data.order - b.data.order).slice(0, 2);
+
+const deliverableCardStyles = [
+  {
+    card: 'bg-[#11151C] text-[#F8FAFC]',
+    badge: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    tag: 'text-[#60A5FA]',
+    title: 'text-[#FFFFFF]',
+    desc: 'text-[#94A3B8]',
+    divider: 'border-[#1E293B]',
+    list: 'text-[#E2E8F0]',
+    check: 'text-[#FDE047]',
+  },
+  {
+    card: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    badge: 'bg-[#0D1117] text-[#FDE047]',
+    tag: 'text-[#FDE047]',
+    title: 'text-[#FFFFFF]',
+    desc: 'text-[#DBEAFE]',
+    divider: 'border-[#3B82F6]',
+    list: 'text-[#FFFFFF]',
+    check: 'text-[#FDE047]',
+  },
+  {
+    card: 'bg-[#F4F5F7] text-[#0D1117]',
+    badge: 'bg-[#0D1117] text-[#FFFFFF]',
+    tag: 'text-[#1D4ED8]',
+    title: 'text-[#0D1117]',
+    desc: 'text-[#475569]',
+    divider: 'border-[#E2E8F0]',
+    list: 'text-[#1E293B]',
+    check: 'text-[#1D4ED8]',
+  },
+  {
+    card: 'bg-[#F4F5F7] text-[#0D1117]',
+    badge: 'bg-[#FDE047] text-[#0D1117]',
+    tag: 'text-[#1D4ED8]',
+    title: 'text-[#0D1117]',
+    desc: 'text-[#475569]',
+    divider: 'border-[#E2E8F0]',
+    list: 'text-[#1E293B]',
+    check: 'text-[#1D4ED8]',
+  },
+];
+
+const processStepStyles = [
+  {
+    card: 'bg-[#11151C] text-[#F8FAFC]',
+    badge: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    title: 'text-[#FFFFFF]',
+    desc: 'text-[#94A3B8]',
+  },
+  {
+    card: 'bg-[#F4F5F7] text-[#0D1117]',
+    badge: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    title: 'text-[#0D1117]',
+    desc: 'text-[#475569]',
+  },
+  {
+    card: 'bg-[#F4F5F7] text-[#0D1117]',
+    badge: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    title: 'text-[#0D1117]',
+    desc: 'text-[#475569]',
+  },
+  {
+    card: 'bg-[#1D4ED8] text-[#FFFFFF]',
+    badge: 'bg-[#FDE047] text-[#0D1117]',
+    title: 'text-[#FFFFFF]',
+    desc: 'text-[#DBEAFE]',
+  },
+];
 ---
 
 <BaseLayout title={title} description={description} keywords={keywords}>
   <Header />
-  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
-    <!-- Top Breadcrumb + Split Hero + Highlights Strip -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-6 pb-12">
-      <!-- Service Breadcrumb with bottom divider -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-3.5 border-b border-[#E2E8F0] mb-5">
-        <a
-          href="/services/"
-          class="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#64748B] hover:text-[#1D3EE6] transition-colors"
-        >
-          <span aria-hidden="true">&larr;</span>
-          <span>All Services</span>
-        </a>
-        <span class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6]">
-          {eyebrow}
-        </span>
-      </div>
+  <main id="main-content" class="bg-[#FFFFFF] text-[#0D1117] antialiased overflow-x-clip">
+    <!-- Hero Section (Matching Services & About Circuit-Trace Banner) -->
+    <section class="bg-[#FFFFFF] pt-8 pb-6">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="relative rounded-2xl bg-[#1D4ED8] overflow-hidden py-16 sm:py-24 px-6 sm:px-8 text-center flex flex-col items-center justify-center">
+          <!-- Left Circuit Trace Pattern -->
+          <svg
+            class="absolute left-0 top-0 h-full w-48 sm:w-80 text-[#60A5FA]/35 pointer-events-none"
+            viewBox="0 0 320 280"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M0 40H70L95 65H165" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0 90H50L80 120H140L160 100H210" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0 145H110L135 170H190" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0 200H65L90 225H170L195 200H240" stroke="currentColor" stroke-width="1.5" />
+            <path d="M35 0V55L60 80V145" stroke="currentColor" stroke-width="1.5" />
+            <path d="M120 0V40L145 65V115" stroke="currentColor" stroke-width="1.5" />
+            <path d="M110 280V235L135 210V170" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="165" cy="65" r="3.5" fill="currentColor" />
+            <circle cx="210" cy="100" r="3.5" fill="currentColor" />
+            <circle cx="190" cy="170" r="3.5" fill="currentColor" />
+            <circle cx="240" cy="200" r="3.5" fill="currentColor" />
+            <circle cx="145" cy="115" r="3" fill="currentColor" />
+          </svg>
 
-      <!-- Campaign-led Split Hero Banner -->
-      <div class="rounded-[16px] overflow-hidden bg-[#162EAB] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <!-- Left Royal Blue Copy Panel -->
-        <div class="lg:col-span-6 px-7 py-8 md:px-9 md:py-10 flex flex-col justify-center gap-3.5 text-white">
-          <div class="inline-flex self-start border border-white/35 rounded-[4px] px-2.5 py-1">
-            <span class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#FDE047] leading-none">
-              {cardEyebrow}
-            </span>
+          <!-- Right Circuit Trace Pattern -->
+          <svg
+            class="absolute right-0 top-0 h-full w-48 sm:w-80 text-[#60A5FA]/35 pointer-events-none"
+            viewBox="0 0 320 280"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M320 45H245L220 70H155" stroke="currentColor" stroke-width="1.5" />
+            <path d="M320 95H265L235 125H175L155 105H110" stroke="currentColor" stroke-width="1.5" />
+            <path d="M320 150H210L185 175H130" stroke="currentColor" stroke-width="1.5" />
+            <path d="M320 205H255L230 230H150L125 205H85" stroke="currentColor" stroke-width="1.5" />
+            <path d="M285 0V60L260 85V150" stroke="currentColor" stroke-width="1.5" />
+            <path d="M200 0V45L175 70V120" stroke="currentColor" stroke-width="1.5" />
+            <path d="M210 280V235L185 210V175" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="155" cy="70" r="3.5" fill="currentColor" />
+            <circle cx="110" cy="105" r="3.5" fill="currentColor" />
+            <circle cx="130" cy="175" r="3.5" fill="currentColor" />
+            <circle cx="85" cy="205" r="3.5" fill="currentColor" />
+            <circle cx="175" cy="120" r="3" fill="currentColor" />
+          </svg>
+
+          <!-- Centered Hero Title & Breadcrumb -->
+          <div class="relative z-10 flex flex-col items-center">
+            <h1 class="font-['Space_Grotesk'] text-[38px] sm:text-[54px] font-bold leading-none tracking-[-0.03em] text-[#FFFFFF]">
+              {displayServiceName}
+            </h1>
+            <nav aria-label="Breadcrumb" class="mt-4 flex flex-wrap items-center justify-center gap-2 font-['Inter'] text-[14px] font-medium">
+              <a href="/" class="text-[#FDE047] hover:underline">Home</a>
+              <span class="text-[#93C5FD]" aria-hidden="true">&gt;</span>
+              <a href="/services/" class="text-[#DBEAFE] hover:underline">Services</a>
+              <span class="text-[#93C5FD]" aria-hidden="true">&gt;</span>
+              <span class="text-[#FFFFFF]">{displayServiceName}</span>
+            </nav>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <h1 class="font-['Space_Grotesk'] text-[30px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+    <!-- SERVICE INTRO & ARCHITECTURAL BENTO -->
+    <section class="bg-[#FFFFFF] py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <!-- Centered Editorial Intro -->
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
+            {eyebrow}
+          </span>
+          <h2 class="font-['Space_Grotesk'] text-[34px] sm:text-[46px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.12]">
             {headline}{' '}
-            <span class="text-[#FDE047]">{headlineAccent}</span>
-          </h1>
-
-          <div class="flex flex-col gap-4">
-            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#E9EBFD] max-w-[440px]">
-              {intro}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <a
-                href="/contact/"
-                class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[13px] font-semibold rounded-[6px] transition-colors"
-              >
-                <span>{primaryCtaLabel}</span>
-                <span aria-hidden="true">&#8599;</span>
-              </a>
-              <a
-                href="#deliverables"
-                class="inline-flex items-center justify-center px-4 py-2.5 bg-transparent border border-white/60 hover:border-white text-white font-['Inter'] text-[13px] font-semibold rounded-[6px] transition-colors"
-              >
-                See Deliverables
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Campaign Artwork + Caption -->
-        <div class="lg:col-span-6 flex flex-col bg-[#F5F0E6]">
-          {heroImage ? (
-            <div class="relative flex-1 min-h-[260px] lg:min-h-[340px] max-h-[370px] overflow-hidden bg-[#F5F0E6]">
-              <img
-                src={heroImage}
-                alt={heroImageAlt || `${eyebrow} campaign artwork`}
-                class="w-full h-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          ) : (
-            <div class="relative flex-1 min-h-[260px] lg:min-h-[340px] max-h-[370px] overflow-hidden bg-[#F5F0E6] flex items-center justify-center p-5 md:p-6">
-              <div
-                class="absolute inset-0 opacity-30 pointer-events-none"
-                style="background-image: radial-gradient(#94A3B8 0.75px, transparent 0.75px); background-size: 18px 18px;"
-                aria-hidden="true"
-              ></div>
-
-              {heroVisual === 'branding' && (
-                <svg viewBox="0 0 520 380" class="relative z-10 w-full max-w-[470px] h-auto" role="img" aria-label="Brand identity system typography and color swatches composition">
-                  <defs>
-                    <filter id="brShadow" x="-15%" y="-15%" width="140%" height="140%">
-                      <feDropShadow dx="4" dy="10" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.16" />
-                    </filter>
-                  </defs>
-                  <g transform="rotate(-4 170 180)" filter="url(#brShadow)">
-                    <rect x="44" y="34" width="248" height="292" rx="6" fill="#162EAB" />
-                    <text x="68" y="72" fill="#FDE047" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">BRAND SYSTEM / 01</text>
-                    <text x="66" y="182" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="108" letter-spacing="-4">Aa</text>
-                    <line x1="68" y1="214" x2="268" y2="214" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
-                    <text x="68" y="242" fill="#E2E8F0" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="16">Space Grotesk Bold</text>
-                    <text x="68" y="266" fill="rgba(255,255,255,0.72)" font-family="Inter, sans-serif" font-size="13">Inter Regular • 16 / 24</text>
-                    <rect x="68" y="284" width="60" height="18" rx="3" fill="#FDE047" />
-                    <rect x="136" y="284" width="60" height="18" rx="3" fill="#FFFFFF" />
-                    <rect x="204" y="284" width="60" height="18" rx="3" fill="#0F172A" />
-                  </g>
-                  <g transform="rotate(6 385 118)" filter="url(#brShadow)">
-                    <rect x="314" y="42" width="152" height="152" rx="6" fill="#FDE047" />
-                    <rect x="348" y="76" width="84" height="84" rx="14" fill="#0F172A" />
-                    <path d="M368 100 H412 L368 136 H412" stroke="#FDE047" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                  </g>
-                  <g transform="rotate(-3 374 282)" filter="url(#brShadow)">
-                    <rect x="266" y="226" width="214" height="106" rx="6" fill="#FFFFFF" />
-                    <rect x="280" y="240" width="54" height="54" rx="4" fill="#162EAB" />
-                    <rect x="346" y="240" width="54" height="54" rx="4" fill="#FDE047" />
-                    <rect x="412" y="240" width="54" height="54" rx="4" fill="#0F172A" />
-                    <text x="280" y="314" fill="#475569" font-family="monospace" font-size="10" font-weight="700">#162EAB</text>
-                    <text x="346" y="314" fill="#475569" font-family="monospace" font-size="10" font-weight="700">#FDE047</text>
-                    <text x="412" y="314" fill="#475569" font-family="monospace" font-size="10" font-weight="700">#0F172A</text>
-                  </g>
-                </svg>
-              )}
-
-              {heroVisual === 'ui-ux' && (
-                <svg viewBox="0 0 520 380" class="relative z-10 w-full max-w-[470px] h-auto" role="img" aria-label="Mobile UI prototype and component design system composition">
-                  <defs>
-                    <filter id="uxShadow" x="-15%" y="-15%" width="140%" height="140%">
-                      <feDropShadow dx="4" dy="10" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.16" />
-                    </filter>
-                  </defs>
-                  <g transform="rotate(-2 290 175)" filter="url(#uxShadow)">
-                    <rect x="172" y="38" width="298" height="236" rx="10" fill="#FFFFFF" />
-                    <rect x="172" y="38" width="298" height="34" rx="10" fill="#0F172A" />
-                    <circle cx="192" cy="55" r="4" fill="#FDE047" />
-                    <circle cx="206" cy="55" r="4" fill="#64748B" />
-                    <circle cx="220" cy="55" r="4" fill="#64748B" />
-                    <text x="242" y="59" fill="#CBD5E1" font-family="monospace" font-size="10">FLOW / PROTOTYPE_V2</text>
-                    <rect x="192" y="92" width="112" height="72" rx="6" fill="#D7E3F3" />
-                    <rect x="318" y="92" width="132" height="72" rx="6" fill="#F1F5F9" />
-                    <rect x="206" y="108" width="54" height="8" rx="4" fill="#162EAB" />
-                    <rect x="206" y="124" width="82" height="6" rx="3" fill="#64748B" />
-                    <rect x="206" y="138" width="64" height="6" rx="3" fill="#94A3B8" />
-                    <rect x="332" y="108" width="96" height="10" rx="5" fill="#0F172A" />
-                    <rect x="332" y="128" width="70" height="22" rx="5" fill="#162EAB" />
-                    <rect x="192" y="180" width="258" height="72" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
-                    <rect x="210" y="198" width="94" height="10" rx="4" fill="#0F172A" />
-                    <rect x="210" y="218" width="160" height="8" rx="4" fill="#94A3B8" />
-                    <rect x="386" y="200" width="48" height="26" rx="13" fill="#162EAB" />
-                    <circle cx="421" cy="213" r="9" fill="#FDE047" />
-                  </g>
-                  <g transform="rotate(4 128 205)" filter="url(#uxShadow)">
-                    <rect x="52" y="64" width="154" height="270" rx="18" fill="#162EAB" />
-                    <rect x="104" y="76" width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.35)" />
-                    <rect x="68" y="98" width="122" height="78" rx="8" fill="#FFFFFF" />
-                    <rect x="80" y="114" width="76" height="10" rx="4" fill="#0F172A" />
-                    <rect x="80" y="132" width="96" height="6" rx="3" fill="#64748B" />
-                    <rect x="80" y="146" width="66" height="16" rx="4" fill="#FDE047" />
-                    <rect x="68" y="190" width="56" height="54" rx="8" fill="rgba(255,255,255,0.14)" />
-                    <rect x="134" y="190" width="56" height="54" rx="8" fill="rgba(255,255,255,0.14)" />
-                    <rect x="68" y="260" width="122" height="36" rx="8" fill="#FDE047" />
-                    <text x="93" y="283" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13">CONTINUE</text>
-                  </g>
-                </svg>
-              )}
-
-              {heroVisual === 'web-dev' && (
-                <svg viewBox="0 0 520 380" class="relative z-10 w-full max-w-[470px] h-auto" role="img" aria-label="High-performance web architecture and Lighthouse metrics visual">
-                  <defs>
-                    <filter id="wdShadow" x="-15%" y="-15%" width="140%" height="140%">
-                      <feDropShadow dx="4" dy="10" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.16" />
-                    </filter>
-                  </defs>
-                  <g transform="rotate(-2 236 172)" filter="url(#wdShadow)">
-                    <rect x="44" y="42" width="348" height="252" rx="10" fill="#0F172A" />
-                    <rect x="44" y="42" width="348" height="34" rx="10" fill="#1E293B" />
-                    <circle cx="64" cy="59" r="4.5" fill="#FDE047" />
-                    <circle cx="80" cy="59" r="4.5" fill="#60A5FA" />
-                    <circle cx="96" cy="59" r="4.5" fill="#475569" />
-                    <text x="120" y="63" fill="#94A3B8" font-family="monospace" font-size="10">zimnovate.co.zw / build</text>
-                    <text x="68" y="112" fill="#60A5FA" font-family="monospace" font-size="14">const</text>
-                    <text x="120" y="112" fill="#F8FAFC" font-family="monospace" font-size="14">site = await deploy(&#123;</text>
-                    <text x="88" y="142" fill="#FDE047" font-family="monospace" font-size="13">stack:</text>
-                    <text x="148" y="142" fill="#CBD5E1" font-family="monospace" font-size="13">'Astro + React + TS',</text>
-                    <text x="88" y="170" fill="#FDE047" font-family="monospace" font-size="13">network:</text>
-                    <text x="164" y="170" fill="#CBD5E1" font-family="monospace" font-size="13">'3G / 4G Optimized',</text>
-                    <text x="88" y="198" fill="#FDE047" font-family="monospace" font-size="13">seo:</text>
-                    <text x="132" y="198" fill="#CBD5E1" font-family="monospace" font-size="13">'JSON-LD + Sitemap',</text>
-                    <text x="68" y="228" fill="#F8FAFC" font-family="monospace" font-size="14">&#125;);</text>
-                    <rect x="68" y="248" width="166" height="24" rx="4" fill="#162EAB" />
-                    <text x="80" y="264" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">STATUS: 200 OK • LIVE</text>
-                  </g>
-                  <g transform="rotate(5 404 246)" filter="url(#wdShadow)">
-                    <rect x="334" y="166" width="144" height="162" rx="10" fill="#162EAB" />
-                    <circle cx="406" cy="232" r="40" stroke="rgba(255,255,255,0.2)" stroke-width="8" fill="none" />
-                    <circle cx="406" cy="232" r="40" stroke="#FDE047" stroke-width="8" stroke-dasharray="238 252" stroke-linecap="round" fill="none" transform="rotate(-90 406 232)" />
-                    <text x="406" y="241" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="28">99</text>
-                    <text x="406" y="294" text-anchor="middle" fill="#FDE047" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1">CORE WEB VITALS</text>
-                    <text x="406" y="311" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="monospace" font-size="10">LCP &lt; 1.2s</text>
-                  </g>
-                </svg>
-              )}
-
-              {heroVisual === 'marketing' && (
-                <svg viewBox="0 0 520 380" class="relative z-10 w-full max-w-[470px] h-auto" role="img" aria-label="Search engine ranking and local growth analytics composition">
-                  <defs>
-                    <filter id="mkShadow" x="-15%" y="-15%" width="140%" height="140%">
-                      <feDropShadow dx="4" dy="10" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.16" />
-                    </filter>
-                  </defs>
-                  <g transform="rotate(-3 220 185)" filter="url(#mkShadow)">
-                    <rect x="48" y="48" width="296" height="256" rx="10" fill="#162EAB" />
-                    <text x="72" y="84" fill="#FDE047" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">SEARCH IMPRESSIONS</text>
-                    <text x="72" y="122" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="36">+284%</text>
-                    <rect x="76" y="228" width="32" height="46" rx="4" fill="rgba(255,255,255,0.28)" />
-                    <rect x="122" y="206" width="32" height="68" rx="4" fill="rgba(255,255,255,0.42)" />
-                    <rect x="168" y="182" width="32" height="92" rx="4" fill="rgba(255,255,255,0.58)" />
-                    <rect x="214" y="156" width="32" height="118" rx="4" fill="rgba(255,255,255,0.76)" />
-                    <rect x="260" y="124" width="36" height="150" rx="4" fill="#FDE047" />
-                  </g>
-                  <g transform="rotate(6 392 118)" filter="url(#mkShadow)">
-                    <rect x="316" y="44" width="154" height="134" rx="10" fill="#FDE047" />
-                    <text x="336" y="76" fill="#0F172A" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1.5">LOCAL SEO</text>
-                    <text x="336" y="128" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="800" font-size="48">#01</text>
-                    <text x="336" y="156" fill="#1E293B" font-family="Inter, sans-serif" font-weight="600" font-size="12">Harare &amp; Zimbabwe</text>
-                  </g>
-                  <g transform="rotate(-2 360 282)" filter="url(#mkShadow)">
-                    <rect x="252" y="242" width="222" height="74" rx="10" fill="#FFFFFF" />
-                    <circle cx="286" cy="279" r="18" fill="#162EAB" />
-                    <path d="M279 279 l5 5 l10 -11" stroke="#FDE047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                    <text x="316" y="274" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15">Qualified Leads</text>
-                    <text x="316" y="294" fill="#64748B" font-family="monospace" font-size="10">SEARCH -&gt; WHATSAPP</text>
-                  </g>
-                </svg>
-              )}
-            </div>
-          )}
-
-          <div class="bg-[#F5F0E6] px-4 py-2">
-            <p class="font-mono text-[10px] font-medium uppercase tracking-[1.1px] text-[#0F172A]">
-              {heroCaption}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Campaign Coverage Index (Periwinkle Highlights Strip) -->
-      <div class="mt-3 rounded-[14px] bg-[#D7E3F3] px-6 py-5 md:px-7 md:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
-        <div class="lg:col-span-4">
-          <h2 class="font-['Space_Grotesk'] text-[19px] md:text-[21px] font-bold leading-[1.22] tracking-[-0.02em] text-[#0F172A]">
-            {cardTitle}
+            <span class="inline-block bg-[#FDE047] text-[#0D1117] px-3 py-0.5 rounded-md">
+              {headlineAccent}
+            </span>
           </h2>
+          <p class="font-['Inter'] text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#475569] mt-4 max-w-2xl mx-auto">
+            {intro}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/contact/"
+              class="px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-[#FFFFFF] font-['Inter'] text-[14.5px] font-semibold transition-colors inline-flex items-center gap-2"
+            >
+              <span>{primaryCtaLabel}</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="#deliverables"
+              class="px-6 py-3.5 rounded-xl bg-[#F4F5F7] hover:bg-[#E2E8F0] text-[#0D1117] font-['Inter'] text-[14.5px] font-semibold transition-colors"
+            >
+              See Deliverables
+            </a>
+          </div>
         </div>
-        <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-          {cardHighlights.map((item, idx) => (
-            <li class="flex flex-col gap-1.5 pb-0.5">
-              <div class="h-px w-full bg-[#1D3EE629]" aria-hidden="true"></div>
-              <div class="flex items-start gap-2.5 leading-[1.45]">
-                <span class="font-mono text-[11px] font-medium text-[#1D3EE6] shrink-0 mt-0.5">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span class="font-['Inter'] text-[13px] text-[#0F172A]">
-                  {item}
-                </span>
+
+        <!-- 12-Col Architectural Showcase (6/6 Split) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Obsidian Specimen Board (6 cols) -->
+          <div class="lg:col-span-6 rounded-2xl bg-[#11151C] p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+              <span>{cardEyebrow} / 01</span>
+              <span class="text-[#FDE047] text-right">{heroCaption}</span>
+            </div>
+
+            {heroVisual === 'branding' && (
+              <div class="my-7 space-y-4">
+                <div class="grid grid-cols-12 gap-4 items-stretch">
+                  <div class="col-span-7 rounded-xl bg-[#1D4ED8] p-5 sm:p-6 flex flex-col justify-between text-[#FFFFFF]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">TYPOGRAPHY</span>
+                    <div class="font-['Space_Grotesk'] text-[44px] sm:text-[52px] font-bold leading-none tracking-[-0.04em] my-4">Aa</div>
+                    <div>
+                      <div class="font-['Space_Grotesk'] text-[14px] font-semibold">Space Grotesk Bold</div>
+                      <div class="font-mono text-[11px] text-[#DBEAFE] mt-0.5">Inter · 16 / 24</div>
+                    </div>
+                  </div>
+                  <div class="col-span-5 rounded-xl bg-[#FDE047] p-5 sm:p-6 flex flex-col items-center justify-between text-[#0D1117]">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] self-start">MARK</span>
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#FFFFFF] p-3 flex items-center justify-center my-2">
+                      <img src="/logo.png" alt="Zimnovate primary mark" class="w-full h-full object-contain" width="64" height="64" />
+                    </div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">SVG · FAVICON</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[#1A202C] p-4 grid grid-cols-4 gap-3">
+                  <div>
+                    <div class="h-8 rounded-md bg-[#1D4ED8]"></div>
+                    <span class="font-mono text-[10px] text-[#CBD5E1] block mt-1.5">#1D4ED8</span>
+                  </div>
+                  <div>
+                    <div class="h-8 rounded-md bg-[#FDE047]"></div>
+                    <span class="font-mono text-[10px] text-[#CBD5E1] block mt-1.5">#FDE047</span>
+                  </div>
+                  <div>
+                    <div class="h-8 rounded-md bg-[#0D1117] border border-[#334155]"></div>
+                    <span class="font-mono text-[10px] text-[#CBD5E1] block mt-1.5">#0D1117</span>
+                  </div>
+                  <div>
+                    <div class="h-8 rounded-md bg-[#F4F5F7]"></div>
+                    <span class="font-mono text-[10px] text-[#CBD5E1] block mt-1.5">#F4F5F7</span>
+                  </div>
+                </div>
               </div>
-            </li>
-          ))}
-        </ul>
+            )}
+
+            {heroVisual === 'graphic-design' && (
+              <div class="my-7 space-y-4">
+                <div class="grid grid-cols-12 gap-4 items-stretch">
+                  <div class="col-span-7 rounded-xl bg-[#1D4ED8] p-5 sm:p-6 flex flex-col justify-between text-[#FFFFFF]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">CAMPAIGN POSTER</span>
+                    <div class="font-['Space_Grotesk'] text-[34px] sm:text-[40px] font-bold leading-[0.98] tracking-[-0.04em] my-4">
+                      MAKE<br />IT LAND.
+                    </div>
+                    <div class="font-mono text-[11px] text-[#DBEAFE]">SOCIAL · PRINT · DECKS</div>
+                  </div>
+                  <div class="col-span-5 rounded-xl bg-[#FDE047] p-5 sm:p-6 flex flex-col items-center justify-between text-[#0D1117]">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] self-start">FOCUS</span>
+                    <svg class="w-16 h-16 my-2" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="34" stroke="#0D1117" stroke-width="6" />
+                      <circle cx="40" cy="40" r="21" stroke="#0D1117" stroke-width="6" />
+                      <circle cx="40" cy="40" r="8" fill="#0D1117" />
+                    </svg>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">CMYK + RGB</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[#1A202C] p-4 grid grid-cols-4 gap-3 text-center font-mono text-[10px] text-[#CBD5E1]">
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">1:1 FEED</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">9:16 STORY</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">A4 PRINT</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">16:9 DECK</div>
+                </div>
+              </div>
+            )}
+
+            {heroVisual === 'ui-ux' && (
+              <div class="my-7 space-y-4">
+                <div class="grid grid-cols-12 gap-4 items-stretch">
+                  <div class="col-span-7 rounded-xl bg-[#1D4ED8] p-5 sm:p-6 flex flex-col justify-between text-[#FFFFFF]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">WIREFRAME &amp; FLOW</span>
+                    <div class="my-4 space-y-2.5">
+                      <div class="h-3 w-3/4 rounded bg-white/90"></div>
+                      <div class="h-2.5 w-1/2 rounded bg-white/40"></div>
+                      <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="h-10 rounded-lg bg-white/15 border border-white/20"></div>
+                        <div class="h-10 rounded-lg bg-[#FDE047]"></div>
+                      </div>
+                    </div>
+                    <div class="font-mono text-[11px] text-[#DBEAFE]">FIGMA PROTOTYPE V2</div>
+                  </div>
+                  <div class="col-span-5 rounded-xl bg-[#FDE047] p-5 sm:p-6 flex flex-col justify-between text-[#0D1117]">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">MOBILE UI</span>
+                    <div class="my-3 rounded-lg bg-[#0D1117] p-3 space-y-2">
+                      <div class="h-2 w-8 rounded bg-[#FDE047] mx-auto"></div>
+                      <div class="h-7 rounded bg-white/15"></div>
+                      <div class="h-5 rounded bg-[#1D4ED8]"></div>
+                    </div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">TAP-TESTED</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[#1A202C] p-4 grid grid-cols-4 gap-3 text-center font-mono text-[10px] text-[#CBD5E1]">
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">FLOWS</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">UI KIT</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">A11Y</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">SPECS</div>
+                </div>
+              </div>
+            )}
+
+            {heroVisual === 'web-dev' && (
+              <div class="my-7 space-y-4">
+                <div class="grid grid-cols-12 gap-4 items-stretch">
+                  <div class="col-span-7 rounded-xl bg-[#1D4ED8] p-5 sm:p-6 flex flex-col justify-between text-[#FFFFFF]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">PRODUCTION BUILD</span>
+                    <div class="font-mono text-[12px] leading-relaxed my-3 text-[#E2E8F0]">
+                      <div><span class="text-[#FDE047]">stack</span>: 'Astro + React'</div>
+                      <div><span class="text-[#FDE047]">network</span>: '3G / 4G Fast'</div>
+                      <div><span class="text-[#FDE047]">status</span>: '200 OK'</div>
+                    </div>
+                    <div class="font-mono text-[11px] text-[#DBEAFE]">EDGE DEPLOYED</div>
+                  </div>
+                  <div class="col-span-5 rounded-xl bg-[#FDE047] p-5 sm:p-6 flex flex-col items-center justify-between text-[#0D1117]">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] self-start">VITALS</span>
+                    <div class="font-['Space_Grotesk'] text-[48px] font-bold leading-none my-2">99</div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">LCP &lt; 1.2S</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[#1A202C] p-4 grid grid-cols-4 gap-3 text-center font-mono text-[10px] text-[#CBD5E1]">
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">ASTRO</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">REACT</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">SEO</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">HTTPS</div>
+                </div>
+              </div>
+            )}
+
+            {heroVisual === 'marketing' && (
+              <div class="my-7 space-y-4">
+                <div class="grid grid-cols-12 gap-4 items-stretch">
+                  <div class="col-span-7 rounded-xl bg-[#1D4ED8] p-5 sm:p-6 flex flex-col justify-between text-[#FFFFFF]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">SEARCH GROWTH</span>
+                    <div class="font-['Space_Grotesk'] text-[38px] font-bold leading-none my-3">+284%</div>
+                    <div class="flex items-end gap-1.5 h-10">
+                      <div class="flex-1 h-3 rounded-sm bg-white/30"></div>
+                      <div class="flex-1 h-5 rounded-sm bg-white/45"></div>
+                      <div class="flex-1 h-7 rounded-sm bg-white/65"></div>
+                      <div class="flex-1 h-10 rounded-sm bg-[#FDE047]"></div>
+                    </div>
+                  </div>
+                  <div class="col-span-5 rounded-xl bg-[#FDE047] p-5 sm:p-6 flex flex-col items-center justify-between text-[#0D1117]">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] self-start">LOCAL SEO</span>
+                    <div class="font-['Space_Grotesk'] text-[44px] font-bold leading-none my-2">#01</div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">HARARE · ZW</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-[#1A202C] p-4 grid grid-cols-4 gap-3 text-center font-mono text-[10px] text-[#CBD5E1]">
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">GOOGLE</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">BING</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">GBP</div>
+                  <div class="rounded-md bg-[#11151C] py-2.5 border border-[#1E293B]">LEADS</div>
+                </div>
+              </div>
+            )}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#64748B] pt-3 border-t border-[#1E293B]">
+              <span>ZIMNOVATE STUDIO · HARARE</span>
+              <span class="text-[#60A5FA]">DAY-ONE READY</span>
+            </div>
+          </div>
+
+          <!-- Right: Clean Architectural Specification Ledger (6 cols) -->
+          <div class="lg:col-span-6 bg-[#F4F5F7] rounded-2xl p-7 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
+                {cardEyebrow}
+              </span>
+              <h3 class="font-['Space_Grotesk'] text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-[#0D1117] leading-[1.2]">
+                {cardTitle}
+              </h3>
+            </div>
+
+            <div class="mt-8 divide-y divide-[#E2E8F0]">
+              {cardHighlights.map((item, idx) => (
+                <div class="py-4 first:pt-0 last:pb-0 flex items-start gap-5">
+                  <span class="font-mono text-[12px] font-semibold text-[#1D4ED8] pt-0.5 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p class="font-['Inter'] text-[15px] sm:text-[15.5px] leading-[1.55] text-[#1E293B] font-medium">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 01 / WHAT YOU GET (Warm Cream Band) -->
-    <section id="deliverables" class="bg-[#F5F0E6] py-14 lg:py-16">
+    <!-- 01 / WHAT YOU GET (Centered Header + 2x2 Alternating Deliverable Cards) -->
+    <section id="deliverables" class="bg-[#FFFFFF] py-16 lg:py-20 border-t border-[#F1F5F9]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="mb-7">
-          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-2.5">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
             01 / WHAT YOU GET
+          </span>
+          <h2 class="font-['Space_Grotesk'] text-[34px] sm:text-[44px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.15]">
+            {deliverablesTitle.lead}{' '}
+            <span class="inline-block bg-[#FDE047] text-[#0D1117] px-3 py-0.5 rounded-md">
+              {deliverablesTitle.tail}
+            </span>
+          </h2>
+          <p class="font-['Inter'] text-[15px] sm:text-[16px] text-[#475569] mt-4">
+            {deliverablesIntro}
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
-            <div class="lg:col-span-7">
-              <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
-                {deliverablesHeading}
-              </h2>
-            </div>
-            <div class="lg:col-span-5">
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#64748B]">
-                {deliverablesIntro}
-              </p>
-            </div>
-          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {deliverables.map((item) => (
-            <article class="bg-white border border-[#E2E8F0] rounded-[12px] p-6 flex flex-col gap-3">
-              <div class="flex items-center justify-between font-mono">
-                <span class="text-[18px] font-medium leading-none tracking-[1.2px] text-[#1D3EE6]">
-                  {item.num}
-                </span>
-                <span class="text-[10px] font-medium leading-none tracking-[1px] uppercase text-[#64748B]">
-                  DELIVERABLE
-                </span>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {deliverables.map((item, idx) => {
+            const style = deliverableCardStyles[idx % deliverableCardStyles.length];
+            return (
+              <article class={`${style.card} rounded-2xl p-7 sm:p-8 flex flex-col justify-between`}>
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <span class={`inline-flex items-center justify-center w-10 h-10 rounded-lg font-mono text-[13px] font-bold ${style.badge}`}>
+                      {item.num}
+                    </span>
+                    <span class={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${style.tag}`}>
+                      DELIVERABLE
+                    </span>
+                  </div>
+                  <h3 class={`font-['Space_Grotesk'] text-[22px] font-bold tracking-[-0.02em] ${style.title}`}>
+                    {item.title}
+                  </h3>
+                  <p class={`font-['Inter'] text-[15px] leading-[1.6] mt-2.5 ${style.desc}`}>
+                    {item.description}
+                  </p>
+                </div>
 
-              <div class="flex flex-col gap-1.5">
-                <h3 class="font-['Space_Grotesk'] text-[19px] md:text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0F172A]">
-                  {item.title}
-                </h3>
-                <p class="font-['Inter'] text-[13.5px] md:text-[14px] leading-[1.55] text-[#64748B]">
-                  {item.description}
-                </p>
-              </div>
-
-              <div class="h-px w-full bg-[#E2E8F0]" aria-hidden="true"></div>
-
-              <ul class="flex flex-col gap-1.5 font-['Inter'] text-[13.5px] leading-[1.5] text-[#0F172A]">
-                {item.bullets.map((b) => (
-                  <li class="flex items-start gap-2">
-                    <span class="text-[#1D3EE6] shrink-0" aria-hidden="true">&#10003;</span>
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                <ul class={`mt-7 pt-5 border-t ${style.divider} space-y-2.5 font-['Inter'] text-[14px] ${style.list}`}>
+                  {item.bullets.map((b) => (
+                    <li class="flex items-center gap-2.5">
+                      <span class={`${style.check} font-bold`} aria-hidden="true">&#10003;</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
 
-    <!-- 02 / PROCESS (Soft Periwinkle Band) -->
-    <section class="bg-[#D7E3F3] py-12 lg:py-14">
+    <!-- 02 / PROCESS (Centered Header + 4-Step Flat Cards) -->
+    <section class="bg-[#FFFFFF] py-16 lg:py-20 border-t border-[#F1F5F9]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="mb-6">
-          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.4px] text-[#1D3EE6] mb-2">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
             02 / PROCESS
+          </span>
+          <h2 class="font-['Space_Grotesk'] text-[34px] sm:text-[44px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.15]">
+            {processTitle.lead}{' '}
+            <span class="inline-block bg-[#FDE047] text-[#0D1117] px-3 py-0.5 rounded-md">
+              {processTitle.tail}
+            </span>
+          </h2>
+          <p class="font-['Inter'] text-[15px] sm:text-[16px] text-[#475569] mt-4">
+            {processIntro}
           </p>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-end">
-            <div class="lg:col-span-7">
-              <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
-                {processHeading}
-              </h2>
-            </div>
-            <div class="lg:col-span-5">
-              <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#374151]">
-                {processIntro}
-              </p>
-            </div>
-          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {processSteps.map((step, idx) => (
-            <div class="flex flex-col gap-2.5 pt-3">
-              <div class="h-px w-full bg-[#1D3EE629]" aria-hidden="true"></div>
-              <div class="flex items-center gap-2.5">
-                <span
-                  class={`px-2 py-1 rounded-[4px] font-mono text-[11px] font-medium leading-none shrink-0 ${
-                    idx === processSteps.length - 1
-                      ? 'bg-[#FDE047] text-[#0F172A]'
-                      : 'bg-[#1D3EE6] text-white'
-                  }`}
-                >
-                  {step.num}
-                </span>
-                <h3 class="font-['Space_Grotesk'] text-[17px] md:text-[18px] font-bold leading-snug tracking-[-0.01em] text-[#0F172A]">
-                  {step.title}
-                </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {processSteps.map((step, idx) => {
+            const style = processStepStyles[idx % processStepStyles.length];
+            return (
+              <div class={`${style.card} rounded-2xl p-7 flex flex-col justify-between`}>
+                <div>
+                  <span class={`inline-flex items-center justify-center w-9 h-9 rounded-lg font-mono text-[13px] font-bold mb-5 ${style.badge}`}>
+                    {step.num}
+                  </span>
+                  <h3 class={`font-['Space_Grotesk'] text-[20px] font-bold ${style.title}`}>
+                    {step.title}
+                  </h3>
+                  <p class={`font-['Inter'] text-[14px] leading-[1.6] mt-2 ${style.desc}`}>
+                    {step.description}
+                  </p>
+                </div>
               </div>
-              <p class="font-['Inter'] text-[13.5px] leading-[1.55] text-[#374151]">
-                {step.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
 
-    <!-- 03 / RELATED WORK (Alternating Horizontal Case Study Cards) -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-14 lg:py-16">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-6 gap-4">
-        <div class="flex flex-col gap-2">
-          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.25px] text-[#1D3EE6]">
+    <!-- 03 / RELATED WORK -->
+    <section id="work" class="bg-[#FFFFFF] py-16 lg:py-20 border-t border-[#F1F5F9]">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
             03 / RELATED WORK
-          </p>
-          <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+          </span>
+          <h2 class="font-['Space_Grotesk'] text-[34px] sm:text-[44px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.15]">
             See it in practice.
           </h2>
-        </div>
-        <a
-          href="/portfolio/"
-          class="inline-flex items-center gap-1.5 font-['Inter'] text-[14px] font-semibold text-[#1D3EE6] hover:text-[#162EAB] transition-colors shrink-0"
-        >
-          <span>View all case studies</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
-
-      <div class="flex flex-col gap-4">
-        {selectedProjects.map((project, idx) => (
           <a
-            href={`/portfolio/${getProjectSlug(project)}/`}
-            class="group block bg-white border border-[#E2E8F0] rounded-[14px] overflow-hidden hover:border-[#CBD5E1] hover:shadow-md transition-all duration-300 focus:outline-none"
+            href="/portfolio/"
+            class="mt-3 font-mono text-[13px] font-semibold text-[#1D4ED8] hover:text-[#0D1117] transition-colors inline-flex items-center gap-1.5"
           >
-            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div
-                class={`lg:col-span-7 bg-[#F1F5F9] overflow-hidden ${
-                  idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'
-                }`}
-              >
+            <span>View all case studies</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {selectedProjects.map((project, idx) => (
+            <a
+              href={`/portfolio/${getProjectSlug(project)}/`}
+              class="group bg-[#F4F5F7] rounded-2xl p-6 flex flex-col focus:outline-none"
+            >
+              <div class="rounded-xl overflow-hidden bg-[#FFFFFF] border border-[#E2E8F0] aspect-[16/10]">
                 <img
                   src={project.data.heroImage}
                   alt={`${project.data.title} preview`}
-                  class="w-full h-[220px] md:h-[280px] lg:h-[300px] object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
                   decoding="async"
                   width="1440"
                   height="900"
                 />
               </div>
-
-              <div
-                class={`lg:col-span-5 p-6 md:p-8 flex flex-col justify-center gap-2.5 ${
-                  idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2'
-                }`}
-              >
-                <div class="flex flex-col gap-1 font-mono text-[11px] font-medium uppercase tracking-[1.2px] leading-snug">
-                  <span class="text-[#1D3EE6]">
-                    PROJECT {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span class="text-[#64748B]">
-                    {project.data.category}
-                  </span>
-                </div>
-                <h3 class="font-['Space_Grotesk'] text-[22px] md:text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] group-hover:text-[#1D3EE6] transition-colors">
-                  {project.data.title}
-                </h3>
-                <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.55] text-[#64748B]">
-                  {project.data.subtitle}
-                </p>
+              <div class="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.12em] mt-5">
+                <span class="text-[#1D4ED8]">PROJECT {String(idx + 1).padStart(2, '0')}</span>
+                <span class="text-[#64748B]">{project.data.category}</span>
               </div>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- 04 / START A PROJECT (Royal Blue CTA Banner) -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-16">
-      <div class="rounded-[14px] bg-[#162EAB] px-7 py-8 md:px-10 md:py-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-10">
-        <div class="flex flex-col gap-2.5 max-w-[600px]">
-          <p class="font-mono text-[11px] font-medium uppercase tracking-[1.25px] text-[#FDE047]">
-            04 / START A PROJECT
-          </p>
-          <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-            {ctaHeadline}
-          </h2>
-          <p class="font-['Inter'] text-[14px] md:text-[15px] leading-[1.6] text-[#E9EBFD]">
-            {ctaCopy}
-          </p>
+              <h3 class="font-['Space_Grotesk'] text-[22px] font-bold tracking-[-0.02em] text-[#0D1117] group-hover:text-[#1D4ED8] transition-colors mt-1.5">
+                {project.data.title}
+              </h3>
+              <p class="font-['Inter'] text-[14.5px] leading-[1.6] text-[#475569] mt-1.5">
+                {project.data.subtitle}
+              </p>
+            </a>
+          ))}
         </div>
 
-        <div class="bg-[#F5F0E6] rounded-[10px] p-3.5 w-full sm:w-[240px] flex flex-col items-center gap-2 shrink-0">
-          <a
-            href="/contact/"
-            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#162EAB] hover:bg-[#1D3EE6] text-white font-['Inter'] text-[13.5px] font-semibold rounded-[7px] transition-colors"
-          >
-            <span>Book a Discovery Call</span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-          <a
-            href="mailto:hello@zimnovate.com"
-            class="font-mono text-[11.5px] font-medium text-[#0F172A] hover:text-[#1D3EE6] transition-colors"
-          >
-            hello@zimnovate.com
-          </a>
+        <!-- 04 / START A PROJECT Banner -->
+        <div id="start-project" class="mt-16 rounded-2xl bg-[#1D4ED8] text-[#FFFFFF] p-8 sm:p-10 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] block mb-3">
+              04 / START A PROJECT
+            </span>
+            <h2 class="font-['Space_Grotesk'] text-[32px] sm:text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#FFFFFF]">
+              {ctaHeadline}
+            </h2>
+            <p class="font-['Inter'] text-[15px] sm:text-[16px] leading-[1.6] text-[#DBEAFE] mt-3">
+              {ctaCopy}
+            </p>
+          </div>
+
+          <div class="flex flex-col items-start lg:items-center gap-3 shrink-0">
+            <a
+              href="/contact/"
+              class="px-7 py-4 rounded-xl bg-[#FDE047] hover:bg-[#FFFFFF] text-[#0D1117] font-['Inter'] text-[15px] font-bold transition-colors inline-flex items-center gap-2"
+            >
+              <span>Book a Discovery Call</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="mailto:hello@zimnovate.com"
+              class="font-mono text-[12px] text-[#DBEAFE] hover:text-white transition-colors"
+            >
+              hello@zimnovate.com
+            </a>
+          </div>
         </div>
       </div>
     </section>
