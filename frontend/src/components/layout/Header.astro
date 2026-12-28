@@ -147,17 +147,17 @@ const currentPath = Astro.url.pathname;
             <a
               href={item.href}
               data-mobile-nav-link
-              class={`mobile-anim-item mobile-delay-${idx + 2} py-2.5 flex items-center justify-between group transition-transform duration-300 hover:translate-x-1`}
+              class={`mobile-anim-item mobile-delay-${idx + 2} py-2 flex items-center justify-between group transition-transform duration-300 hover:translate-x-1`}
             >
-              <div class="flex items-center gap-3">
-                <span class={`font-mono text-[10px] font-semibold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${badgeClass}`}>
+              <div class="flex items-center gap-2.5">
+                <span class={`font-mono text-[9.5px] font-semibold w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${badgeClass}`}>
                   {item.num}
                 </span>
                 <div>
-                  <span class={`block font-['Space_Grotesk'] text-[17px] font-bold tracking-[-0.02em] leading-tight transition-colors ${isActive ? 'text-[#0066FF]' : 'text-[#0F172A] group-hover:text-[#0066FF]'}`}>
+                  <span class={`block font-['Space_Grotesk'] text-[14.5px] font-bold tracking-[-0.015em] leading-tight transition-colors ${isActive ? 'text-[#0066FF]' : 'text-[#0F172A] group-hover:text-[#0066FF]'}`}>
                     {item.label}
                   </span>
-                  <span class="block font-['Inter'] text-[11px] text-[#64748B] mt-0.5">
+                  <span class="block font-['Inter'] text-[10.5px] text-[#64748B] mt-0.5">
                     {item.subtitle}
                   </span>
                 </div>
