@@ -10,274 +10,541 @@ import Footer from '../components/layout/Footer.astro';
   keywords="contact Zimnovate, Zimbabwe digital studio, web development consultation, UX design Harare, branding agency Zimbabwe"
 >
   <Header />
-  <main id="main-content" class="bg-[#F8FAFC] text-[#0F172A] antialiased">
-    <!-- Hero Header -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pt-16 pb-12 lg:pt-20">
-      <div class="max-w-[660px]">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-4">
-          ZIMNOVATE / CONTACT
-        </p>
-        <h1 class="font-['Space_Grotesk'] text-[40px] md:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0F172A] mb-5">
-          Let's talk about<br />your project.
-        </h1>
-        <p class="font-['Inter'] text-[16px] md:text-[17px] leading-[1.6] text-[#64748B] max-w-[520px]">
-          Tell us what you're building, where you're stuck, or what you want to launch next. We'll reply with a clear next step.
-        </p>
+  <main id="main-content" class="bg-[#FAF9F6] text-[#0D1117] antialiased overflow-x-clip">
+    <!-- 01 / Cobalt Circuit-Trace Banner with Cutout Breadcrumb Tab -->
+    <section class="bg-[#FFFFFF] pt-8 pb-4">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="relative rounded-2xl bg-[#1D4ED8] overflow-hidden py-14 sm:py-16 px-7 sm:px-10 lg:px-14">
+          <!-- Left Circuit Trace Pattern -->
+          <svg
+            class="absolute left-0 top-0 h-full w-48 sm:w-64 text-[#60A5FA]/25 pointer-events-none"
+            viewBox="0 0 260 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M0 45H65L90 70H155" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0 105H50L80 135H145" stroke="currentColor" stroke-width="1.5" />
+            <path d="M0 165H95L120 190H185" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="155" cy="70" r="3.5" fill="currentColor" />
+            <circle cx="145" cy="135" r="3.5" fill="currentColor" />
+            <circle cx="185" cy="190" r="3.5" fill="currentColor" />
+          </svg>
+
+          <!-- Right Circuit Trace Pattern -->
+          <svg
+            class="absolute right-0 top-0 h-full w-48 sm:w-64 text-[#60A5FA]/25 pointer-events-none"
+            viewBox="0 0 260 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M260 45H190L165 70H105" stroke="currentColor" stroke-width="1.5" />
+            <path d="M260 115H200L170 145H110" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="105" cy="70" r="3.5" fill="currentColor" />
+            <circle cx="110" cy="145" r="3.5" fill="currentColor" />
+          </svg>
+
+          <div class="relative z-10 max-w-2xl">
+            <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] block mb-3">
+              ZIMNOVATE / CONTACT
+            </span>
+            <h1 class="font-['Space_Grotesk'] text-[40px] sm:text-[54px] font-bold leading-[1.04] tracking-[-0.03em] text-[#FFFFFF]">
+              Contact Us
+            </h1>
+            <p class="font-['Inter'] text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#FFFFFF]/95 mt-3 max-w-xl">
+              Tell us what you're building, where you're stuck, or what you want to launch next. We'll reply with a clear next step.
+            </p>
+          </div>
+
+          <!-- Cutout Breadcrumb Tab -->
+          <nav
+            aria-label="Breadcrumb"
+            class="hidden sm:flex items-center gap-2 bg-[#FFFFFF] text-[#0D1117] px-5 py-2.5 rounded-tl-xl absolute right-0 bottom-0 font-['Inter'] text-[13px] font-semibold"
+          >
+            <a href="/" class="text-[#64748B] hover:text-[#1D4ED8] transition-colors">Home</a>
+            <span class="text-[#94A3B8]" aria-hidden="true">/</span>
+            <span class="text-[#1D4ED8]">Contact</span>
+          </nav>
+        </div>
       </div>
     </section>
 
-    <!-- 01 / Form + Direct Contact Card -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Left: Inquiry Form Card -->
-        <div class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-[16px] p-7 md:p-10 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div class="flex items-center justify-between pb-5 mb-7 border-b border-[#E2E8F0]">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
-              01 / SEND A MESSAGE
-            </span>
-            <span class="font-mono text-[11px] text-[#64748B]">
-              REPLIES WITHIN 1 BUSINESS DAY
-            </span>
-          </div>
-
-          <form
-            id="contact-form"
-            data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''}
-            class="space-y-5"
+    <!-- 02 / Direct Contact Strip + Unified Architectural Inquiry Split -->
+    <section class="bg-[#FFFFFF] py-12 lg:py-16 border-b border-[#E2E0D8]">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px] space-y-8">
+        <!-- Top 3-Card Obsidian Direct Contact Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+          <!-- Card 1: Phone & WhatsApp -->
+          <a
+            href="https://wa.me/263775602738"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-2xl bg-[#11151C] border border-[#1E293B] hover:border-[#1D4ED8] p-6 flex items-center justify-between gap-4 transition-colors"
           >
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label for="fullname" class="block font-['Inter'] text-[13px] font-semibold text-[#0F172A] mb-2">
-                  Full name
-                </label>
-                <input
-                  type="text"
-                  id="fullname"
-                  name="fullname"
-                  required
-                  autocomplete="name"
-                  placeholder="Jane Moyo"
-                  class="w-full h-[46px] px-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] font-['Inter'] text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
-                />
-              </div>
-
-              <div>
-                <label for="email" class="block font-['Inter'] text-[13px] font-semibold text-[#0F172A] mb-2">
-                  Email address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  autocomplete="email"
-                  placeholder="jane@company.co.zw"
-                  class="w-full h-[46px] px-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] font-['Inter'] text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="subject" class="block font-['Inter'] text-[13px] font-semibold text-[#0F172A] mb-2">
-                What are you looking to build?
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                required
-                placeholder="Website redesign, brand identity, web app..."
-                class="w-full h-[46px] px-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] font-['Inter'] text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
-              />
-            </div>
-
-            <div>
-              <label for="message" class="block font-['Inter'] text-[13px] font-semibold text-[#0F172A] mb-2">
-                Project details
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows="5"
-                placeholder="Share a quick overview of your idea, timeline, or links..."
-                class="w-full p-4 bg-[#F8FAFC] border border-[#CBD5E1] rounded-[8px] font-['Inter'] text-[14px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all resize-none"
-              ></textarea>
-            </div>
-
-            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <button
-                type="submit"
-                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0F172A] hover:bg-[#1E293B] text-white font-['Inter'] text-[14px] font-semibold rounded-[10px] transition-colors cursor-pointer"
-              >
-                Send Inquiry
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-[#1D4ED8] text-[#FFFFFF] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-              </button>
-              <p id="contact-form-status" class="font-['Inter'] text-[13px] text-[#475569] hidden" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-
-        <!-- Right: Royal Blue Direct Contact Card -->
-        <aside class="lg:col-span-5 relative rounded-[16px] bg-[#1D3EE6] p-8 md:p-10 text-white overflow-hidden flex flex-col justify-between">
-          <div class="relative z-10">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-4">
-              DIRECT CHANNELS
-            </p>
-            <h2 class="font-['Space_Grotesk'] text-[28px] md:text-[32px] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-4">
-              Prefer to reach out directly?
-            </h2>
-            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-white/85 mb-8">
-              Message us on WhatsApp, send an email, or give us a call during studio hours.
-            </p>
-
-            <div class="space-y-5 border-t border-white/15 pt-6">
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 mb-1">Email</p>
-                <a href="mailto:hello@zimnovate.com" class="font-['Space_Grotesk'] text-[18px] font-semibold text-white hover:text-[#FDE047] transition-colors">
-                  hello@zimnovate.com
-                </a>
-              </div>
-
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 mb-1">Phone &amp; WhatsApp</p>
-                <a href="tel:+263775602738" class="font-['Space_Grotesk'] text-[18px] font-semibold text-white hover:text-[#FDE047] transition-colors block">
+              </span>
+              <div class="min-w-0">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#94A3B8] block mb-1">
+                  PHONE &amp; WHATSAPP
+                </span>
+                <p class="font-['Space_Grotesk'] text-[15.5px] font-bold text-[#FFFFFF] truncate">
                   +263 77 560 2738
-                </a>
-                <p class="font-['Inter'] text-[13px] text-white/75 mt-0.5">Mon to Fri, 09:00 to 17:00 CAT</p>
-              </div>
-
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 mb-1">Studio Location</p>
-                <p class="font-['Inter'] text-[15px] font-medium text-white">
-                  Harare, Zimbabwe
                 </p>
               </div>
             </div>
-          </div>
+            <span class="text-[#FDE047] text-[15px] font-semibold shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">&#8599;</span>
+          </a>
 
-          <div class="relative z-10 mt-10 pt-6 border-t border-white/15">
+          <!-- Card 2: Email -->
+          <a
+            href="mailto:hello@zimnovate.com"
+            class="group rounded-2xl bg-[#11151C] border border-[#1E293B] hover:border-[#1D4ED8] p-6 flex items-center justify-between gap-4 transition-colors"
+          >
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-[#FDE047] text-[#0D1117] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#94A3B8] block mb-1">
+                  STUDIO EMAIL
+                </span>
+                <p class="font-['Space_Grotesk'] text-[15.5px] font-bold text-[#FFFFFF] truncate">
+                  hello@zimnovate.com
+                </p>
+              </div>
+            </div>
+            <span class="text-[#FDE047] text-[15px] font-semibold shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <!-- Card 3: Studio Location & Hours -->
+          <div class="rounded-2xl bg-[#11151C] border border-[#1E293B] p-6 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-[#1E293B] text-[#FDE047] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#94A3B8] block mb-1">
+                  HARARE STUDIO &middot; CAT
+                </span>
+                <p class="font-['Space_Grotesk'] text-[15.5px] font-bold text-[#FFFFFF] truncate">
+                  Mon&ndash;Fri &middot; 08:30&ndash;17:00
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#CBD5E1] px-2.5 py-1 rounded-md bg-[#1E293B] shrink-0">
+              ZW
+            </span>
+          </div>
+        </div>
+
+        <!-- Unified Architectural Split Card -->
+        <div class="rounded-2xl border border-[#E2E0D8] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left (5 cols): Editorial Intro + 3-Step Timeline + WhatsApp CTA -->
+          <div class="lg:col-span-5 bg-[#FAF9F6] p-7 sm:p-9 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#E2E0D8] flex flex-col justify-between gap-8">
+            <div>
+              <span class="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-3">
+                / GET IN TOUCH /
+              </span>
+              <h2 class="font-['Space_Grotesk'] text-[30px] sm:text-[36px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.12] mb-4">
+                Let's build something <span class="inline-block bg-[#FDE047] text-[#0D1117] px-2.5 py-0.5 rounded-md">worth shipping.</span>
+              </h2>
+              <p class="font-['Inter'] text-[15px] leading-[1.65] text-[#475569] mb-8">
+                Tell us what you are launching or redesigning. You'll hear back directly from our Harare design and engineering leads.
+              </p>
+
+              <!-- 3-Step What Happens Next -->
+              <div class="space-y-4 pt-6 border-t border-[#E2E0D8]">
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#64748B] block">
+                  WHAT HAPPENS NEXT
+                </span>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#E2E0D8] rounded-md px-2 py-1 shrink-0">
+                    01
+                  </span>
+                  <div>
+                    <p class="font-['Inter'] text-[14px] font-bold text-[#0D1117]">Brief review within 24 hours</p>
+                    <p class="font-['Inter'] text-[13px] text-[#475569] mt-0.5">We read your goals and check any links you share.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#E2E0D8] rounded-md px-2 py-1 shrink-0">
+                    02
+                  </span>
+                  <div>
+                    <p class="font-['Inter'] text-[14px] font-bold text-[#0D1117]">Focused 20-minute call</p>
+                    <p class="font-['Inter'] text-[13px] text-[#475569] mt-0.5">Align on scope, timeline, and technical fit with zero fluff.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8] bg-[#FFFFFF] border border-[#E2E0D8] rounded-md px-2 py-1 shrink-0">
+                    03
+                  </span>
+                  <div>
+                    <p class="font-['Inter'] text-[14px] font-bold text-[#0D1117]">Clear roadmap &amp; fixed quote</p>
+                    <p class="font-['Inter'] text-[13px] text-[#475569] mt-0.5">Receive milestones, deliverables, and transparent pricing.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <a
               href="https://wa.me/263775602738"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-['Inter'] text-[14px] font-semibold rounded-[10px] shadow-sm transition-colors"
+              class="w-full px-5 py-3.5 rounded-xl bg-[#11151C] hover:bg-[#1D4ED8] text-[#FFFFFF] font-['Inter'] text-[14px] font-semibold transition-colors inline-flex items-center justify-between"
             >
-              Chat on WhatsApp
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-              </svg>
+              <span>Prefer WhatsApp? Message us directly</span>
+              <span class="text-[#FDE047]" aria-hidden="true">&#8599;</span>
             </a>
           </div>
 
-          <!-- Concentric Rings Decoration -->
+          <!-- Right (7 cols): Clean White Form Surface -->
+          <div class="lg:col-span-7 bg-[#FFFFFF] p-7 sm:p-9 lg:p-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[#E2E0D8]">
+              <div>
+                <h3 class="font-['Space_Grotesk'] text-[22px] font-bold tracking-[-0.02em] text-[#0D1117]">
+                  Send a Message
+                </h3>
+                <p class="font-['Inter'] text-[13.5px] text-[#475569] mt-0.5">
+                  Define your goals and we'll reply with a clear next step.
+                </p>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#E2E0D8] text-[#1D4ED8] font-semibold">
+                REPLIES &lt; 24 HRS
+              </span>
+            </div>
+
+            <!-- Scope Chips -->
+            <div class="mb-6">
+              <span class="block font-['Inter'] text-[13px] font-semibold text-[#0D1117] mb-2.5">
+                Project focus
+              </span>
+              <div id="scope-chips" class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-scope="Website redesign"
+                  class="scope-chip px-3.5 py-2 rounded-lg bg-[#0D1117] text-[#FFFFFF] font-['Inter'] text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Website Redesign
+                </button>
+                <button
+                  type="button"
+                  data-scope="Web app or SaaS platform"
+                  class="scope-chip px-3.5 py-2 rounded-lg bg-[#FAF9F6] border border-[#E2E0D8] hover:border-[#1D4ED8] text-[#475569] font-['Inter'] text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Web App / SaaS
+                </button>
+                <button
+                  type="button"
+                  data-scope="Brand identity & design system"
+                  class="scope-chip px-3.5 py-2 rounded-lg bg-[#FAF9F6] border border-[#E2E0D8] hover:border-[#1D4ED8] text-[#475569] font-['Inter'] text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Brand Identity
+                </button>
+                <button
+                  type="button"
+                  data-scope="UI/UX product design"
+                  class="scope-chip px-3.5 py-2 rounded-lg bg-[#FAF9F6] border border-[#E2E0D8] hover:border-[#1D4ED8] text-[#475569] font-['Inter'] text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  UI/UX Design
+                </button>
+              </div>
+            </div>
+
+            <form
+              id="contact-form"
+              data-endpoint={import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || ''}
+              class="space-y-5"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fullname" class="block font-['Inter'] text-[13px] font-semibold text-[#0D1117] mb-1.5">
+                    Full name
+                  </label>
+                  <input
+                    id="fullname"
+                    name="fullname"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Jane Moyo"
+                    class="w-full rounded-xl bg-[#FAF9F6] border border-[#E2E0D8] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] px-4 py-3 font-['Inter'] text-[14.5px] text-[#0D1117] placeholder-[#64748B] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block font-['Inter'] text-[13px] font-semibold text-[#0D1117] mb-1.5">
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="jane@company.co.zw"
+                    class="w-full rounded-xl bg-[#FAF9F6] border border-[#E2E0D8] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] px-4 py-3 font-['Inter'] text-[14.5px] text-[#0D1117] placeholder-[#64748B] transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block font-['Inter'] text-[13px] font-semibold text-[#0D1117] mb-1.5">
+                  What are you looking to build?
+                </label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  required
+                  value="Website redesign"
+                  placeholder="Website redesign, brand identity, web app..."
+                  class="w-full rounded-xl bg-[#FAF9F6] border border-[#E2E0D8] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] px-4 py-3 font-['Inter'] text-[14.5px] text-[#0D1117] placeholder-[#64748B] transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="block font-['Inter'] text-[13px] font-semibold text-[#0D1117] mb-1.5">
+                  Project details
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Share a quick overview of your idea, timeline, or links..."
+                  class="w-full rounded-xl bg-[#FAF9F6] border border-[#E2E0D8] focus:bg-[#FFFFFF] focus:border-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] px-4 py-3 font-['Inter'] text-[14.5px] text-[#0D1117] placeholder-[#64748B] transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  class="px-7 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#0D1117] text-[#FFFFFF] font-['Inter'] text-[14.5px] font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Send Inquiry</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </button>
+                <p id="contact-form-status" class="font-mono text-[12px] text-[#1D4ED8] hidden" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Architectural Harare Studio Map -->
+    <section class="bg-[#FAF9F6] py-12 lg:py-16 border-b border-[#E2E0D8]">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="relative rounded-2xl bg-[#FFFFFF] border border-[#E2E0D8] overflow-hidden h-[400px] sm:h-[380px]">
+          <!-- Architectural Vector Street Grid of Harare -->
           <svg
-            class="absolute -bottom-14 -right-14 w-[240px] h-[240px] pointer-events-none"
-            viewBox="0 0 240 240"
+            class="w-full h-full object-cover"
+            viewBox="0 0 1200 380"
             fill="none"
+            preserveAspectRatio="xMidYMid slice"
             aria-hidden="true"
           >
-            <circle cx="140" cy="140" r="46" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
-            <circle cx="140" cy="140" r="72" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-            <circle cx="140" cy="140" r="98" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
-            <circle cx="140" cy="68" r="6" fill="#FDE047" />
+            <rect width="1200" height="380" fill="#F8FAFC" />
+            <!-- Subtle Parks / Blocks -->
+            <rect x="80" y="45" width="170" height="110" rx="8" fill="#EEF2F6" />
+            <rect x="840" y="210" width="220" height="120" rx="8" fill="#EEF2F6" />
+            <rect x="330" y="235" width="190" height="95" rx="8" fill="#EFF6FF" />
+            <!-- Major Roads -->
+            <path d="M0 120 L1200 95" stroke="#E2E8F0" stroke-width="10" />
+            <path d="M0 245 L1200 225" stroke="#E2E8F0" stroke-width="8" />
+            <path d="M290 0 L340 380" stroke="#E2E8F0" stroke-width="10" />
+            <path d="M640 0 L615 380" stroke="#CBD5E1" stroke-width="12" />
+            <path d="M960 0 L910 380" stroke="#E2E8F0" stroke-width="8" />
+            <!-- Secondary Grid -->
+            <path d="M0 55 L1200 35" stroke="#F1F5F9" stroke-width="4" />
+            <path d="M0 315 L1200 295" stroke="#F1F5F9" stroke-width="4" />
+            <path d="M475 0 L495 380" stroke="#F1F5F9" stroke-width="4" />
+            <path d="M790 0 L770 380" stroke="#F1F5F9" stroke-width="4" />
+            <!-- Highlighted Studio Corridor -->
+            <path d="M420 112 L632 107 L624 235" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="6 6" />
+            <!-- Road Labels -->
+            <text x="115" y="114" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600">
+              SAMORA MACHEL AVE
+            </text>
+            <text x="660" y="220" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600">
+              BORROWDALE RD
+            </text>
+            <text x="430" y="182" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600">
+              HARARE CBD &middot; AVONDALE
+            </text>
           </svg>
-        </aside>
+
+          <!-- Center Studio Pin -->
+          <div class="absolute left-1/2 top-[26%] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-[#11151C] text-[#FDE047] font-mono text-[11px] font-bold mb-2">
+              ZIMNOVATE STUDIO
+            </span>
+            <span class="w-10 h-10 rounded-full bg-[#1D4ED8] border-4 border-[#FFFFFF] flex items-center justify-center text-[#FFFFFF]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FDE047]"></span>
+            </span>
+          </div>
+
+          <!-- Floating Studio Location Card -->
+          <div class="absolute left-4 right-4 bottom-4 sm:right-auto sm:left-7 sm:bottom-7 bg-[#11151C] text-[#FFFFFF] rounded-xl p-5 sm:max-w-xs border border-[#1E293B]">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FDE047] block mb-1">
+              HARARE, ZIMBABWE
+            </span>
+            <p class="font-['Space_Grotesk'] text-[16px] font-bold leading-snug mb-1">
+              Zimnovate Digital Studio
+            </p>
+            <p class="font-['Inter'] text-[13px] text-[#CBD5E1] mb-3">
+              Mon&ndash;Fri, 08:30&ndash;17:00 CAT &middot; In-person &amp; Remote
+            </p>
+            <a
+              href="https://maps.google.com/?q=Harare,Zimbabwe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-['Inter'] text-[13px] font-semibold text-[#FDE047] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Open in Google Maps</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 02 / COMMON QUESTIONS -->
-    <section class="bg-[#EFF6FF] border-y border-[#DBEAFE] py-20 lg:py-24">
+    <!-- 04 / FAQ & Studio Photo Split -->
+    <section class="bg-[#FFFFFF] py-16 lg:py-20 border-b border-[#E2E0D8]">
       <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div class="lg:col-span-4">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left (7 cols): FAQ Accordion -->
+          <div class="lg:col-span-7">
+            <span class="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1D4ED8] block mb-2.5">
               02 / COMMON QUESTIONS
-            </p>
-            <h2 class="font-['Space_Grotesk'] text-[32px] md:text-[38px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0F172A] mb-3">
-              Before we start.
+            </span>
+            <h2 class="font-['Space_Grotesk'] text-[32px] sm:text-[42px] font-bold tracking-[-0.03em] text-[#0D1117] leading-[1.1] mb-3">
+              Before we <span class="inline-block bg-[#FDE047] text-[#0D1117] px-2.5 py-0.5 rounded-md">start.</span>
             </h2>
-            <p class="font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
-              Quick answers on timelines, pricing, and how we work with founders.
+            <p class="font-['Inter'] text-[15px] sm:text-[15.5px] leading-[1.65] text-[#475569] mb-8 max-w-xl">
+              Quick answers on timelines, pricing, and how we collaborate with founders and teams.
             </p>
+
+            <div class="space-y-4">
+              <div class="faq-item rounded-2xl bg-[#FAF9F6] border border-[#E2E0D8] overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded="true"
+                  class="faq-toggle w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0D1117]">
+                    How long does a typical project take?
+                  </span>
+                  <span class="faq-icon font-mono text-[16px] text-[#1D4ED8] shrink-0">&minus;</span>
+                </button>
+                <div class="faq-panel px-6 pb-5 font-['Inter'] text-[14.5px] leading-[1.65] text-[#475569]">
+                  Most brand identities and marketing websites ship in 2 to 4 weeks. Custom web apps usually take 4 to 8 weeks depending on scope, with weekly previews so you see progress early.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-2xl bg-[#FAF9F6] border border-[#E2E0D8] overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  class="faq-toggle w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0D1117]">
+                    Can we hire you for just design or just development?
+                  </span>
+                  <span class="faq-icon font-mono text-[16px] text-[#64748B] shrink-0">+</span>
+                </button>
+                <div class="faq-panel hidden px-6 pb-5 font-['Inter'] text-[14.5px] leading-[1.65] text-[#475569]">
+                  Yes. We regularly partner with teams that already have an engineering crew and need UI/UX and brand systems, or founders who have finalized Figma screens ready for production build.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-2xl bg-[#FAF9F6] border border-[#E2E0D8] overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  class="faq-toggle w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <span class="font-['Space_Grotesk'] text-[16px] font-bold text-[#0D1117]">
+                    Do you stay on for updates after launch?
+                  </span>
+                  <span class="faq-icon font-mono text-[16px] text-[#64748B] shrink-0">+</span>
+                </button>
+                <div class="faq-panel hidden px-6 pb-5 font-['Inter'] text-[14.5px] leading-[1.65] text-[#475569]">
+                  Every build includes a post-launch handover window, and many clients keep us on a lightweight monthly retainer for new features, SEO tuning, and design updates.
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="lg:col-span-8 space-y-4">
-            <details class="faq-accordion group bg-white border border-[#E2E8F0] rounded-[14px]" open>
-              <summary class="flex justify-between items-center gap-4 p-6 cursor-pointer list-none">
-                <span class="font-['Space_Grotesk'] text-[17px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                  How long does a typical project take?
-                </span>
-                <svg class="w-5 h-5 text-[#64748B] transition-transform duration-300 faq-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div class="px-6 pb-6 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
-                Most brand identities and marketing websites ship in 2 to 4 weeks. Custom web apps usually take 4 to 8 weeks depending on scope, with weekly previews so you see progress early.
+          <!-- Right (5 cols): Studio Collaboration Photo -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-[#E2E0D8] bg-[#FAF9F6] aspect-[4/4.3]">
+              <img
+                src="/images/studio-collab.jpg"
+                alt="Zimnovate studio collaboration session in Harare"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="1032"
+              />
+              <div class="absolute left-4 right-4 bottom-4 rounded-xl bg-[#11151C]/95 backdrop-blur p-4 text-[#FFFFFF] flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#FDE047] block">
+                    WEEKLY PREVIEWS
+                  </span>
+                  <span class="font-['Inter'] text-[14px] font-semibold">
+                    Direct access to your build team
+                  </span>
+                </div>
+                <span class="font-mono text-[12px] text-[#CBD5E1] shrink-0">08:30&ndash;17:00 CAT</span>
               </div>
-            </details>
-
-            <details class="faq-accordion group bg-white border border-[#E2E8F0] rounded-[14px]">
-              <summary class="flex justify-between items-center gap-4 p-6 cursor-pointer list-none">
-                <span class="font-['Space_Grotesk'] text-[17px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                  Can we hire you for just design or just development?
-                </span>
-                <svg class="w-5 h-5 text-[#64748B] transition-transform duration-300 faq-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div class="px-6 pb-6 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
-                Yes. Bring us in for a single piece (like branding, UI/UX, or front-end development) or work with the same team from the first sketch through launch.
-              </div>
-            </details>
-
-            <details class="faq-accordion group bg-white border border-[#E2E8F0] rounded-[14px]">
-              <summary class="flex justify-between items-center gap-4 p-6 cursor-pointer list-none">
-                <span class="font-['Space_Grotesk'] text-[17px] font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                  Do you stay on for updates after launch?
-                </span>
-                <svg class="w-5 h-5 text-[#64748B] transition-transform duration-300 faq-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div class="px-6 pb-6 font-['Inter'] text-[14px] md:text-[15px] leading-relaxed text-[#64748B]">
-                Yes. We hand over clean code and documentation, and we also offer ongoing support for new features, content updates, and performance checks.
-              </div>
-            </details>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 / EXPLORE WORK -->
-    <section class="max-w-[1440px] mx-auto px-4 lg:px-[120px] py-20">
-      <div class="bg-white border border-[#E2E8F0] rounded-[16px] px-8 py-10 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-2">
+    <!-- 05 / Dark Obsidian CTA Banner -->
+    <section class="bg-[#FAF9F6] py-14 lg:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-[120px]">
+        <div class="rounded-2xl bg-[#11151C] text-[#FFFFFF] p-8 sm:p-12 lg:p-14 text-center flex flex-col items-center">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDE047] mb-3">
             03 / SEE OUR WORK
-          </p>
-          <h2 class="font-['Space_Grotesk'] text-[26px] md:text-[32px] font-bold tracking-[-0.02em] text-[#0F172A]">
-            Want to see recent builds first?
+          </span>
+          <h2 class="font-['Space_Grotesk'] text-[28px] sm:text-[40px] font-bold tracking-[-0.03em] leading-[1.12] max-w-2xl mb-4">
+            Want to see recent builds before we talk?
           </h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a
-            href="/portfolio/"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-[#1D63ED] hover:bg-[#1552CC] text-white font-['Inter'] text-[14px] font-medium rounded-[8px] transition-colors"
-          >
-            View Case Studies
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-            </svg>
-          </a>
-          <a
-            href="/services/"
-            class="inline-flex items-center justify-center px-6 py-3 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] text-[#0F172A] font-['Inter'] text-[14px] font-medium rounded-[8px] transition-colors"
-          >
-            Explore Services
-          </a>
+          <p class="font-['Inter'] text-[15px] sm:text-[15.5px] leading-[1.6] text-[#CBD5E1] max-w-xl mb-8">
+            Explore live web apps, brand systems, and digital products shipped for teams across Zimbabwe.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="/portfolio/"
+              class="px-6 py-3.5 rounded-xl bg-[#FDE047] hover:bg-[#FFFFFF] text-[#0D1117] font-['Inter'] text-[14.5px] font-bold transition-colors inline-flex items-center gap-2"
+            >
+              <span>View Case Studies</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              href="/services/"
+              class="px-6 py-3.5 rounded-xl bg-[#1E293B] hover:bg-[#1D4ED8] text-[#FFFFFF] font-['Inter'] text-[14.5px] font-semibold transition-colors"
+            >
+              Explore Services
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -285,13 +552,26 @@ import Footer from '../components/layout/Footer.astro';
   <Footer />
 </BaseLayout>
 
-<style>
-  .faq-accordion[open] .faq-icon {
-    transform: rotate(180deg);
-  }
-</style>
-
 <script>
+  // Interactive Project Focus Scope Chips
+  const scopeChips = document.querySelectorAll('.scope-chip') as NodeListOf<HTMLButtonElement>;
+  const subjectInput = document.getElementById('subject') as HTMLInputElement | null;
+
+  scopeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      scopeChips.forEach((c) => {
+        c.classList.remove('bg-[#0D1117]', 'text-[#FFFFFF]');
+        c.classList.add('bg-[#FAF9F6]', 'border', 'border-[#E2E0D8]', 'text-[#475569]');
+      });
+      chip.classList.remove('bg-[#FAF9F6]', 'border', 'border-[#E2E0D8]', 'text-[#475569]');
+      chip.classList.add('bg-[#0D1117]', 'text-[#FFFFFF]');
+      if (subjectInput && chip.dataset.scope) {
+        subjectInput.value = chip.dataset.scope;
+      }
+    });
+  });
+
+  // Contact Form Submission (Formspree + mailto fallback)
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('contact-form-status');
   if (form) {
@@ -338,4 +618,24 @@ import Footer from '../components/layout/Footer.astro';
       }
     });
   }
+
+  // Interactive FAQ Accordion
+  const faqToggles = document.querySelectorAll('.faq-toggle') as NodeListOf<HTMLButtonElement>;
+  faqToggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const panel = item.querySelector('.faq-panel');
+      const icon = item.querySelector('.faq-icon');
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      panel?.classList.toggle('hidden', isOpen);
+      if (icon) {
+        icon.textContent = isOpen ? '+' : '\u2212';
+        icon.classList.toggle('text-[#1D4ED8]', !isOpen);
+        icon.classList.toggle('text-[#64748B]', isOpen);
+      }
+    });
+  });
 </script>
