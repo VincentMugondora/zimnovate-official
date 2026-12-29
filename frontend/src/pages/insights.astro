@@ -254,14 +254,14 @@ const categories = ['All', 'Engineering', 'Design', 'Strategy', 'Case Studies'];
           }
         } catch {
           if (insightsStatus) {
-            insightsStatus.textContent = 'Could not submit right now. Email hello@zimnovate.com to subscribe.';
+            insightsStatus.textContent = 'Could not submit right now. Email hello@vincentmugondora.com to subscribe.';
             insightsStatus.classList.remove('hidden');
           }
         } finally {
           if (btn) btn.disabled = false;
         }
       } else {
-        window.location.href = `mailto:hello@zimnovate.com?subject=${encodeURIComponent('Newsletter Subscription')}&body=${encodeURIComponent(`Please add ${email} to the Zimnovate Insights newsletter.`)}`;
+        window.location.href = `mailto:hello@vincentmugondora.com?subject=${encodeURIComponent('Newsletter Subscription')}&body=${encodeURIComponent(`Please add ${email} to the Zimnovate Insights newsletter.`)}`;
         if (insightsStatus) {
           insightsStatus.textContent = 'Opening your email app to confirm subscription.';
           insightsStatus.classList.remove('hidden');

@@ -75,7 +75,7 @@ import Footer from '../components/layout/Footer.astro';
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
           <!-- Card 1: Phone & WhatsApp -->
           <a
-            href="https://wa.me/263775602738"
+            href="https://wa.me/263777530322"
             target="_blank"
             rel="noopener noreferrer"
             class="group rounded-2xl bg-[#11151C] border border-[#1E293B] hover:border-[#1D4ED8] p-6 flex items-center justify-between gap-4 transition-colors"
@@ -91,7 +91,7 @@ import Footer from '../components/layout/Footer.astro';
                   PHONE &amp; WHATSAPP
                 </span>
                 <p class="font-['Space_Grotesk'] text-[15.5px] font-bold text-[#FFFFFF] truncate">
-                  +263 77 560 2738
+                  +263 77 753 0322
                 </p>
               </div>
             </div>
@@ -100,7 +100,7 @@ import Footer from '../components/layout/Footer.astro';
 
           <!-- Card 2: Email -->
           <a
-            href="mailto:hello@zimnovate.com"
+            href="mailto:hello@vincentmugondora.com"
             class="group rounded-2xl bg-[#11151C] border border-[#1E293B] hover:border-[#1D4ED8] p-6 flex items-center justify-between gap-4 transition-colors"
           >
             <div class="flex items-center gap-4 min-w-0">
@@ -115,7 +115,7 @@ import Footer from '../components/layout/Footer.astro';
                   STUDIO EMAIL
                 </span>
                 <p class="font-['Space_Grotesk'] text-[15.5px] font-bold text-[#FFFFFF] truncate">
-                  hello@zimnovate.com
+                  hello@vincentmugondora.com
                 </p>
               </div>
             </div>
@@ -200,7 +200,7 @@ import Footer from '../components/layout/Footer.astro';
             </div>
 
             <a
-              href="https://wa.me/263775602738"
+              href="https://wa.me/263777530322"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full px-5 py-3.5 rounded-xl bg-[#11151C] hover:bg-[#1D4ED8] text-[#FFFFFF] font-['Inter'] text-[14px] font-semibold transition-colors inline-flex items-center justify-between"
@@ -584,7 +584,7 @@ import Footer from '../components/layout/Footer.astro';
           }
         } catch {
           if (statusEl) {
-            statusEl.textContent = 'Could not send right now. Please email hello@zimnovate.com or chat on WhatsApp.';
+            statusEl.textContent = 'Could not send right now. Please email hello@vincentmugondora.com or chat on WhatsApp.';
             statusEl.classList.remove('hidden');
           }
         } finally {
@@ -593,7 +593,7 @@ import Footer from '../components/layout/Footer.astro';
       } else {
         const subject = encodeURIComponent(`${subjectVal} (${fullname || 'Website Inquiry'})`);
         const body = encodeURIComponent(`Name: ${fullname}\nEmail: ${email}\n\n${message}`);
-        window.location.href = `mailto:hello@zimnovate.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:hello@vincentmugondora.com?subject=${subject}&body=${body}`;
         if (statusEl) {
           statusEl.textContent = 'Opening your email app to send your inquiry.';
           statusEl.classList.remove('hidden');

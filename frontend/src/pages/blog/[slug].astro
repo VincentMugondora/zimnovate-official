@@ -397,7 +397,7 @@ const relatedPosts = [
               </svg>
             </button>
             <a
-              href={`mailto:hello@zimnovate.com?subject=${encodeURIComponent(`Regarding: ${post.title}`)}`}
+              href={`mailto:hello@vincentmugondora.com?subject=${encodeURIComponent(`Regarding: ${post.title}`)}`}
               class="text-[#737686] hover:text-[#0044ae] transition-colors"
               aria-label="Email author"
             >
@@ -639,14 +639,14 @@ const relatedPosts = [
           }
         } catch {
           if (newsletterStatus) {
-            newsletterStatus.textContent = 'Could not submit right now. Email hello@zimnovate.com to subscribe.';
+            newsletterStatus.textContent = 'Could not submit right now. Email hello@vincentmugondora.com to subscribe.';
             newsletterStatus.classList.remove('hidden');
           }
         } finally {
           if (btn) btn.disabled = false;
         }
       } else {
-        window.location.href = `mailto:hello@zimnovate.com?subject=${encodeURIComponent('Newsletter Subscription')}&body=${encodeURIComponent(`Please add ${email} to the Zimnovate Insights newsletter.`)}`;
+        window.location.href = `mailto:hello@vincentmugondora.com?subject=${encodeURIComponent('Newsletter Subscription')}&body=${encodeURIComponent(`Please add ${email} to the Zimnovate Insights newsletter.`)}`;
         if (newsletterStatus) {
           newsletterStatus.textContent = 'Opening your email app to confirm subscription.';
           newsletterStatus.classList.remove('hidden');

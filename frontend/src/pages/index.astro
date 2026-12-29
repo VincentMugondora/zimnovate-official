@@ -389,17 +389,17 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
               <div class="flex flex-col gap-3 md:gap-6 mb-5 md:mb-10">
                 <div>
                   <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter'] mb-0.5 md:mb-1">Email:</span>
-                  <a href="mailto:hello@zimnovate.com" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] hover:text-[#0066FF] transition-colors">hello@zimnovate.com</a>
+                  <a href="mailto:hello@vincentmugondora.com" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] hover:text-[#0066FF] transition-colors">hello@vincentmugondora.com</a>
                 </div>
                 <div>
                   <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter'] mb-0.5 md:mb-1">Phone:</span>
-                  <a href="tel:+263775602738" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] mb-0.5 md:mb-1 hover:text-[#0066FF] transition-colors">+263 77 560 2738</a>
+                  <a href="tel:+263777530322" class="block text-[13.5px] md:text-[16px] text-[#0F172A] md:text-[#111827] font-semibold font-['Inter'] mb-0.5 md:mb-1 hover:text-[#0066FF] transition-colors">+263 77 753 0322</a>
                   <span class="block text-[11px] md:text-[14px] text-[#64748B] md:text-[#6B7280] font-['Inter']">Available Mon-Fri 09:00 - 16:00</span>
                 </div>
               </div>
 
               <div>
-                <a href="https://wa.me/263775602738" target="_blank" rel="noopener noreferrer" class="w-full sm:w-max inline-flex items-center justify-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#0066FF] md:bg-[#0080FF] text-white font-semibold md:font-medium text-[13px] md:text-[14px] rounded-lg md:rounded-[6px] hover:bg-[#0052CC] transition-colors">
+                <a href="https://wa.me/263777530322" target="_blank" rel="noopener noreferrer" class="w-full sm:w-max inline-flex items-center justify-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-[#0066FF] md:bg-[#0080FF] text-white font-semibold md:font-medium text-[13px] md:text-[14px] rounded-lg md:rounded-[6px] hover:bg-[#0052CC] transition-colors">
                   Live Chat 
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </a>
@@ -550,7 +550,7 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
             }
           } catch {
             if (homeStatus) {
-              homeStatus.textContent = 'Could not send right now. Email hello@zimnovate.com or chat on WhatsApp.';
+              homeStatus.textContent = 'Could not send right now. Email hello@vincentmugondora.com or chat on WhatsApp.';
               homeStatus.classList.remove('hidden');
             }
           } finally {
@@ -559,7 +559,7 @@ const getProjectSlug = (project: (typeof allProjects)[number]) =>
         } else {
           const subject = encodeURIComponent(`New inquiry from ${fullname || 'Website Visitor'}`);
           const body = encodeURIComponent(`Name: ${fullname}\nEmail: ${email}\n\n${message}`);
-          window.location.href = `mailto:hello@zimnovate.com?subject=${subject}&body=${body}`;
+          window.location.href = `mailto:hello@vincentmugondora.com?subject=${subject}&body=${body}`;
           if (homeStatus) {
             homeStatus.textContent = 'Opening your email app to send your message.';
             homeStatus.classList.remove('hidden');
